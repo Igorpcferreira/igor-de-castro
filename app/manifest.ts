@@ -10,8 +10,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Desenvolvedor Full Stack e cofundador da Kyber Tech. Sites, sistemas e automações sob medida para o seu negócio.",
     start_url: "/",
     display: "standalone",
-    background_color: "#020409",
-    theme_color: "#020409",
+    background_color: "#070908",
+    theme_color: "#070908",
     lang: "pt-BR",
     icons: [
       {

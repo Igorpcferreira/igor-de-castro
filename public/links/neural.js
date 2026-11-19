@@ -163,7 +163,7 @@ class NeuralEngine {
 
     ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     ctx.globalCompositeOperation = 'source-over';
-    ctx.fillStyle = '#020409';
+    ctx.fillStyle = '#070908';
     ctx.fillRect(0, 0, w, h);
     ctx.globalCompositeOperation = 'lighter';
 
@@ -177,7 +177,7 @@ class NeuralEngine {
       }
       const pulse = 0.75 + 0.25 * Math.sin(t * 0.5 + b.ph);
       const g = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
-      const c = b.green ? '110,255,140' : '60,170,255';
+      const c = b.green ? '110,255,140' : '190,184,170';
       g.addColorStop(0, 'rgba(' + c + ',' + b.a * pulse + ')');
       g.addColorStop(1, 'rgba(' + c + ',0)');
       ctx.fillStyle = g;
@@ -248,7 +248,7 @@ class NeuralEngine {
             alpha *= 1 + glow * 1.6;
             const greenish = a.green && b.green;
             const mixed = a.green !== b.green;
-            const col = greenish ? '110,255,140' : mixed ? '120,230,200' : '70,180,255';
+            const col = greenish ? '110,255,140' : mixed ? '196,214,186' : '200,194,180';
             ctx.strokeStyle = 'rgba(' + col + ',' + Math.min(alpha, 0.55) + ')';
             ctx.lineWidth = 0.4 + depth * 0.9 + glow * 0.5;
             ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
@@ -278,7 +278,7 @@ class NeuralEngine {
           const c = nodes[k];
           const depth = (a.z + b.z + c.z) / 3;
           if (depth < 0.55) continue;
-          const col = a.green || b.green || c.green ? '90,220,160' : '60,160,255';
+          const col = a.green || b.green || c.green ? '150,190,150' : '170,165,152';
           ctx.fillStyle = 'rgba(' + col + ',' + (0.018 + depth * 0.025) + ')';
           ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.lineTo(c.x, c.y); ctx.closePath(); ctx.fill();
           tris++;
@@ -295,7 +295,7 @@ class NeuralEngine {
         const f = Math.max(a.fire || 0, b.fire || 0);
         if (f < 0.05) continue;
         const both = Math.min(a.fire || 0, b.fire || 0);
-        const col = a.green && b.green ? '130,255,160' : a.green !== b.green ? '130,240,210' : '100,210,255';
+        const col = a.green && b.green ? '130,255,160' : a.green !== b.green ? '204,222,194' : '214,208,194';
         ctx.strokeStyle = 'rgba(' + col + ',' + Math.min(0.6, f * 0.3 + both * 0.35) + ')';
         ctx.lineWidth = 0.6 + f * 1.2;
         ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
@@ -309,15 +309,15 @@ class NeuralEngine {
         const d = Math.hypot(m.sx - n.x, m.sy - n.y);
         if (d < iRad * 0.85) {
           const f = 1 - d / (iRad * 0.85);
-          const col = n.green ? '130,255,160' : '90,210,255';
+          const col = n.green ? '130,255,160' : '214,208,194';
           ctx.strokeStyle = 'rgba(' + col + ',' + f * 0.4 + ')';
           ctx.lineWidth = 0.6 + f * 0.8;
           ctx.beginPath(); ctx.moveTo(m.sx, m.sy); ctx.lineTo(n.x, n.y); ctx.stroke();
         }
       }
       const cg = ctx.createRadialGradient(m.sx, m.sy, 0, m.sx, m.sy, 26);
-      cg.addColorStop(0, 'rgba(140,225,255,0.28)');
-      cg.addColorStop(1, 'rgba(140,225,255,0)');
+      cg.addColorStop(0, 'rgba(236,230,216,0.28)');
+      cg.addColorStop(1, 'rgba(236,230,216,0)');
       ctx.fillStyle = cg;
       ctx.beginPath(); ctx.arc(m.sx, m.sy, 26, 0, 6.2832); ctx.fill();
     }
@@ -327,8 +327,8 @@ class NeuralEngine {
     for (const n of nodes) {
       const pulse = still ? 0.8 : 0.65 + 0.35 * Math.sin(t * n.ps + n.ph);
       const bright = Math.min(1, (0.35 + n.z * 0.5) * pulse * (n.green ? 1.35 : 1) + n.glow * 0.8 + (n.fire || 0) * 0.9);
-      const c = n.green ? '120,255,150' : '70,190,255';
-      const cc = n.green ? '210,255,220' : '200,240,255';
+      const c = n.green ? '120,255,150' : '200,194,180';
+      const cc = n.green ? '210,255,220' : '240,236,226';
       const R = n.r * (2.6 + n.glow * 1.6 + (n.fire || 0) * 2.4);
       const g = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, R);
       g.addColorStop(0, 'rgba(' + c + ',' + bright * 0.5 + ')');
@@ -434,7 +434,7 @@ class NeuralEngine {
     const ctx = this.ctx;
     for (const pk of this.packets) {
       if (pk.x === undefined || pk.y === undefined) continue;
-      const col = pk.green ? '130,255,160' : '110,220,255';
+      const col = pk.green ? '130,255,160' : '224,218,204';
       ctx.lineCap = 'round';
       for (let i = 1; i < pk.trail.length; i++) {
         const f = (i / pk.trail.length) * pk.fade;
