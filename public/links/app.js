@@ -204,7 +204,7 @@
   const photos = $$('.photos img');
   let photoIndex = 0;
   let photoTimer;
-  if ('IntersectionObserver' in window) {
+  if (photos.length && 'IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
       clearInterval(photoTimer);
       if (!entry.isIntersecting || reducedMotion.matches) return;

@@ -2,6 +2,19 @@
 
 **Versão atual: IgorOS (25/10/2026).** Escolhida por Igor entre as três direções de `prototipos/` (A · IgorOS, B · Console, C · Stories), que continuam aqui para consulta, com o painel de comparação em `prototipos/index.html`. Substitui a versão de setembro. A página final está em `public/links/`; esta pasta guarda referências e documentação, como acontece com `/modelo`. O histórico das versões anteriores continua em `docs/`.
 
+## Revisão de venda (branch `links-venda`, 19/11/2026, aguardando OK do Igor para publicar)
+
+A página passa a falar com um público só, o dono de negócio. Mudou a ordem e saiu o que era de recrutador e de modelo; o desenho IgorOS é o mesmo.
+
+- Pôster mais baixo (62svh), para a prova aparecer na primeira tela; o rótulo virou "arraste para o WhatsApp".
+- Prova logo abaixo: 5,0 no Google com 11 avaliações (número do site da Kyber em 19/11/2026, com link para as avaliações) e os 4+ anos.
+- "Do que você precisa?" subiu para a 3ª posição.
+- Projetos: reais primeiro (Manu's, Jordanna, Infinita, Construtora, Kounting, Gabriela, André Mei), conceitos no fim. Gabriela Camargo deixou de levar o rótulo "Cliente Kyber".
+- Saíram: widget Minsait, atalhos LinkedIn, GitHub, Currículo e Modelo, linhas Função, Empresa e Stack da ficha, e o bloco "Na frente da câmera". O link para igordecastro.com.br virou "Para recrutadores".
+- Pendente: medição de cliques (decisão do Igor), cartões da ABEA-GO e do ÍMPETO (faltam capa e vídeo).
+
+O restante deste documento descreve a versão de 25/10.
+
 ## Abrir
 
 - Arquivo final: `../../public/links/index.html`.
