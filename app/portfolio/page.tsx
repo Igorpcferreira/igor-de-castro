@@ -92,7 +92,8 @@ export default function Portfolio() {
           <div className="actions">
             {profile.resumes.map((resume, k) => (
               <a key={resume.href} className={k === 0 ? "btn btn-main" : "btn"} href={resume.href} download>
-                {resume.label}
+                {resume.label.replace(/ \(\w+\)$/, "")}
+                <span className="lang">{resume.label.match(/ \(\w+\)$/)?.[0]}</span>
               </a>
             ))}
             {links.map((link) => (

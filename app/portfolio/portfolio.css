@@ -96,6 +96,7 @@
 .btn-main { color: var(--accent-ink); font-weight: 600; background: var(--accent); box-shadow: none; }
 .btn-main:hover { background: rgb(150 236 178); }
 .btn-icon { width: 46px; padding: 0; color: var(--body); }
+.lang { white-space: pre; }
 .btn-icon:hover { color: var(--ink); }
 
 /* Números: uma linha com divisórias finas, sem cartões nem cor. */
@@ -212,6 +213,12 @@
   .nav-cv { padding: 9px 14px; }
   .facts div { padding-right: 10px; }
   .facts div + div { padding-left: 10px; }
+  /* Botões da abertura sempre numa linha só: currículos dividem o espaço, ícones com tamanho fixo. */
+  .hero .actions { flex-wrap: nowrap; gap: 6px; }
+  .hero .actions .btn { min-height: 42px; padding: 0 10px; font-size: 14px; white-space: nowrap; }
+  .hero .actions .lang { display: none; }
+  .hero .actions .btn:not(.btn-icon) { flex: 1 1 auto; min-width: 0; }
+  .hero .actions .btn-icon { flex: 0 0 42px; width: 42px; padding: 0; }
 }
 
 @media (min-width: 640px) {
