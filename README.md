@@ -35,7 +35,6 @@ data/portfolio.ts            conteúdo do /portfolio (vem do currículo publicad
 public/portfolio/            foto e capas dos projetos do /portfolio
 public/modelo/               portfólio de modelo, servido em /modelo
 components/journey/          página antiga (Jornada), fora do ar desde 09/12/2026, guardada como arquivo
-vercel.json                  redirecionamento de /links para / e cache (Vercel)
 public/_redirects, _headers  as mesmas regras para a Cloudflare
 reference/                   protótipos, materiais e o estudo de hospedagem (hospedagem-cloudflare.md)
 ```

@@ -1,4 +1,4 @@
-# Cloudflare Pages / Workers (assets): mesmas regras do vercel.json. A Vercel ignora este arquivo.
+# Cloudflare Pages: o endereço antigo /links leva para a raiz.
 /links             /  301
 /links/            /  301
 /links/index.html  /  301

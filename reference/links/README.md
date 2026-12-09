@@ -29,7 +29,7 @@ O restante deste documento descreve a versão de 25/10.
 
 ## Abrir
 
-- Arquivo final: `../../public/index.html` (a página virou a raiz do site em 09/12/2026; estilos, scripts e imagens continuam em `public/links/`, referenciados por caminho absoluto `/links/...`). O endereço antigo `/links/` redireciona para `/` pelo `vercel.json` e pelo `public/_redirects`.
+- Arquivo final: `../../public/index.html` (a página virou a raiz do site em 09/12/2026; estilos, scripts e imagens continuam em `public/links/`, referenciados por caminho absoluto `/links/...`). O endereço antigo `/links/` redireciona para `/` pelo `public/_redirects` (Cloudflare Pages).
 - Em `next dev`, abra `/links/index.html`; no export estático ou num servidor estático simples, `/links/`. O `.claude/launch.json` do worktree serve a raiz do repositório: `/public/links/` e `/reference/links/prototipos/`.
 - Imagem de compartilhamento: `docs/og.html` é a fonte e `docs/render-og.cjs` gera `public/links/assets/og-image.jpg` (JPEG, cerca de 85 KB, para a prévia do WhatsApp).
 - Guia do Instagram: `INSTAGRAM.md`.

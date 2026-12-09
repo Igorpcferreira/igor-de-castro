@@ -63,3 +63,11 @@ de código.
 - Durante a troca de nameservers, parte das pessoas ainda cai na Vercel. Por isso a Vercel só sai do ar no passo 7.
 - A Cloudflare tem limite de 25 MiB por arquivo e de 20 mil arquivos por site. O maior arquivo daqui é o PDF do currículo,
   bem abaixo disso.
+
+## Migração feita em 09/12/2026
+
+- Projeto Pages `igor-de-castro`, publicado pelo workflow `.github/workflows/deploy-cloudflare.yml` a cada push no `main`.
+- Domínio registrado na Hostinger; nameservers trocados para `jim.ns.cloudflare.com` e `sonia.ns.cloudflare.com`. O registro do `.br` atualizou em cerca de 4 minutos.
+- Raiz e `www` servem o site direto (sem redirecionamento entre eles).
+- Armadilha: entre a ativação da zona e a emissão do certificado o site ficou alguns minutos com erro de HTTPS. O `www` ficou travado em validação até um PATCH no domínio do Pages (`/pages/projects/<p>/domains/<nome>`) forçar nova tentativa.
+- `vercel.json` apagado. Falta desligar o projeto na Vercel.
