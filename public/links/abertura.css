@@ -1,0 +1,64 @@
+/* Tela de carregamento da página inicial (09/12/2026; protótipo em reference/abertura/): imagem parada "o mirante" (CODEX.md), logo oficial no
+   centro, contagem de 0 a 100% e uma passagem em que a câmera mergulha na imagem até o fundo de pontos
+   de verdade, enquanto a logo voa até a pílula do topo. Mesmo gesto da /links da Kyber.
+   Só existe com JavaScript (html.ab-espera); sem ele, ou com movimento reduzido, a página aparece direto. */
+
+/* Enquanto espera, a página fica parada no quadro zero, sem rolar. */
+.ab-espera .page *, .ab-espera .page *::before, .ab-espera .page *::after { animation-play-state: paused !important; }
+html.ab-espera, .ab-espera body { overflow: hidden; }
+/* A tela de carregamento anda mesmo enquanto o is-wait do site segura o resto. */
+.is-wait .ab *, .is-wait .ab *::before, .is-wait .ab *::after { animation-play-state: running !important; }
+
+/* Logo oficial (SVG em contorno, reference/abertura/logo-oficial.svg). Proporção 2668 x 396. */
+.lg-oficial { display: block; width: 100%; height: auto; aspect-ratio: 2668 / 396; }
+
+/* Na pílula do topo vai a logo. A pílula só esmaece; quem chega é a logo que voou. */
+.badge.badge-logo { padding: 14px 24px; }
+.badge-logo .lg { position: relative; display: block; width: 168px; }
+.ab-com .badge { animation: ab-surge .8s .15s var(--ease) both; }
+.ab-espera .badge-logo .lg, .ab-saindo .badge-logo .lg { opacity: 0; }
+
+.ab {
+  --p: 0;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  visibility: hidden;
+  pointer-events: none;
+}
+.ab-espera .ab, .ab-saindo .ab { visibility: visible; }
+.ab-fundo { position: absolute; inset: 0; overflow: hidden; background: rgb(var(--n)); }
+/* A imagem (abertura-pc.webp ou abertura-celular.webp, o JS escolhe e só liga depois de carregada).
+   Enquanto ela não existe, um horizonte de brilho verde em CSS segura o lugar. */
+.ab-imagem {
+  position: absolute;
+  inset: 0;
+  background:
+    var(--ab-img, none) center / cover no-repeat,
+    radial-gradient(70% 22% at 50% 54%, rgb(var(--a) / .2), transparent 70%),
+    radial-gradient(120% 60% at 50% 100%, rgb(var(--a) / .07), transparent 70%),
+    rgb(var(--n));
+  /* Respiro quase parado durante a espera: a imagem chega 3% mais perto. Não é animação de fundo,
+     é só para ela não parecer um papel de parede. */
+  transform: scale(1.06);
+  animation: ab-aproxima 6s cubic-bezier(.2, .7, .3, 1) both;
+}
+/* Véu: um pouco de sombra exatamente atrás da logo e da contagem. */
+.ab-veu { position: absolute; inset: 0; background: radial-gradient(min(620px, 120vw) min(260px, 46vw) at 50% 50%, rgb(var(--n) / .55), transparent 72%); }
+
+/* A passagem (mergulho na imagem e voo da logo) é feita no abertura.js. */
+
+.ab-miolo { position: relative; display: grid; justify-items: center; gap: 22px; }
+.ab-logo { position: relative; display: block; width: min(440px, 76vw); animation: ab-logo-in 1.1s .15s var(--ease) both; }
+.ab-logo .lg-oficial { filter: drop-shadow(0 8px 30px rgb(0 0 0 / .6)); }
+.ab-conta { display: grid; justify-items: center; gap: 10px; animation: ab-surge .8s .5s ease-out both; transition: opacity .25s ease-out, transform .35s ease-in; }
+.ab-num { font: 700 14px/1 var(--mono); letter-spacing: .1em; color: rgb(var(--a2) / .75); font-variant-numeric: tabular-nums; }
+.ab-num b { display: inline-block; min-width: 3ch; text-align: right; font-weight: 800; color: #f3f7f1; }
+.ab-barra { position: relative; width: min(220px, 56vw); height: 3px; overflow: hidden; background: rgb(165 255 190 / .14); border-radius: 3px; }
+.ab-barra i { position: absolute; inset: 0; background: var(--neon); border-radius: inherit; transform: scaleX(calc(var(--p) / 100)); transform-origin: left; }
+
+@keyframes ab-aproxima { from { transform: scale(1.06); } to { transform: scale(1.03); } }
+@keyframes ab-logo-in { from { opacity: 0; transform: translateY(12px) scale(.96); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes ab-surge { from { opacity: 0; } to { opacity: 1; } }
