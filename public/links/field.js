@@ -1,0 +1,226 @@
+// Fundo da /links: uma malha fina de pontos de luz, bem apagada, com nuvens de brilho que andam devagar.
+// Sinais correm pela malha (em linha reta, na horizontal) e deixam um rastro que apaga;
+// alguns pontos piscam sozinhos, e o cursor ou o dedo clareia a região em volta.
+// Script clássico: window.mountField(canvas) devolve uma função que desmonta.
+(function () {
+  'use strict';
+
+  const IVORY = [236, 230, 216];
+  // As cores vêm da paleta da página (--a e --a2 no CSS).
+  const cssColor = (name, fallback) => {
+    const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim().split(/\s+/).map(Number);
+    return v.length === 3 && v.every(n => !isNaN(n)) ? v : fallback;
+  };
+
+  // Ruído de valor suave em 3D (x, y, tempo): dá as nuvens de brilho.
+  function makeNoise(seed) {
+    const p = new Uint8Array(512);
+    let s = seed >>> 0;
+    const rnd = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+    const base = Array.from({ length: 256 }, (_, i) => i);
+    for (let i = 255; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [base[i], base[j]] = [base[j], base[i]]; }
+    for (let i = 0; i < 512; i++) p[i] = base[i & 255];
+    const val = new Float32Array(256).map(() => rnd());
+    const fade = t => t * t * (3 - 2 * t);
+    const h = (x, y, z) => val[p[p[p[x & 255] + (y & 255)] + (z & 255)]];
+    const l = (a, b, t) => a + (b - a) * t;
+    return function (x, y, z) {
+      const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z);
+      const xf = fade(x - xi), yf = fade(y - yi), zf = fade(z - zi);
+      return l(
+        l(l(h(xi, yi, zi), h(xi + 1, yi, zi), xf), l(h(xi, yi + 1, zi), h(xi + 1, yi + 1, zi), xf), yf),
+        l(l(h(xi, yi, zi + 1), h(xi + 1, yi, zi + 1), xf), l(h(xi, yi + 1, zi + 1), h(xi + 1, yi + 1, zi + 1), xf), yf),
+        zf
+      );
+    };
+  }
+
+  window.mountField = function mountField(canvas) {
+    if (!canvas || !canvas.getContext) return () => {};
+    const ctx = canvas.getContext('2d');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const noise = makeNoise(20261209);
+
+    let w = 0, h = 0, dpr = 1, cell = 14, cols = 0, rows = 0;
+    let heat = new Float32Array(0), gain = new Float32Array(0), tone = new Uint8Array(0);
+    let dens = new Float32Array(0), dist = new Float32Array(0), frameNo = 0, far = 1;
+    let sprite = null, raf = 0, last = 0, t = Math.random() * 100, spawnClock = 0;
+    let signals = [];
+    let born = performance.now(); // abertura: o campo acende do centro para fora
+    const mouse = { x: -9999, y: -9999, on: false };
+
+    // Sprite: um ponto macio por cor, desenhado uma vez; o quadro é só drawImage.
+    function buildSprite() {
+      const size = Math.ceil(cell * dpr);
+      sprite = document.createElement('canvas');
+      sprite.width = size * 3; sprite.height = size;
+      const s = sprite.getContext('2d');
+      const GREEN = cssColor('--a', [82, 255, 125]);
+      const MINT = cssColor('--a2', [190, 255, 210]);
+      [GREEN, MINT, IVORY].forEach((c, k) => {
+        const cx = k * size + size / 2, cy = size / 2, r = size * .2;
+        const g = s.createRadialGradient(cx, cy, 0, cx, cy, r);
+        g.addColorStop(0, 'rgba(' + c.join(',') + ',1)');
+        g.addColorStop(.45, 'rgba(' + c.join(',') + ',.55)');
+        g.addColorStop(1, 'rgba(' + c.join(',') + ',0)');
+        s.fillStyle = g;
+        s.beginPath(); s.arc(cx, cy, r, 0, 6.2832); s.fill();
+      });
+      sprite.size = size;
+    }
+
+    function setup() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth; h = window.innerHeight;
+      cell = w < 520 ? 11 : 13;
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+      cols = Math.ceil(w / cell) + 1; rows = Math.ceil(h / cell) + 1;
+      const n = cols * rows;
+      heat = new Float32Array(n); gain = new Float32Array(n); tone = new Uint8Array(n);
+      dens = new Float32Array(n); dist = new Float32Array(n);
+      // Distância de cada ponto ao centro, calculada uma vez (a onda da abertura usa a cada quadro).
+      const cx = w / 2, cy = h * .46;
+      far = Math.hypot(cx, Math.max(cy, h - cy));
+      for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) dist[y * cols + x] = Math.hypot((x + (y & 1) * .5) * cell - cx, y * cell - cy);
+      updateDensity(0, 1);
+      for (let i = 0; i < n; i++) {
+        gain[i] = .45 + Math.random() * .55;
+        tone[i] = Math.random() < .82 ? 0 : 2;
+      }
+      signals = [];
+      buildSprite();
+    }
+
+    // Nuvens: o ruído anda devagar, então cada quadro recalcula só um terço das linhas (em rodízio).
+    function updateDensity(part, parts) {
+      for (let y = part; y < rows; y += parts) {
+        for (let x = 0; x < cols; x++) {
+          dens[y * cols + x] = noise(x * .04, y * .04, t) * .65 + noise(x * .13 + 40, y * .13, t * 1.6) * .35;
+        }
+      }
+    }
+
+    // Um sinal nasce em qualquer ponto da malha e corre em linha reta.
+    function spawn() {
+      const horizontal = true; // só na horizontal: na malha deslocada, a vertical faria zigue-zague
+      const dir = Math.random() < .5 ? 1 : -1;
+      const speed = (horizontal ? 22 : 16) + Math.random() * 20; // células por segundo
+      const len = 10 + Math.floor(Math.random() * 26);
+      if (horizontal) {
+        const y = Math.floor(Math.random() * rows);
+        const x = Math.floor(Math.random() * cols);
+        signals.push({ x, y, dx: dir, dy: 0, left: len, speed, acc: 0 });
+      } else {
+        const x = Math.floor(Math.random() * cols);
+        const y = Math.floor(Math.random() * rows);
+        signals.push({ x, y, dx: 0, dy: dir, left: len, speed, acc: 0 });
+      }
+    }
+
+    function step(dt) {
+      // Sinais
+      spawnClock -= dt;
+      if (spawnClock <= 0) { spawn(); spawnClock = .35 + Math.random() * .7; }
+      for (const s of signals) {
+        s.acc += s.speed * dt;
+        while (s.acc >= 1 && s.left > 0) {
+          s.acc -= 1; s.left--;
+          s.x += s.dx; s.y += s.dy;
+          if (s.x >= 0 && s.x < cols && s.y >= 0 && s.y < rows) heat[s.y * cols + s.x] = 1;
+        }
+      }
+      signals = signals.filter(s => s.left > 0 && s.x >= -1 && s.x <= cols && s.y >= -1 && s.y <= rows);
+      // Pontos que piscam sozinhos
+      const n = cols * rows;
+      const twinkles = Math.max(1, Math.round(n * .0005));
+      for (let k = 0; k < twinkles; k++) { const i = Math.floor(Math.random() * n); heat[i] = Math.max(heat[i], .5 + Math.random() * .4); }
+    }
+
+    function draw(dt) {
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const size = sprite.size, stepPx = cell * dpr;
+      const decay = Math.pow(.09, dt);
+      const mx = mouse.x / cell, my = mouse.y / cell, mr = w < 520 ? 8 : 11;
+      // Abertura: uma onda sai do centro; dentro dela os pontos aparecem, na frente dela eles brilham.
+      // Enquanto a página espera as imagens (html.is-wait), a onda não sai do centro.
+      if (document.documentElement.classList.contains('is-wait')) born = performance.now();
+      const el = reduced ? 99 : (performance.now() - born) / 1000;
+      const intro = el < 2.6;
+      const R = Math.min(el / 1.9, 1.2) * far * 1.08;
+      updateDensity(frameNo++ % 3, 3);
+
+      for (let y = 0; y < rows; y++) {
+        // Linhas alternadas deslocadas meia célula: a malha vira um tecido, não uma grade de planilha.
+        const off = (y & 1) * .5;
+        for (let x = 0; x < cols; x++) {
+          const i = y * cols + x;
+          const d = dens[i];
+          let a = (.1 + Math.max(0, d - .36) * .85) * gain[i];
+          if (mouse.on) {
+            const dist = Math.hypot(x + off - mx, y - my);
+            if (dist < mr) a += (1 - dist / mr) * (1 - dist / mr) * .45;
+          }
+          if (intro) {
+            const dd = dist[i];
+            const rev = Math.max(0, Math.min(1, (R - dd) / 160));
+            const front = Math.max(0, 1 - Math.abs(R - dd) / 46) * Math.max(0, 1 - el / 2.6);
+            a = a * rev + front * .55 * gain[i];
+          }
+          const hot = heat[i];
+          let kind = tone[i], scale = 1;
+          if (hot > .01) {
+            a = Math.max(a, hot * .95);
+            if (hot > .35) { kind = 1; scale = 1 + hot * .7; }
+            heat[i] = hot * decay;
+          }
+          if (a < .02) continue;
+          ctx.globalAlpha = Math.min(a, 1);
+          const sz = size * scale;
+          ctx.drawImage(sprite, kind * size, 0, size, size, (x + off) * stepPx - (sz - size) / 2, y * stepPx - (sz - size) / 2, sz, sz);
+        }
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function frame(now) {
+      raf = requestAnimationFrame(frame);
+      if (now - last < 40) return; // cerca de 25 quadros por segundo: suave para os sinais e leve no celular
+      const dt = Math.min((now - last) / 1000, .1);
+      last = now;
+      t += dt * .05;
+      step(dt);
+      draw(dt);
+    }
+
+    const onResize = () => { setup(); if (reduced) draw(0); };
+    const onMove = e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.on = true; };
+    const onLeave = () => { mouse.on = false; };
+    const onVis = () => {
+      if (document.hidden) { cancelAnimationFrame(raf); raf = 0; }
+      else if (!raf && !reduced) { last = performance.now(); raf = requestAnimationFrame(frame); }
+    };
+
+    setup();
+    if (reduced) draw(0);
+    else { last = performance.now(); raf = requestAnimationFrame(frame); }
+
+    window.addEventListener('resize', onResize, { passive: true });
+    window.addEventListener('pointermove', onMove, { passive: true });
+    window.addEventListener('pointerdown', onMove, { passive: true });
+    document.addEventListener('pointerleave', onLeave);
+    window.addEventListener('blur', onLeave);
+    document.addEventListener('visibilitychange', onVis);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerdown', onMove);
+      document.removeEventListener('pointerleave', onLeave);
+      window.removeEventListener('blur', onLeave);
+      document.removeEventListener('visibilitychange', onVis);
+    };
+  };
+})();

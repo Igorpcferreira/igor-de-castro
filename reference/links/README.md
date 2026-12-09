@@ -1,6 +1,18 @@
-﻿# Igor de Castro — /links
+# Igor de Castro — /links
 
 **Versão atual: IgorOS (25/10/2026).** Escolhida por Igor entre as três direções de `prototipos/` (A · IgorOS, B · Console, C · Stories), que continuam aqui para consulta, com o painel de comparação em `prototipos/index.html`. Substitui a versão de setembro. A página final está em `public/links/`; esta pasta guarda referências e documentação, como acontece com `/modelo`. O histórico das versões anteriores continua em `docs/`.
+
+## Versão Dois Cartões (09/12/2026, local, aguardando o OK do Igor)
+
+A /links virou uma página curta: selo com o nome no topo, dois cartões grandes e o rodapé, sobre o mesmo fundo neural. Inspirada na bio de um criador de sites, com a paleta mármore e sinal.
+
+- **Cartão 1, Faça seu site comigo:** mosaico em duas colunas inclinadas que correm em sentidos opostos, com as capas mais recentes da Kyber (`ecossistema-kyber/vps/midias/portfolio-v2/capas`, copiadas para `public/links/assets/sites/` em 560x350). Ordem do Igor (09/12/2026): Dr. João Pedro, Manu's, Andre Mei, Gabriela Camargo, ABEA-GO, KOUNTING, Aura, BRUMA, Casa Umbra, Lume, alternadas entre as colunas. Jordanna Santos e Infinita Saúde ficam de fora (não foram feitos pelo Igor). As colunas usam `align-items: flex-start`: sem isso a coluna pega a altura do quadro, o loop de -50% não emenda e o site "pula". Leva ao WhatsApp com a mensagem de site pronta.
+- **Cartão 2, Consultoria de IA (Kyber Tech):** imagem parada: fundo `ia-fundo-cerebro-lado.webp` (cérebro de luz verde, gerado no Codex a partir do cérebro da página de IA da Kyber) e o recorte do Igor de camiseta por cima. Leva ao WhatsApp com a mensagem de IA pronta. Prompts em `codex-imagens.md`; as outras opções de fundo continuam em `public/links/assets/cards/`.
+- **Topo:** selo com o nome e "Sites e IA para empresas", um feixe de luz que corre pela borda e um brilho que passa no texto. O rodapé fica logo abaixo dos cartões.
+- **Fundo:** `public/links/field.js`, uma malha fina de pontos de luz em nuvens, com sinais que correm na horizontal e deixam rastro, pontos que piscam e o cursor ou o dedo clareando em volta. Substitui o `neural.js` (o arquivo continua na pasta, sem uso).
+- **Paletas (teste):** as cores saem de `--a`, `--a2` e `--n` no `styles.css`. `?paleta=azul` (ou violeta, ouro, turquesa, rubi, marmore) aplica uma; `?paletas` mostra um seletor embaixo para trocar ao vivo. O fundo e o cérebro (por filtro de cor) acompanham. Escolhida a paleta, o seletor e as que sobrarem saem.
+- **Movimento:** no computador, o cartão sob o cursor cresce, inclina e acende, e o outro apaga e desfoca. No celular, um brilho passa por um cartão de cada vez. `prefers-reduced-motion` deixa tudo parado.
+- A versão IgorOS anterior (index, styles e app) está guardada em `versoes/igoros-2026-11/`. `neural.js`, fontes e `assets/projects/` continuam os mesmos (o site principal usa as capas).
 
 ## Revisão de venda (branch `links-venda`, 19/11/2026, aguardando OK do Igor para publicar)
 
