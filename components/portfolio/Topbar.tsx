@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 const SECTIONS = [
   { id: "experiencia", label: "Experiência" },
@@ -9,12 +9,11 @@ const SECTIONS = [
   { id: "formacao", label: "Formação" },
 ];
 
-// Topo do /portfolio: na abertura é uma faixa da largura da tela; ao rolar (is-docked) vira uma cápsula de vidro
-// sobre o brilho colorido do fundo. Mostra a seção atual e uma barra de progresso da leitura.
+// Topo do /portfolio: na abertura é uma faixa transparente da largura da tela; ao rolar (is-docked) vira uma barra
+// escura e discreta. Marca a seção atual.
 export default function Topbar({ resume, photo }: { resume: string; photo: string }) {
   const [docked, setDocked] = useState(false);
   const [active, setActive] = useState("");
-  const nav = useRef<HTMLElement>(null);
 
   useEffect(() => {
     let frame = 0;
@@ -22,8 +21,6 @@ export default function Topbar({ resume, photo }: { resume: string; photo: strin
       frame = 0;
       const y = window.scrollY;
       setDocked(y > 24);
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      nav.current?.style.setProperty("--p", String(max > 0 ? Math.min(y / max, 1) : 0));
       // Seção atual: a última cujo topo já passou de 40% da tela.
       let current = "";
       for (const section of SECTIONS) {
@@ -46,7 +43,7 @@ export default function Topbar({ resume, photo }: { resume: string; photo: strin
   }, []);
 
   return (
-    <nav ref={nav} className={docked ? "topbar is-docked" : "topbar"} aria-label="Seções">
+    <nav className={docked ? "topbar is-docked" : "topbar"} aria-label="Seções">
       <a className="brand" href="/" title="Página inicial">
         <img src={photo} alt="" width={32} height={32} />
         <span className="brand-text">
@@ -56,7 +53,7 @@ export default function Topbar({ resume, photo }: { resume: string; photo: strin
       </a>
       <span className="nav-links">
         {SECTIONS.map((section) => (
-          <a key={section.id} href={`#${section.id}`} className={active === section.id ? "is-active" : undefined} data-s={section.id}>
+          <a key={section.id} href={`#${section.id}`} className={active === section.id ? "is-active" : undefined}>
             {section.label}
           </a>
         ))}
@@ -67,7 +64,6 @@ export default function Topbar({ resume, photo }: { resume: string; photo: strin
         </svg>
         Currículo
       </a>
-      <span className="progress" aria-hidden="true" />
     </nav>
   );
 }

@@ -16,23 +16,6 @@ import {
   works,
 } from "@/data/portfolio";
 import "./portfolio.css";
-import type { CSSProperties } from "react";
-
-// Paleta do /portfolio (canais RGB, usados como rgb(var(--c) / alfa) no CSS). Cada bloco ganha a sua cor.
-const C = {
-  green: "82 255 125",
-  teal: "45 226 200",
-  sky: "92 196 255",
-  violet: "167 139 250",
-  amber: "255 196 107",
-  rose: "255 122 168",
-};
-const tint = (c: string) => ({ "--c": c }) as CSSProperties;
-const factColors = [C.green, C.sky, C.violet, C.amber];
-const jobColors: Record<string, string> = { "Minsait · Grupo Indra": C.sky, DocNix: C.violet, Kyber: C.green, "Fundação Jaime Câmara": C.amber };
-const skillColors = [C.amber, C.sky, C.teal, C.violet];
-const productColors = [C.teal, C.violet, C.rose];
-const kindColors: Record<string, string> = { Cliente: C.green, "Marca própria": C.amber, "Site de atleta": C.sky, Conceito: C.violet };
 
 const title = "Igor de Castro · Desenvolvedor Full Stack Pleno";
 const description =
@@ -89,12 +72,6 @@ export default function Portfolio() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
       <Field />
-      <div className="aurora" aria-hidden="true">
-        <i />
-        <i />
-        <i />
-        <i />
-      </div>
 
       <div className="pf">
         <Topbar resume={profile.resumes[0].href} photo={profile.photo} />
@@ -104,14 +81,11 @@ export default function Portfolio() {
             <img src={profile.photo} alt="Igor de Castro" width={220} height={220} fetchPriority="high" />
           </span>
           <div className="hero-copy">
-            <p className="eyebrow">
-              <i className="dot" aria-hidden="true" />
-              {profile.location}
-            </p>
             <h1>{profile.name}</h1>
-            <p className="role">
-              {profile.role}
-              <span>{profile.focus}</span>
+            <p className="role">{profile.role}</p>
+            <p className="meta">
+              {profile.focus}
+              <span>{profile.location}</span>
             </p>
           </div>
           <p className="summary">{profile.summary}</p>
@@ -136,7 +110,7 @@ export default function Portfolio() {
           </div>
           <dl className="facts">
             {facts.map((fact, k) => (
-              <div key={fact.label} style={tint(factColors[k % factColors.length])}>
+              <div key={fact.label}>
                 <dt>{fact.value}</dt>
                 <dd>{fact.label}</dd>
               </div>
@@ -148,7 +122,7 @@ export default function Portfolio() {
           <h2 id="t-exp">Experiência</h2>
           <ol className="timeline">
             {experience.map((job) => (
-              <li key={job.company} className="job card-c" style={tint(jobColors[job.company] ?? C.green)}>
+              <li key={job.company} className="job">
                 <div className="job-head">
                   <h3>{job.company}</h3>
                   <p className="job-detail">{job.detail}</p>
@@ -181,8 +155,8 @@ export default function Portfolio() {
         <section id="competencias" className="section reveal" aria-labelledby="t-skills">
           <h2 id="t-skills">Competências</h2>
           <div className="skills">
-            {skills.map((group, k) => (
-              <div key={group.group} className="skill card-c" style={tint(skillColors[k % skillColors.length])}>
+            {skills.map((group) => (
+              <div key={group.group} className="skill">
                 <h3>{group.group}</h3>
                 <p className="chips">
                   {group.items.map((item) => (
@@ -199,11 +173,11 @@ export default function Portfolio() {
           <h3 className="sub sub-first">Open source</h3>
           <p className="section-lead">Ferramentas gratuitas que desenvolvo e mantenho, com o código aberto no GitHub para a comunidade.</p>
           <div className="products">
-            {products.map((product, k) => (
+            {products.map((product) => (
               <article
                 key={product.name}
-                className={product.image ? "product card-c" : "product product-text card-c"}
-                style={tint(productColors[k % productColors.length])}
+                className={product.image ? "product" : "product product-text"}
+               
               >
                 {product.image && product.video && (
                   <button
@@ -254,8 +228,8 @@ export default function Portfolio() {
               <li key={item.slug}>
                 <button
                   type="button"
-                  className="work card-c"
-                  style={tint(kindColors[item.kind] ?? C.green)}
+                  className="work"
+                 
                   data-video={item.video}
                   data-title={item.name}
                   data-href={item.href}
@@ -282,7 +256,7 @@ export default function Portfolio() {
         <section id="formacao" className="section reveal" aria-labelledby="t-edu">
           <h2 id="t-edu">Formação</h2>
           <div className="edu">
-            <div className="edu-main card-c" style={tint(C.sky)}>
+            <div className="edu-main">
               <h3>{education.course}</h3>
               <p className="job-detail">
                 {education.school} · {education.period}
@@ -293,7 +267,7 @@ export default function Portfolio() {
                 ))}
               </ul>
             </div>
-            <div className="card-c" style={tint(C.teal)}>
+            <div>
               <h3>Cursos</h3>
               <ul className="plain">
                 {courses.map((course) => (
@@ -301,7 +275,7 @@ export default function Portfolio() {
                 ))}
               </ul>
             </div>
-            <div className="card-c" style={tint(C.rose)}>
+            <div>
               <h3>Idiomas</h3>
               <ul className="plain">
                 {languages.map((language) => (
@@ -315,7 +289,6 @@ export default function Portfolio() {
         </section>
 
         <footer className="contact reveal">
-          <span className="contact-glow" aria-hidden="true" />
           <h2>Vamos conversar?</h2>
           <p>Respondo por e-mail ou LinkedIn.</p>
           <div className="actions">

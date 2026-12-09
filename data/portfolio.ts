@@ -31,12 +31,11 @@ export const links = [
 ] as const;
 
 // Números contados a partir do currículo e da lista de projetos abaixo (works + Compressify e QR Code Studio).
-// "Sistemas do setor público": os sistemas listados no currículo na Minsait, contados sem citar nome.
+// "Sistemas do setor público": mais de cinco na Minsait, contados sem citar nome (informado pelo Igor em 09/12/2026).
 export const facts = [
   { value: "+4", label: "anos em tecnologia" },
   { value: "13", label: "projetos no ar" },
-  { value: "5", label: "sistemas do setor público" },
-  { value: "2", label: "promoções na DocNix" },
+  { value: "+5", label: "sistemas do setor público" },
 ];
 
 export interface Role {
