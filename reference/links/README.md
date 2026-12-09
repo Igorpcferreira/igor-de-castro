@@ -9,7 +9,7 @@ A /links virou uma página curta: selo com o nome no topo, dois cartões grandes
 - **Cartão 1, Faça seu site comigo:** mosaico em duas colunas inclinadas que correm em sentidos opostos, com as capas mais recentes da Kyber (`ecossistema-kyber/vps/midias/portfolio-v2/capas`, copiadas para `public/links/assets/sites/` em 560x350). Ordem do Igor (09/12/2026): Dr. João Pedro, Manu's, Andre Mei, Gabriela Camargo, ABEA-GO, KOUNTING, Aura, BRUMA, Casa Umbra, Lume, alternadas entre as colunas. Jordanna Santos e Infinita Saúde ficam de fora (não foram feitos pelo Igor). As colunas usam `align-items: flex-start`: sem isso a coluna pega a altura do quadro, o loop de -50% não emenda e o site "pula". Leva ao WhatsApp com a mensagem de site pronta.
 - **Cartão 2, Consultoria de IA (Kyber Tech):** imagem parada: fundo `ia-fundo-cerebro-lado.webp` (cérebro de luz verde, gerado no Codex a partir do cérebro da página de IA da Kyber) e o recorte do Igor de camiseta por cima. Leva ao WhatsApp com a mensagem de IA pronta. Prompts em `codex-imagens.md`; as outras opções de fundo continuam em `public/links/assets/cards/`.
 - **Topo:** selo com o nome e "Sites e IA para empresas", um feixe de luz que corre pela borda e um brilho que passa no texto. O rodapé fica logo abaixo dos cartões.
-- **Fundo:** `public/links/field.js`, uma malha fina de pontos de luz em nuvens, com sinais que correm na horizontal e deixam rastro, pontos que piscam e o cursor ou o dedo clareando em volta. Substitui o `neural.js` (o arquivo continua na pasta, sem uso).
+- **Fundo:** `public/links/field.js`, desenhado em WebGL desde 09/12/2026 (antes era um `drawImage` por ponto em 2D, uns 50 ms por quadro, a causa da lentidão; o 2D ficou como reserva), uma malha fina de pontos de luz em nuvens, com sinais que correm na horizontal e deixam rastro, pontos que piscam e o cursor ou o dedo clareando em volta. Substitui o `neural.js` (o arquivo continua na pasta, sem uso).
 - **Paletas (teste):** as cores saem de `--a`, `--a2` e `--n` no `styles.css`. `?paleta=azul` (ou violeta, ouro, turquesa, rubi, marmore) aplica uma; `?paletas` mostra um seletor embaixo para trocar ao vivo. O fundo e o cérebro (por filtro de cor) acompanham. Escolhida a paleta, o seletor e as que sobrarem saem.
 - **Movimento:** no computador, o cartão sob o cursor cresce, inclina e acende, e o outro apaga e desfoca. No celular, um brilho passa por um cartão de cada vez. `prefers-reduced-motion` deixa tudo parado.
 - A versão IgorOS anterior (index, styles e app) está guardada em `versoes/igoros-2026-11/`. `neural.js`, fontes e `assets/projects/` continuam os mesmos (o site principal usa as capas).
@@ -29,7 +29,7 @@ O restante deste documento descreve a versão de 25/10.
 
 ## Abrir
 
-- Arquivo final: `../../public/links/index.html`.
+- Arquivo final: `../../public/index.html` (a página virou a raiz do site em 09/12/2026; estilos, scripts e imagens continuam em `public/links/`, referenciados por caminho absoluto `/links/...`). O endereço antigo `/links/` redireciona para `/` pelo `vercel.json` e pelo `public/_redirects`.
 - Em `next dev`, abra `/links/index.html`; no export estático ou num servidor estático simples, `/links/`. O `.claude/launch.json` do worktree serve a raiz do repositório: `/public/links/` e `/reference/links/prototipos/`.
 - Imagem de compartilhamento: `docs/og.html` é a fonte e `docs/render-og.cjs` gera `public/links/assets/og-image.jpg` (JPEG, cerca de 85 KB, para a prévia do WhatsApp).
 - Guia do Instagram: `INSTAGRAM.md`.

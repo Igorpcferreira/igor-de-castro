@@ -4,10 +4,10 @@ export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Igor de Castro — Sites, sistemas e automações sob medida",
+    name: "Igor de Castro · Desenvolvedor Full Stack",
     short_name: "Igor de Castro",
     description:
-      "Desenvolvedor Full Stack e cofundador da Kyber Tech. Sites, sistemas e automações sob medida para o seu negócio.",
+      "Portfólio e currículo de Igor de Castro, Desenvolvedor Full Stack Pleno e cofundador da Kyber.",
     start_url: "/",
     display: "standalone",
     background_color: "#070908",

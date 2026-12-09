@@ -37,7 +37,10 @@
 
   window.mountField = function mountField(canvas) {
     if (!canvas || !canvas.getContext) return () => {};
-    const ctx = canvas.getContext('2d');
+    // Desenho pela placa de vídeo (WebGL): um ponto por célula, num único comando por quadro.
+    // Sem WebGL, cai no caminho antigo em 2D (um drawImage por ponto, bem mais pesado).
+    const gl = makeGL(canvas);
+    const ctx = gl ? null : canvas.getContext('2d');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const noise = makeNoise(20261209);
 
@@ -89,7 +92,7 @@
         tone[i] = Math.random() < .82 ? 0 : 2;
       }
       signals = [];
-      buildSprite();
+      if (gl) setupGL(n); else buildSprite();
     }
 
     // Nuvens: o ruído anda devagar, então cada quadro recalcula só um terço das linhas (em rodízio).
@@ -137,7 +140,109 @@
       for (let k = 0; k < twinkles; k++) { const i = Math.floor(Math.random() * n); heat[i] = Math.max(heat[i], .5 + Math.random() * .4); }
     }
 
+    // ---------- WebGL ----------
+    let glPos = null, glDyn = null, glDynData = null, glCount = 0;
+    function setupGL(n) {
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      const pos = new Float32Array(n * 2);
+      for (let y = 0; y < rows; y++) {
+        const off = (y & 1) * .5;
+        for (let x = 0; x < cols; x++) {
+          const i = y * cols + x;
+          pos[i * 2] = (x + off) * cell + cell / 2;
+          pos[i * 2 + 1] = y * cell + cell / 2;
+        }
+      }
+      if (!glPos) glPos = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, glPos);
+      gl.bufferData(gl.ARRAY_BUFFER, pos, gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(gl.loc.pos);
+      gl.vertexAttribPointer(gl.loc.pos, 2, gl.FLOAT, false, 0, 0);
+      glDynData = new Float32Array(n * 3);
+      if (!glDyn) glDyn = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, glDyn);
+      gl.bufferData(gl.ARRAY_BUFFER, glDynData.byteLength, gl.DYNAMIC_DRAW);
+      gl.enableVertexAttribArray(gl.loc.dyn);
+      gl.vertexAttribPointer(gl.loc.dyn, 3, gl.FLOAT, false, 0, 0);
+      gl.uniform2f(gl.loc.view, w, h);
+      gl.uniform1f(gl.loc.size, cell * dpr);
+      const GREEN = cssColor('--a', [82, 255, 125]).map(v => v / 255);
+      const MINT = cssColor('--a2', [190, 255, 210]).map(v => v / 255);
+      gl.uniform3fv(gl.loc.c0, GREEN); gl.uniform3fv(gl.loc.c1, MINT); gl.uniform3fv(gl.loc.c2, IVORY.map(v => v / 255));
+      glCount = n;
+    }
+
+    // Mesma conta do caminho 2D, mas em vez de desenhar, grava (alfa, cor, escala) de cada ponto.
+    function drawGL(dt) {
+      const decay = Math.pow(.09, dt);
+      const mx = mouse.x / cell, my = mouse.y / cell, mr = w < 520 ? 8 : 11;
+      if (document.documentElement.classList.contains('is-wait')) born = performance.now();
+      const el = reduced ? 99 : (performance.now() - born) / 1000;
+      const intro = el < 2.6;
+      const R = Math.min(el / 1.9, 1.2) * far * 1.08;
+      updateDensity(frameNo++ % 3, 3);
+      const out = glDynData;
+      for (let y = 0; y < rows; y++) {
+        const off = (y & 1) * .5;
+        for (let x = 0; x < cols; x++) {
+          const i = y * cols + x;
+          let a = (.1 + Math.max(0, dens[i] - .36) * .85) * gain[i];
+          if (mouse.on) {
+            const dm = Math.hypot(x + off - mx, y - my);
+            if (dm < mr) a += (1 - dm / mr) * (1 - dm / mr) * .45;
+          }
+          if (intro) {
+            const dd = dist[i];
+            const rev = Math.max(0, Math.min(1, (R - dd) / 160));
+            const front = Math.max(0, 1 - Math.abs(R - dd) / 46) * Math.max(0, 1 - el / 2.6);
+            a = a * rev + front * .55 * gain[i];
+          }
+          const hot = heat[i];
+          let kind = tone[i], scale = 1;
+          if (hot > .01) {
+            a = Math.max(a, hot * .95);
+            if (hot > .35) { kind = 1; scale = 1 + hot * .7; }
+            heat[i] = hot * decay;
+          }
+          const o = i * 3;
+          out[o] = a < .02 ? 0 : Math.min(a, 1); out[o + 1] = kind; out[o + 2] = scale;
+        }
+      }
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.bindBuffer(gl.ARRAY_BUFFER, glDyn);
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, out);
+      gl.drawArrays(gl.POINTS, 0, glCount);
+    }
+
+    function makeGL(cv) {
+      let g = null;
+      try { g = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'low-power' }); } catch (e) { g = null; }
+      if (!g) return null;
+      const vs = `attribute vec2 p;attribute vec3 d;uniform vec2 view;uniform float size;varying float va;varying float vk;
+        void main(){vec2 c=p/view*2.0-1.0;gl_Position=vec4(c.x,-c.y,0.0,1.0);gl_PointSize=size*d.z;va=d.x;vk=d.y;}`;
+      // O ponto macio do sprite antigo: raio de 20% da célula, gradiente 1 -> .55 (45%) -> 0.
+      const fs = `precision mediump float;varying float va;varying float vk;uniform vec3 c0;uniform vec3 c1;uniform vec3 c2;
+        void main(){if(va<=0.0)discard;float t=length(gl_PointCoord-0.5)/0.2;if(t>=1.0)discard;
+        float g=t<0.45?mix(1.0,0.55,t/0.45):mix(0.55,0.0,(t-0.45)/0.55);
+        vec3 col=vk<0.5?c0:(vk<1.5?c1:c2);float a=g*va;gl_FragColor=vec4(col*a,a);}`;
+      const sh = (type, src) => { const o = g.createShader(type); g.shaderSource(o, src); g.compileShader(o); return g.getShaderParameter(o, g.COMPILE_STATUS) ? o : null; };
+      const v = sh(g.VERTEX_SHADER, vs), f = sh(g.FRAGMENT_SHADER, fs);
+      if (!v || !f) return null;
+      const prog = g.createProgram(); g.attachShader(prog, v); g.attachShader(prog, f); g.linkProgram(prog);
+      if (!g.getProgramParameter(prog, g.LINK_STATUS)) return null;
+      g.useProgram(prog);
+      g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA);
+      g.loc = {
+        pos: g.getAttribLocation(prog, 'p'), dyn: g.getAttribLocation(prog, 'd'),
+        view: g.getUniformLocation(prog, 'view'), size: g.getUniformLocation(prog, 'size'),
+        c0: g.getUniformLocation(prog, 'c0'), c1: g.getUniformLocation(prog, 'c1'), c2: g.getUniformLocation(prog, 'c2'),
+      };
+      return g;
+    }
+
     function draw(dt) {
+      if (gl) { drawGL(dt); return; }
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       const size = sprite.size, stepPx = cell * dpr;
@@ -186,7 +291,8 @@
 
     function frame(now) {
       raf = requestAnimationFrame(frame);
-      if (now - last < 40) return; // cerca de 25 quadros por segundo: suave para os sinais e leve no celular
+      // Com WebGL o quadro custa menos de 1 ms: roda até 60 quadros por segundo. No caminho 2D, segura em ~25.
+      if (now - last < (gl ? 15 : 40)) return;
       const dt = Math.min((now - last) / 1000, .1);
       last = now;
       t += dt * .05;

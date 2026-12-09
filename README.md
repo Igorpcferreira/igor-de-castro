@@ -27,35 +27,29 @@ O build de produção é gerado em `out/`.
 ## Estrutura
 
 ```text
-app/                         layout, metadados, estilos e página
-components/NeuralBackground  engine do fundo em rede neural (matemática intocável)
-components/BackgroundVeil    véu que escurece o fundo com a rolagem
-components/journey/          a página: trilha, montador, folhas, dock e ícones
-data/journey.ts              conteúdo, projetos, preço, dúvidas e o WhatsApp
-public/                      fotos, currículos, ícones e imagem de compartilhamento
-public/links/                página da bio do Instagram, servida em /links
+public/index.html            página inicial (links da bio), HTML puro; usa os arquivos de public/links/
+public/links/                estilos, scripts (field.js, o fundo em WebGL) e imagens da página inicial
+app/portfolio/               /portfolio: portfólio e currículo para recrutador (Next, export estático)
+components/portfolio/        fundo de pontos e player de vídeo do /portfolio
+data/portfolio.ts            conteúdo do /portfolio (vem do currículo publicado)
+public/portfolio/            foto e capas dos projetos do /portfolio
 public/modelo/               portfólio de modelo, servido em /modelo
-reference/                   protótipos e materiais de referência
+components/journey/          página antiga (Jornada), fora do ar desde 09/12/2026, guardada como arquivo
+vercel.json                  redirecionamento de /links para / e cache (Vercel)
+public/_redirects, _headers  as mesmas regras para a Cloudflare
+reference/                   protótipos, materiais e o estudo de hospedagem (hospedagem-cloudflare.md)
 ```
 
-## A página
+## Rotas
 
-- **Abertura:** retrato no nó de partida, o selo da Kyber, a proposta e três números (4+ anos, 11 projetos no ar, 950+ testes nos produtos).
-- **Trilha:** um pulso de luz desce pela trilha com a rolagem e acende os nós: PUC Goiás, suporte técnico, DocNix, Minsait · Grupo Indra, Kyber Tech, projetos, serviços e como funciona. Algumas paradas destravam conquistas, avisadas no topo; no computador, um painel fixo mostra a fase e a lista.
-- **Projetos:** os 11 projetos como círculos. Cada um abre uma folha com o vídeo (só depois do toque), o desafio, o que foi feito, o resultado e o WhatsApp já falando do projeto. Conceitos sempre rotulados como conceito.
-- **Fase final, Monte seu projeto:** tipo de negócio, módulos que aparecem num celular de exemplo e prazo. O botão destrava a fase e a mensagem do WhatsApp sai pronta.
-- **Dock:** Conversar sempre embaixo, mais Projetos e Montar no celular; no computador, todos os atalhos, com lupa.
+- **`/`**: a página de links da bio. O selo "Igor de Castro" no topo leva ao `/portfolio/`; no celular, uma linha de
+  luz passa sob o nome a cada 6 s para mostrar que dá para tocar. Manutenção em `reference/links/README.md`.
+- **`/links/`**: endereço antigo, redireciona (301) para `/`.
+- **`/portfolio/`**: experiência, competências, produtos próprios, sites entregues pela Kyber (com vídeo, que só baixa
+  depois do toque), formação e contato. Travas de conteúdo no topo de `data/portfolio.ts`.
 
-Protótipos, decisões e travas de honestidade do conteúdo ficam em `reference/portfolio/`. A imagem de compartilhamento sai de `reference/portfolio/docs/og.html` (veja `render-og.cjs`).
-
-O site está em português. O WhatsApp (556284196646, sem o 9 adicional) está em `data/journey.ts`, o mesmo número da /links e do vCard. Preço e prazos vêm da página de preços da Kyber Tech e precisam ser conferidos quando ela mudar.
-
-## Rota /links
-
-Página da bio do Instagram (versão IgorOS), em HTML, CSS e JavaScript locais em
-`public/links/`, copiados pelo export para `out/links/`. Em `next dev`, abra
-`http://localhost:3000/links/index.html`; no export estático, `/links/`. A
-documentação de manutenção fica em `reference/links/README.md`.
+Em `next dev`, a raiz abre em `http://localhost:3000/index.html`. Para ver o site como em produção, rode `npm run build` e
+sirva a pasta `out/` (o `.claude/launch.json` tem a configuração `out-estatico`).
 
 ## Rota /modelo
 

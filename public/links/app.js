@@ -15,7 +15,7 @@
   if (html.classList.contains('is-wait')) {
     const imgs = Array.from(document.querySelectorAll('.ia-person img, .mosaic-col .tile:nth-child(-n+3) img'));
     const bg = new Image();
-    bg.src = 'assets/cards/ia-fundo-cerebro-lado.webp';
+    bg.src = '/links/assets/cards/ia-fundo-cerebro-lado.webp';
     imgs.push(bg);
     const ready = Promise.all(imgs.map(img => (img.decode ? img.decode() : Promise.resolve()).catch(() => {})));
     Promise.race([ready, new Promise(r => setTimeout(r, 1200))]).then(go);
@@ -78,15 +78,20 @@
           const r = card.getBoundingClientRect();
           const x = (e.clientX - r.left) / r.width;
           const y = (e.clientY - r.top) / r.height;
-          card.style.setProperty('--ry', ((x - .5) * 7).toFixed(2) + 'deg');
-          card.style.setProperty('--rx', ((.5 - y) * 7).toFixed(2) + 'deg');
+          // Até 11 graus para cada lado (antes eram 3,5): o cartão segue o cursor de verdade.
+          card.style.setProperty('--ry', ((x - .5) * 22).toFixed(2) + 'deg');
+          card.style.setProperty('--rx', ((.5 - y) * 22).toFixed(2) + 'deg');
+          card.style.setProperty('--px', (x - .5).toFixed(3));
+          card.style.setProperty('--py', (y - .5).toFixed(3));
+          card.classList.add('is-tilting');
           card.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
           card.style.setProperty('--my', (y * 100).toFixed(1) + '%');
         });
       });
       card.addEventListener('pointerleave', () => {
         cancelAnimationFrame(frame);
-        ['--rx', '--ry', '--mx', '--my'].forEach(p => card.style.removeProperty(p));
+        card.classList.remove('is-tilting');
+        ['--rx', '--ry', '--mx', '--my', '--px', '--py'].forEach(p => card.style.removeProperty(p));
       });
     });
   }

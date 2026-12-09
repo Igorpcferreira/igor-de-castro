@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
-import { SITE_URL } from "@/data/journey";
+import { SITE_URL } from "@/data/portfolio";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -13,27 +13,19 @@ const jetBrainsMono = JetBrains_Mono({
   subsets: ["latin"],
 });
 
-const siteTitle = "Igor de Castro — Sites, sistemas e automações sob medida";
+// Padrão das rotas do Next (hoje só o /portfolio, que sobrescreve título, descrição e canonical).
+const siteTitle = "Igor de Castro · Desenvolvedor Full Stack Pleno";
 const siteDescription =
-  "Desenvolvedor Full Stack e cofundador da Kyber Tech. Sites, sistemas e automações sob medida, com projetos reais, preço claro e conversa direta no WhatsApp.";
+  "Portfólio e currículo de Igor de Castro: Desenvolvedor Full Stack Pleno (Java, Spring Boot, Angular, React) e cofundador da Kyber.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: siteTitle,
   description: siteDescription,
-  keywords: [
-    "Igor de Castro",
-    "criação de sites Goiânia",
-    "site para pequenos negócios",
-    "automação de WhatsApp",
-    "sistema sob medida",
-    "desenvolvedor full stack",
-    "Kyber Tech",
-  ],
+  keywords: ["Igor de Castro", "desenvolvedor full stack", "Java", "Spring Boot", "Angular", "React", "Next.js", "Goiânia", "currículo"],
   authors: [{ name: "Igor de Castro", url: SITE_URL }],
   creator: "Igor de Castro",
   manifest: "/manifest.webmanifest",
-  alternates: { canonical: "/" },
   icons: {
     icon: [
       { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
@@ -45,7 +37,6 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "pt_BR",
-    url: "/",
     siteName: "Igor de Castro",
     title: siteTitle,
     description: siteDescription,
@@ -73,10 +64,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR" className={`${spaceGrotesk.variable} ${jetBrainsMono.variable}`} suppressHydrationWarning>
-      <head>
-        {/* Marca que há JavaScript antes da primeira pintura: só então os cartões entram com animação. */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
-      </head>
       <body>{children}</body>
     </html>
   );

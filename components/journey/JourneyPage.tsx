@@ -1,6 +1,9 @@
+// Página antiga (direção Jornada), fora do ar desde 09/12/2026: o site virou a página de links na raiz e o /portfolio.
+// Fica aqui como arquivo; para voltar a usar, importe este componente numa rota.
 import BackgroundVeil from "@/components/BackgroundVeil";
 import NeuralBackground from "@/components/NeuralBackground";
 import Journey from "@/components/journey/Journey";
+import "./journey.css";
 import { profile, SITE_URL, socials } from "@/data/journey";
 
 // Dados estruturados só com fatos publicados no próprio site.
