@@ -89,13 +89,11 @@ img, svg, canvas { display: block; max-width: 100%; }
 .badge { color: inherit; cursor: pointer; transition: background .4s var(--ease), box-shadow .4s var(--ease); }
 .badge::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(var(--a) / .55), 0 0 22px rgb(var(--a) / .18); opacity: 0; transition: opacity .4s var(--ease); pointer-events: none; }
 .badge-glow { transition: transform .5s var(--ease); }
-.badge-pulse { transition: transform .4s var(--spring), box-shadow .4s var(--ease); }
 .badge-name { transition: color .4s var(--ease); }
 @media (hover: hover) and (pointer: fine) {
   .badge:hover { background: linear-gradient(180deg, rgb(26 32 28 / .9), rgb(12 15 13 / .9)); }
   .badge:hover::after { opacity: 1; }
   .badge:hover .badge-glow { transform: scale(1.15); }
-  .badge:hover .badge-pulse { transform: scale(1.45); box-shadow: 0 0 18px var(--neon); }
   .badge:hover .badge-name { color: #fff; }
 }
 /* "scale" (e não transform): a animação de entrada segura o transform do selo. */
@@ -103,20 +101,28 @@ img, svg, canvas { display: block; max-width: 100%; }
 .badge:focus-visible { outline: 2px solid var(--neon); outline-offset: 4px; }
 .badge:focus-visible::after { opacity: 1; }
 
-/* Rodapé: "© 2026 · Igor de Castro" leva ao portfólio. Seta reta (link interno) em vez da diagonal da Kyber. */
+/* Símbolo </> no lugar do ponto: os sinais respiram para fora de tempos em tempos e a barra dá meia-volta.
+   No hover eles abrem e ficam abertos, a barra gira e tudo acende. */
+.code { display: inline-flex; align-items: center; font-family: var(--mono); font-size: 12.5px; font-weight: 800; line-height: 1; color: var(--neon); text-shadow: 0 0 10px rgb(var(--a) / .7); letter-spacing: -.04em; }
+.code i { display: inline-block; font-style: normal; transition: transform .45s var(--spring), color .3s var(--ease), text-shadow .3s var(--ease); }
+.c-lt { animation: c-lt 4.5s 1.6s var(--ease) infinite; }
+.c-gt { animation: c-gt 4.5s 1.6s var(--ease) infinite; }
+.c-sl { color: var(--neon-bright); animation: c-sl 4.5s 1.6s var(--ease) infinite; }
+@keyframes c-lt { 0%, 62%, 100% { transform: none; } 72%, 86% { transform: translateX(-2.5px); } }
+@keyframes c-gt { 0%, 62%, 100% { transform: none; } 72%, 86% { transform: translateX(2.5px); } }
+@keyframes c-sl { 0%, 64% { transform: none; } 80%, 100% { transform: rotate(180deg); } }
+@media (hover: hover) and (pointer: fine) {
+  .badge:hover .code i { animation: none; }
+  .badge:hover .c-lt { transform: translateX(-3px); }
+  .badge:hover .c-gt { transform: translateX(3px); }
+  .badge:hover .c-sl { transform: rotate(360deg) scale(1.15); color: #fff; text-shadow: 0 0 12px rgb(var(--a2)); }
+  .badge:hover .badge-mark { background: radial-gradient(circle at 35% 30%, rgb(var(--a2) / .45), rgb(var(--a) / .12) 70%); border-color: rgb(var(--a) / .7); box-shadow: 0 0 16px rgb(var(--a) / .35); }
+}
+.badge-mark { transition: background .4s var(--ease), border-color .4s var(--ease), box-shadow .4s var(--ease); }
+
+/* Rodapé: "© 2026 · Igor de Castro" leva ao portfólio, com o mesmo estilo do link da Kyber. */
 .foot-kyber.foot-pf { color: rgb(236 230 216 / .62); font-size: 12.5px; }
 .foot-kyber.foot-pf b { font-weight: 600; color: rgb(236 230 216 / .85); }
-.foot-kyber.foot-pf .fk-arrow i + i { transform: translateX(-110%); }
-.foot-kyber.foot-pf:hover .fk-arrow i:first-child, .foot-kyber.foot-pf:focus-visible .fk-arrow i:first-child { transform: translateX(110%); }
-.foot-kyber.foot-pf:hover .fk-arrow i + i, .foot-kyber.foot-pf:focus-visible .fk-arrow i + i { transform: none; opacity: 1; transition-delay: .08s; }
-@media (hover: none), (pointer: coarse) {
-  .foot-kyber.foot-pf .fk-text::after { animation: pf-line 6s 2.6s var(--ease) infinite; }
-  .foot-kyber.foot-pf .fk-arrow i:first-child { animation: pf-out 6s 2.6s var(--ease) infinite; }
-  .foot-kyber.foot-pf .fk-arrow i + i { animation: pf-in 6s 2.6s var(--ease) infinite; }
-}
-@keyframes pf-line { 0% { transform: scaleX(0); transform-origin: left; } 12% { transform: scaleX(1); transform-origin: left; } 24% { transform: scaleX(1); transform-origin: right; } 34%, 100% { transform: scaleX(0); transform-origin: right; } }
-@keyframes pf-out { 0%, 6% { transform: none; opacity: 1; } 14%, 100% { transform: translateX(110%); opacity: 0; } }
-@keyframes pf-in { 0%, 8% { transform: translateX(-110%); opacity: 0; } 17%, 100% { transform: none; opacity: 1; } }
 
 /* Cartões e rodapé formam um bloco só, centralizado na tela. */
 .center { display: grid; align-content: center; justify-items: center; width: 100%; }
@@ -149,14 +155,21 @@ img, svg, canvas { display: block; max-width: 100%; }
 .fk-text { position: relative; }
 .fk-text::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: linear-gradient(90deg, transparent, rgb(var(--a)) 30%, rgb(var(--a2)) 70%, transparent); box-shadow: 0 0 8px rgb(var(--a) / .7); transform: scaleX(0); transform-origin: left; transition: transform .55s var(--ease); }
 .foot-kyber b { transition: color .4s var(--ease), text-shadow .4s var(--ease); }
+/* A seta não aparece parada: no hover ela entra pela diagonal, de baixo para cima. No celular (sem hover),
+   linha e seta passam sozinhas de tempos em tempos, um link de cada vez. */
 .fk-arrow { position: relative; display: inline-block; width: 1em; height: 1em; overflow: hidden; color: var(--neon); line-height: 1; }
-.fk-arrow i { position: absolute; inset: 0; font-style: normal; transition: transform .45s var(--ease), opacity .45s var(--ease); }
-.fk-arrow i + i { transform: translate(-110%, 110%); opacity: 0; }
+.fk-arrow i { position: absolute; inset: 0; font-style: normal; transform: translate(-110%, 110%); opacity: 0; transition: transform .45s var(--ease), opacity .45s var(--ease); }
 .foot-kyber:hover, .foot-kyber:focus-visible { color: rgb(236 230 216 / .92); }
 .foot-kyber:hover .fk-text::after, .foot-kyber:focus-visible .fk-text::after { transform: scaleX(1); }
 .foot-kyber:hover b, .foot-kyber:focus-visible b { color: var(--neon-bright); text-shadow: 0 0 14px rgb(var(--a) / .55); }
-.foot-kyber:hover .fk-arrow i:first-child, .foot-kyber:focus-visible .fk-arrow i:first-child { transform: translate(110%, -110%); opacity: 0; }
-.foot-kyber:hover .fk-arrow i + i, .foot-kyber:focus-visible .fk-arrow i + i { transform: none; opacity: 1; transition-delay: .08s; }
+.foot-kyber:hover .fk-arrow i, .foot-kyber:focus-visible .fk-arrow i { transform: none; opacity: 1; transition-delay: .08s; }
+@media (hover: none), (pointer: coarse) {
+  .foot-kyber .fk-text::after { animation: fk-line 8s 2.6s var(--ease) infinite; }
+  .foot-kyber .fk-arrow i { animation: fk-arrow 8s 2.6s var(--ease) infinite; }
+  .foot-kyber.foot-pf .fk-text::after, .foot-kyber.foot-pf .fk-arrow i { animation-delay: 6.6s; }
+}
+@keyframes fk-line { 0% { transform: scaleX(0); transform-origin: left; } 9% { transform: scaleX(1); transform-origin: left; } 22% { transform: scaleX(1); transform-origin: right; } 30%, 100% { transform: scaleX(0); transform-origin: right; } }
+@keyframes fk-arrow { 0%, 4% { transform: translate(-110%, 110%); opacity: 0; } 12%, 22% { transform: none; opacity: 1; } 30%, 100% { transform: translate(110%, -110%); opacity: 0; } }
 .foot-kyber:focus-visible { outline: 2px solid var(--neon); outline-offset: 4px; border-radius: 4px; }
 
 /* Cartão */
