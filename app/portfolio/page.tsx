@@ -222,8 +222,8 @@ export default function Portfolio() {
             ))}
           </div>
 
-          <h3 className="sub">Sites que desenvolvi na Kyber</h3>
-          <p className="section-lead">Do layout à publicação. Toque em um projeto para ver a gravação de tela. Conceitos são marcas fictícias, feitas para explorar técnica.</p>
+          <h3 className="sub">Sites que desenvolvi</h3>
+          <p className="section-lead">Do layout à publicação. Toque em um projeto para ver a gravação de tela. Conceitos são marcas fictícias, e os conceitos não oficiais são releituras de marcas reais, feitos para explorar técnica.</p>
           <ul className="works">
             {works.map((item) => (
               <li key={item.slug}>

@@ -4,6 +4,8 @@
 // as capas foram reduzidas de ecossistema-kyber/vps/midias/portfolio-v2/capas para public/portfolio/projects.
 // Travas de honestidade: o trabalho atual aparece como "Minsait · Grupo Indra", sem nome de projeto nem de cliente
 // de lá; conceitos sempre rotulados como conceito; André Mei é "Site de atleta" (feito para um familiar).
+// Sites de marca (sites-de-marca/<marca>): releitura de marca real, sempre "Conceito não oficial"; capa tirada do
+// site no ar e vídeo servido pelo próprio projeto na Cloudflare (sites-de-marca/LEIA-ME.md, "Fechamento").
 
 // Domínio principal na Vercel: o endereço sem www redireciona (308) para este.
 export const SITE_URL = "https://www.igordecastro.com.br";
@@ -155,7 +157,7 @@ export const products: Product[] = [
   },
 ];
 
-export type WorkKind = "Cliente" | "Marca própria" | "Site de atleta" | "Conceito";
+export type WorkKind = "Cliente" | "Marca própria" | "Site de atleta" | "Conceito" | "Conceito não oficial";
 export interface Work {
   slug: string;
   name: string;
@@ -166,13 +168,15 @@ export interface Work {
   video: string;
 }
 
+// O terceiro argumento é a versão do vídeo na mídia da Kyber ("v2") ou o endereço completo de um vídeo que mora em
+// outro lugar (sites de marca servem o próprio vídeo).
 const work = (slug: string, data: Omit<Work, "slug" | "video">, version = "v2"): Work => ({
   slug,
-  video: `${VIDEO}${slug}/${slug}-${version}.mp4`,
+  video: version.startsWith("https://") ? version : `${VIDEO}${slug}/${slug}-${version}.mp4`,
   ...data,
 });
 
-// Sites que o Igor desenvolveu na Kyber, com gravação de tela (39 s) servida pela mídia da Kyber.
+// Sites que o Igor desenvolveu, na Kyber e por conta própria, com gravação de tela.
 // Jordanna Santos e Infinita Saúde ficam de fora: não foram feitos por ele (mesma regra do mosaico da página inicial).
 export const works: Work[] = [
   work("dr-joao-pedro", { name: "Dr. João Pedro Netto", kind: "Cliente", area: "Odontologia", href: "https://drjoaopedronettoendo.com", text: "Site e uma ferramenta que monta no celular o post de cada caso clínico, sem a radiografia sair do aparelho." }),
@@ -182,6 +186,7 @@ export const works: Work[] = [
   work("gabriela-camargo", { name: "Gabriela Camargo", kind: "Cliente", area: "Fotografia", href: "https://gabrielacamargofoto.com.br", text: "Portfólio com galeria ampliável, formatos de ensaio e agendamento pelo WhatsApp." }, "v3"),
   work("kounting-streetwear", { name: "Kounting Streetwear", kind: "Marca própria", area: "Moda", href: "https://www.kountingstreetwear.com.br", text: "Vitrine em Next.js com catálogo, guia de medidas e pedido montado direto no WhatsApp." }),
   work("andre-mei", { name: "André Mei", kind: "Site de atleta", area: "Esporte", href: "https://www.andremei.com.br", text: "Água em WebGL que responde ao toque, galeria de surf e vídeos do YouTube entrando sozinhos." }),
+  work("guarana-antarctica", { name: "Guaraná Antarctica", kind: "Conceito não oficial", area: "Bebida", href: "https://guarana-conceito.pages.dev", text: "Releitura da marca em camadas: a lata atravessa o título, a fruta abre no scroll e a história desde 1669 corre na horizontal." }, "https://guarana-conceito.pages.dev/midia/rolagem.mp4"),
   work("bruma", { name: "BRUMA", kind: "Conceito", area: "3D em tempo real", href: "https://bruma-portfolio.vercel.app", text: "Marca fictícia de gin numa cena Three.js renderizada no navegador, guiada pelo scroll." }),
   work("aura", { name: "Aura", kind: "Conceito", area: "Joalheria", href: "https://aura-joalheria-portfolio.vercel.app/", text: "Configurador 3D de anel com pedras e metais, em React e Three.js." }),
   work("casa-umbra", { name: "Casa Umbra", kind: "Conceito", area: "Arquitetura", href: "https://casa-umbra-portfolio.vercel.app", text: "Motor de scroll próprio em JavaScript puro, com oito cenas guiadas por uma linha de luz." }),
