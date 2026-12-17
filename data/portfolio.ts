@@ -152,7 +152,7 @@ export const products: Product[] = [
     repo: "https://github.com/Igorpcferreira/compressify",
     image: "/portfolio/projects/compressify.webp",
     tests: 504,
-    video: `${VIDEO}compressify/compressify-v2.mp4`,
+    video: `${VIDEO}compressify/compressify-v3.mp4`,
   },
   {
     name: "QR Code Studio",
@@ -165,7 +165,7 @@ export const products: Product[] = [
     repo: "https://github.com/Igorpcferreira/qr-code-studio",
     image: "/portfolio/projects/qr-code-studio.webp",
     tests: 455,
-    video: `${VIDEO}qr-code-studio/qr-code-studio-v2.mp4`,
+    video: `${VIDEO}qr-code-studio/qr-code-studio-v3.mp4`,
   },
   {
     name: "FitJourneyAI",
