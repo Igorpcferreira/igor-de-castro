@@ -291,6 +291,8 @@
 
     function frame(now) {
       raf = requestAnimationFrame(frame);
+      // Atrás da tela de carregamento não desenha; a onda sai do centro quando ela começa a abrir.
+      if (document.documentElement.classList.contains('ab-espera')) { born = last = now; return; }
       // Com WebGL o quadro custa menos de 1 ms: roda até 60 quadros por segundo. No caminho 2D, segura em ~25.
       if (now - last < (gl ? 15 : 40)) return;
       const dt = Math.min((now - last) / 1000, .1);
