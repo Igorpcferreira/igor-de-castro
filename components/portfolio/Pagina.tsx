@@ -185,7 +185,7 @@ export default function Pagina({ idioma }: { idioma: Idioma }) {
               <div className="servicos">
                 {services.map((service, k) => {
                   const obra = works.find((w) => w.slug === service.example.slug);
-                  const produto = products.find((p) => p.image?.endsWith(`/${service.example.slug}.webp`));
+                  const produto = products.find((p) => p.image?.includes(`/${service.example.slug}.webp`));
                   const nome = obra?.name ?? produto!.name;
                   const objeto = arte(`servico-${service.id}.webp`);
                   return (
@@ -220,7 +220,7 @@ export default function Pagina({ idioma }: { idioma: Idioma }) {
                           data-text={obra?.text ?? produto!.text}
                           aria-label={t.verVideoDe(nome)}
                         >
-                          <img src={`/portfolio/projects/${service.example.image ?? service.example.slug}.webp`} alt="" width={960} height={600} loading="lazy" decoding="async" />
+                          <img src={produto?.image ?? `/portfolio/projects/${service.example.image ?? service.example.slug}.webp`} alt="" width={960} height={600} loading="lazy" decoding="async" />
                           {objeto && <img className="servico-arte" src={objeto} alt="" loading="lazy" decoding="async" />}
                           <span>
                             <strong>{nome}</strong> {service.example.note}
