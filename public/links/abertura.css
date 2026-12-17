@@ -8,6 +8,9 @@
 /* Enquanto espera, a página fica parada no quadro zero, sem rolar. */
 .ab-espera .page *, .ab-espera .page *::before, .ab-espera .page *::after { animation-play-state: paused !important; }
 html.ab-espera, .ab-espera body { overflow: hidden; }
+/* Ensaio: atrás da abertura, a página já é desenhada quase invisível. Com opacidade zero o navegador deixaria para
+   desenhar cartões, capas e sombras bem na hora da passagem, e ela engasgava (19 quadros por segundo; assim, 80). */
+.ab-espera .page :is(.badge, .card, .mosaic, .ia-bg, .ia-person, .card-copy > *, .title-row, .foot) { opacity: .01 !important; }
 /* A tela de carregamento anda mesmo enquanto o is-wait do site segura o resto. */
 .is-wait .ab *, .is-wait .ab *::before, .is-wait .ab *::after { animation-play-state: running !important; }
 
@@ -54,7 +57,7 @@ html.ab-espera, .ab-espera body { overflow: hidden; }
 .ab-nome .l { animation: ab-letra .85s calc(.15s + var(--i) * 38ms) var(--ease) both; }
 
 /* Usuário: digitado depois do nome, com o cursor em bloco. */
-.ab-user { display: flex; align-items: center; margin-top: clamp(8px, 1.8vh, 16px); font: 600 clamp(15px, 2.2vh, 20px)/1.3 "AB Usuario", var(--mono); color: var(--neon-bright); }
+.ab-user { contain: layout; display: flex; align-items: center; margin-top: clamp(8px, 1.8vh, 16px); font: 600 clamp(15px, 2.2vh, 20px)/1.3 "AB Usuario", var(--mono); color: var(--neon-bright); }
 .ab-user span { width: 9em; /* 15 letras x .6em */ overflow: hidden; white-space: nowrap; animation: ab-digita .62s .62s steps(15) both; }
 .ab-user b { font-weight: inherit; color: var(--neon); }
 .ab-user::after { content: ""; width: .52em; height: 1.05em; margin-left: .16em; background: var(--neon); animation: ab-surge .01s .5s both, ab-cursor .9s 1.3s steps(1) infinite; }

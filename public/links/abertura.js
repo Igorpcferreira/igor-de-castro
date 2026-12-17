@@ -8,6 +8,8 @@
 // 3. No 100% o símbolo fica sólido, uma onda corre o terreno, a câmera sobe e olha para baixo (o chão vira a
 //    malha de frente do field.js) e o símbolo e o nome voam, cada um para o seu lugar, na pílula do topo.
 // Sem WebGL: a imagem antiga (abertura-pc/celular.webp) com contagem e barra.
+// Celular fraco: a cena começa na nitidez que o aparelho deve aguentar, mede os quadros e baixa sozinha se precisar
+// (NITIDEZ); os shaders compilam em paralelo e a contagem só começa com a cena pronta.
 // Para conferir um quadro: /?abertura=62 congela em 62%.
 (function () {
   'use strict';
@@ -33,7 +35,9 @@
 
   // Estado que a cena lê a cada quadro: porcentagem e a hora em que cada momento começou.
   const estado = { p: 0, onda: -1, saida: -1, abre: -1 };
-  const cena = montaCena(tela);
+  const toque = matchMedia('(pointer: coarse)').matches;
+  let min = jaViu ? 900 : 2100, inicio = 0, antes = 0, mostrado = 0;
+  let cena = montaCena(tela, comeca, () => { cena = null; semWebGL(); comeca(); });
   if (!cena) semWebGL();
 
   // ---------- Contagem real ----------
@@ -46,20 +50,23 @@
   promessas.forEach((p) => p.then(() => { prontos++; }));
   setTimeout(() => { prontos = total; }, 5000);
 
-  let min = jaViu ? 900 : 2100;
   const pula = () => { min = 1; };
   ['pointerdown', 'keydown'].forEach((e) => addEventListener(e, pula, { passive: true }));
 
-  const inicio = performance.now();
-  let mostrado = 0, antes = inicio;
-  if (!isNaN(congela)) {
+  if (!cena) comeca();
+  setTimeout(comeca, 1500); // shader que demora demais não segura a página
+
+  function comeca() {
+    if (inicio) return;
+    inicio = antes = performance.now();
+    if (isNaN(congela)) { requestAnimationFrame(conta); return; }
     setInterval(() => html.classList.add('ab-espera'), 200); // segura a trava de 7 s do <head>
     mostrado = trava(congela, 0, 100);
     pinta();
-  } else requestAnimationFrame(conta);
-
+  }
   function pinta() {
     estado.p = mostrado / 100;
+    if (cena) return; // com a cena, número e barra estão no canvas: nada de mexer no DOM a cada quadro
     valor.textContent = String(Math.round(mostrado));
     ab.style.setProperty('--p', mostrado.toFixed(1));
   }
@@ -127,7 +134,7 @@
   }
 
   // ---------- A cena ----------
-  function montaCena(cv) {
+  function montaCena(cv, pronta, falhou) {
     let gl = null;
     try { gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false }); } catch (e) { gl = null; }
     if (!gl || gl.getParameter(gl.MAX_VERTEX_TEXTURE_IMAGE_UNITS) < 1) return null;
@@ -136,6 +143,11 @@
     const FUNDO = 19;       // até onde o terreno vai
     const FOCO = 1.6;       // lente
     const N_SINAIS = 9;
+    // Pontos de tela por ponto de CSS. Começa pelo tipo de aparelho e desce um degrau quando os quadros atrasam.
+    const NITIDEZ = [2, 1.5, 1.15, .85];
+    const fraco = (navigator.deviceMemory || 8) <= 3 || (navigator.hardwareConcurrency || 8) <= 4;
+    let nivel = toque ? (fraco ? 2 : 1) : 0;
+    const paralelo = gl.getExtension('KHR_parallel_shader_compile');
     const COLUNAS = 72;     // pontos na largura do número
 
     // Comum aos três desenhos: a abertura circular que sai do centro, no mesmo raio da onda do field.js.
@@ -187,14 +199,16 @@
         float larg = mix(.55, 1.15, uP) * min(1.0, asp * .8 + .25);
         float alto = y > 0.0 ? mix(.22, .62, uP) : .16;
         cor += verde * .62 * forca * exp(-(x * x) / (larg * larg) - (y * y) / (alto * alto));
-        // Feixes muito leves, na inclinação do I da logo, só no céu.
-        float f = x - y * .466;
-        float feixe = pow(.5 + .5 * sin(f * 5.0 + uTempo * .22), 10.0) + .6 * pow(.5 + .5 * sin(f * 8.3 - uTempo * .31 + 2.0), 14.0);
-        cor += verde * feixe * .055 * uP * smoothstep(0.0, .06, y) * exp(-max(y, 0.0) * 1.9) * exp(-x * x * .9);
-        // Estrelas: uma em cada poucas casas de uma grade, piscando devagar.
-        vec2 casa = floor(px / 46.0), dc = px - (casa + .2 + .6 * vec2(acaso(casa), acaso(casa + 7.3))) * 46.0;
-        float st = step(.62, acaso(casa + 3.1)) * exp(-dot(dc, dc) * 1.5) * (.35 + .65 * acaso(casa + 1.7));
-        cor += claro * st * .6 * (.6 + .4 * sin(uTempo * 1.6 + acaso(casa) * 40.0)) * smoothstep(.08, .5, y);
+        if (y > 0.0) {
+          // Feixes muito leves, na inclinação do I da logo, só no céu.
+          float f = x - y * .466;
+          float feixe = pow(.5 + .5 * sin(f * 5.0 + uTempo * .22), 10.0) + .6 * pow(.5 + .5 * sin(f * 8.3 - uTempo * .31 + 2.0), 14.0);
+          cor += verde * feixe * .055 * uP * smoothstep(0.0, .06, y) * exp(-max(y, 0.0) * 1.9) * exp(-x * x * .9);
+          // Estrelas: uma em cada poucas casas de uma grade, piscando devagar.
+          vec2 casa = floor(px / 46.0), dc = px - (casa + .2 + .6 * vec2(acaso(casa), acaso(casa + 7.3))) * 46.0;
+          float st = step(.62, acaso(casa + 3.1)) * exp(-dot(dc, dc) * 1.5) * (.35 + .65 * acaso(casa + 1.7));
+          cor += claro * st * .6 * (.6 + .4 * sin(uTempo * 1.6 + acaso(casa) * 40.0)) * smoothstep(.08, .5, y);
+        }
         // A linha do horizonte é a barra de progresso: abre do centro para os lados.
         float meia = uP * asp * 1.02;
         float dentro = 1.0 - smoothstep(meia - .25 * uP - .001, meia, abs(x));
@@ -298,7 +312,6 @@
         float a = vA * (1.0 - smoothstep(.6, 1.0, t)) * abre(gl_FragCoord.xy / uDpr);
         gl_FragColor = vec4(cor * a, a);
       }`);
-    if (!ceu || !chao || !numero || !simbolo) return null;
 
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
@@ -332,11 +345,14 @@
     const bChao = gl.createBuffer(), bNum = gl.createBuffer();
     let largo = 2.6, nNum = 0, nChao = 0, w = 0, h = 0, dpr = 1, horiz = 0, selo = [0, 0, 1, 1];
 
-    function mede() {
-      w = innerWidth; h = innerHeight;
-      dpr = Math.min(devicePixelRatio || 1, 2);
+    function tamanho() {
+      dpr = Math.min(devicePixelRatio || 1, NITIDEZ[nivel]);
       cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
       gl.viewport(0, 0, cv.width, cv.height);
+    }
+    function mede() {
+      w = innerWidth; h = innerHeight;
+      tamanho();
       horiz = 1 - 2 * (parseFloat(getComputedStyle(ab).getPropertyValue('--horizonte')) || .62);
       const r = marca.getBoundingClientRect();
       selo = [r.left, r.top, r.width, r.height];
@@ -375,10 +391,32 @@
     mede();
 
     const uSin = new Float32Array(N_SINAIS * 4);
-    const nasceu = performance.now();
-    let raf = 0, ult = nasceu, tempo = 0, anda = 0, vel = 1.1;
+    // Governador: mede blocos de 10 quadros. Abaixo de 45 por segundo, baixa a nitidez; se nem no último degrau
+    // der, encurta a abertura em vez de arrastar.
+    let soma = 0, n = -4;
+    function governa(ms) {
+      if (ms > 250 || estado.saida >= 0) return;
+      if (++n <= 0) return;
+      soma += ms;
+      if (n < 10) return;
+      const media = soma / n; soma = 0; n = 0;
+      if (media < 22) return;
+      if (nivel < NITIDEZ.length - 1) { nivel += media > 40 && nivel < NITIDEZ.length - 2 ? 2 : 1; tamanho(); n = -3; }
+      else if (media > 50) min = Math.min(min, 900);
+    }
+
+    let nasceu = 0, raf = 0, ult = 0, tempo = 0, anda = 0, vel = 1.1;
+    const programas = [ceu, chao, numero, simbolo];
     function quadro(agora) {
       raf = requestAnimationFrame(quadro);
+      if (!nasceu) {
+        // Perguntar o resultado antes da hora trava a página: com a extensão dá para saber se já acabou.
+        if (paralelo && !programas.every((x) => gl.getProgramParameter(x.p, paralelo.COMPLETION_STATUS_KHR))) return;
+        if (!programas.every(lugares)) { cancelAnimationFrame(raf); falhou(); return; }
+        nasceu = ult = agora; pronta();
+      }
+      if (toque && agora - ult < 12) return; // tela de 90 ou 120 Hz: 60 quadros bastam
+      if (agora > ult) governa(agora - ult);
       const dt = trava((agora - ult) / 1000, 0, .05); ult = agora; tempo += dt;
       const s = estado.saida < 0 ? 0 : suave(trava((agora - estado.saida) / 1050, 0, 1));
       const on = estado.onda < 0 ? -1 : Math.max(0, agora - estado.onda) / 1000;
@@ -446,22 +484,28 @@
     }
     function programa(vs, fs) {
       const p = gl.createProgram();
-      for (const [tipo, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
-        const s = gl.createShader(tipo);
-        gl.shaderSource(s, 'precision highp float;' + src); gl.compileShader(s);
-        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.warn('abertura:', gl.getShaderInfoLog(s)); return null; }
-        gl.attachShader(p, s);
-      }
+      const partes = [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].map(([tipo, src]) => {
+        const x = gl.createShader(tipo);
+        gl.shaderSource(x, 'precision highp float;' + src); gl.compileShader(x); gl.attachShader(p, x);
+        return x;
+      });
       gl.linkProgram(p);
-      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { console.warn('abertura:', gl.getProgramInfoLog(p)); return null; }
-      const r = { p, u: {}, a: {} };
+      return { p, partes, u: {}, a: {} };
+    }
+    // Depois de compilado: confere e guarda o lugar de cada variável.
+    function lugares(r) {
+      const p = r.p;
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
+        console.warn('abertura:', gl.getProgramInfoLog(p), ...r.partes.map((x) => gl.getShaderInfoLog(x)));
+        return false;
+      }
       for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) {
-        const n = gl.getActiveUniform(p, i).name.replace('[0]', ''); r.u[n] = gl.getUniformLocation(p, n);
+        const nome = gl.getActiveUniform(p, i).name.replace('[0]', ''); r.u[nome] = gl.getUniformLocation(p, nome);
       }
       for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_ATTRIBUTES); i++) {
-        const n = gl.getActiveAttrib(p, i).name; r.a[n] = gl.getAttribLocation(p, n);
+        const nome = gl.getActiveAttrib(p, i).name; r.a[nome] = gl.getAttribLocation(p, nome);
       }
-      return r;
+      return true;
     }
     function usa(prog, vals) {
       gl.useProgram(prog.p);

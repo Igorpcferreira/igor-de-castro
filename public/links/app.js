@@ -6,7 +6,11 @@
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const cards = Array.from(document.querySelectorAll('.card'));
 
-  if (window.mountField) window.mountField(document.querySelector('.field'));
+  // Com a tela de carregamento na frente, a malha é montada numa folga do processador, sem disputar com ela.
+  const field = () => window.mountField && window.mountField(document.querySelector('.field'));
+  if (!document.documentElement.classList.contains('ab-espera')) field();
+  else if (window.requestIdleCallback) requestIdleCallback(field, { timeout: 1200 });
+  else setTimeout(field, 600);
 
   // Abertura: só começa quando as imagens da primeira tela já estão decodificadas (foto, cérebro e as
   // primeiras capas), para nada carregar no meio do movimento. Espera no máximo 1,2 s.

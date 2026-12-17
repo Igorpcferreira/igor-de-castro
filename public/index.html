@@ -29,15 +29,15 @@
   <link rel="preload" href="/links/assets/cards/igor-recorte.webp" as="image" fetchpriority="high">
   <link rel="preload" href="/links/assets/sites/vila-nova.webp" as="image">
   <link rel="preload" href="/links/assets/sites/rico.webp" as="image">
-  <link rel="stylesheet" href="/links/styles.css?v=20261209b">
-  <link rel="stylesheet" href="/links/abertura.css?v=20261216">
+  <link rel="stylesheet" href="/links/styles.css?v=20261217">
+  <link rel="stylesheet" href="/links/abertura.css?v=20261217">
   <!-- Tela de carregamento (logo, 0 a 100% e o mergulho até a página). Sem JavaScript ou com movimento reduzido ela não existe; a trava de 7 s garante que nada fique preso. -->
   <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('ab-espera');setTimeout(function(){document.documentElement.classList.remove('ab-espera')},7000);}</script>
   <!-- A abertura espera as imagens da primeira tela (o app.js tira a classe); a trava de 2,5 s garante que nada fique parado. -->
   <script>document.documentElement.classList.add('is-wait');setTimeout(function(){document.documentElement.classList.remove('is-wait')},2500);</script>
-  <script src="/links/field.js?v=20261216" defer></script>
-  <script src="/links/app.js?v=20261209b" defer></script>
-  <script src="/links/abertura.js?v=20261216" defer></script>
+  <script src="/links/field.js?v=20261217" defer></script>
+  <script src="/links/app.js?v=20261217" defer></script>
+  <script src="/links/abertura.js?v=20261217" defer></script>
 </head>
 <body>
   <canvas class="field" aria-hidden="true"></canvas>
@@ -75,6 +75,7 @@
     <header class="badge-wrap">
       <a class="badge badge-logo" href="/portfolio/" aria-label="Igor de Castro: ver portfólio e currículo">
         <span class="badge-glow" aria-hidden="true"></span>
+        <span class="badge-beam" aria-hidden="true"><i></i></span>
         <span class="lg"><svg class="lg-oficial" xmlns="http://www.w3.org/2000/svg" viewBox="1076 1002 2668 396" aria-hidden="true" focusable="false">
   <g transform="translate(1050 976) scale(3.5)">
     <rect x="10" y="10" width="108" height="108" rx="23.125" fill="#52ff7d"/>

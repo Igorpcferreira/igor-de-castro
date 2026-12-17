@@ -42,6 +42,8 @@
     const gl = makeGL(canvas);
     const ctx = gl ? null : canvas.getContext('2d');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // No celular: 30 quadros por segundo e nitidez até 1,5. São pontos macios e lentos, a diferença não aparece; o gasto cai à metade.
+    const touch = window.matchMedia('(pointer: coarse)').matches;
     const noise = makeNoise(20261209);
 
     let w = 0, h = 0, dpr = 1, cell = 14, cols = 0, rows = 0;
@@ -73,7 +75,7 @@
     }
 
     function setup() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, touch ? 1.5 : 2);
       w = window.innerWidth; h = window.innerHeight;
       cell = w < 520 ? 11 : 13;
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
@@ -289,12 +291,20 @@
       ctx.globalAlpha = 1;
     }
 
+    // No celular, dorme entre um quadro e outro: pedir todo quadro acorda a página inteira, mesmo sem desenhar nada.
+    let nap = 0;
+    const next = () => {
+      if (touch) nap = setTimeout(() => { raf = requestAnimationFrame(frame); }, 22);
+      else raf = requestAnimationFrame(frame);
+    };
+    const stop = () => { clearTimeout(nap); cancelAnimationFrame(raf); raf = 0; };
+
     function frame(now) {
-      raf = requestAnimationFrame(frame);
+      next();
       // Atrás da tela de carregamento não desenha; a onda sai do centro quando ela começa a abrir.
       if (document.documentElement.classList.contains('ab-espera')) { born = last = now; return; }
       // Com WebGL o quadro custa menos de 1 ms: roda até 60 quadros por segundo. No caminho 2D, segura em ~25.
-      if (now - last < (gl ? 15 : 40)) return;
+      if (now - last < (gl ? (touch ? 20 : 15) : 40)) return;
       const dt = Math.min((now - last) / 1000, .1);
       last = now;
       t += dt * .05;
@@ -306,7 +316,7 @@
     const onMove = e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.on = true; };
     const onLeave = () => { mouse.on = false; };
     const onVis = () => {
-      if (document.hidden) { cancelAnimationFrame(raf); raf = 0; }
+      if (document.hidden) stop();
       else if (!raf && !reduced) { last = performance.now(); raf = requestAnimationFrame(frame); }
     };
 
@@ -322,7 +332,7 @@
     document.addEventListener('visibilitychange', onVis);
 
     return () => {
-      cancelAnimationFrame(raf);
+      stop();
       window.removeEventListener('resize', onResize);
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerdown', onMove);
