@@ -5,6 +5,8 @@
   const allPhotos = [...photos, ...extras];
   const gallery = document.querySelector('#gallery');
   const source = photo => photo.src || 'assets/' + photo.file;
+  // A página mostra o WebP, mais leve; o JPG original fica no "Abrir imagem".
+  const leve = photo => photo.src || source(photo).replace(/\.jpg$/, '.webp');
   const params = new URLSearchParams(location.search);
   const boardMode = params.has('board');
   if (boardMode) document.body.classList.add('board-mode');
@@ -17,7 +19,8 @@
     button.className = 'photo-frame'; button.type = 'button'; button.dataset.photo = photo.id;
     button.setAttribute('aria-label', 'Ampliar: ' + photo.alt);
     const img = document.createElement('img');
-    img.src = source(photo); img.alt = photo.alt; img.loading = boardMode ? 'eager' : 'lazy'; img.decoding = 'async'; img.width = 1350; img.height = 1800;
+    if (!photo.src) {img.sizes = '(max-width: 600px) 92vw, (max-width: 1000px) 46vw, 31vw'; img.srcset = leve(photo).replace('.webp','-720.webp') + ' 720w, ' + leve(photo) + ' 1350w';}
+    img.src = leve(photo); img.alt = photo.alt; img.loading = boardMode ? 'eager' : 'lazy'; img.decoding = 'async'; img.width = 1350; img.height = 1800;
     const expand = document.createElement('span'); expand.className = 'photo-expand'; expand.setAttribute('aria-hidden', 'true'); expand.textContent = '↗';
     button.append(img, expand);
     const caption = document.createElement('figcaption'); caption.className = 'photo-caption';
@@ -53,7 +56,7 @@
 
   function updateLightbox() {
     const photo = viewing[position];
-    image.src = source(photo); image.alt = photo.alt;
+    image.src = leve(photo); image.alt = photo.alt;
     document.querySelector('#lightbox-caption').textContent = photo.title + ' · ' + photo.detail;
     document.querySelector('#lightbox-index').textContent = String(position+1).padStart(2,'0') + ' / ' + String(viewing.length).padStart(2,'0');
     document.querySelector('#lightbox-original').href = source(photo);
@@ -75,7 +78,7 @@
 
   // Correção futura explícita, sem tentar carregar um arquivo ausente.
   const contact = window.portfolioConfig.contactPhoto;
-  if(contact && contact.src && contact.alt){const entry={id:'2772',src:contact.src,alt:contact.alt,title:'Retrato',detail:'Igor de Castro'};allPhotos.push(entry);document.querySelector('#contact-image').src=contact.src;document.querySelector('#contact-image').alt=contact.alt;document.querySelector('#contact-photo-button').dataset.photo='2772';document.querySelector('#contact-photo-button').setAttribute('aria-label','Ampliar: '+contact.alt);}
+  if(contact && contact.src && contact.alt){const entry={id:'2772',src:contact.src,alt:contact.alt,title:'Retrato',detail:'Igor de Castro'};allPhotos.push(entry);document.querySelector('#contact-image').removeAttribute('srcset');document.querySelector('#contact-image').src=contact.src;document.querySelector('#contact-image').alt=contact.alt;document.querySelector('#contact-photo-button').dataset.photo='2772';document.querySelector('#contact-photo-button').setAttribute('aria-label','Ampliar: '+contact.alt);}
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const scene = document.querySelector('.scene');

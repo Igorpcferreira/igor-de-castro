@@ -255,8 +255,23 @@ export default function Palco({ idioma, telas, children }: { idioma: Idioma; tel
       andou = 0;
     };
 
+    // No toque, a altura da cena só muda quando a largura muda (girar o aparelho), nunca com a barra do navegador.
+    const toque = matchMedia("(pointer: coarse)").matches;
+    let largura = 0;
+    const travaAltura = () => {
+      if (!toque || innerWidth === largura) return;
+      largura = innerWidth;
+      const regua = document.createElement("div");
+      regua.style.cssText = "position:fixed;visibility:hidden;height:100svh";
+      document.body.append(regua);
+      sec.style.setProperty("--svh", `${regua.getBoundingClientRect().height / 100}px`);
+      regua.remove();
+    };
+
+    travaAltura();
     mede();
     liga();
+    window.addEventListener("resize", travaAltura, { passive: true });
     const tamanho = new ResizeObserver(() => {
       mede();
       if (parado) liga();
@@ -280,6 +295,7 @@ export default function Palco({ idioma, telas, children }: { idioma: Idioma; tel
     return () => {
       cancelAnimationFrame(quadro);
       visivel = false;
+      window.removeEventListener("resize", travaAltura);
       tamanho.disconnect();
       olho.disconnect();
       palco.removeEventListener("pointerdown", desce);

@@ -22,7 +22,7 @@ function Tela() {
     if (window.mountField) mount();
     else {
       const script = document.createElement("script");
-      script.src = "/links/field.js";
+      script.src = "/links/field.js?v=20261217i";
       script.async = true;
       script.onload = mount;
       document.head.appendChild(script);

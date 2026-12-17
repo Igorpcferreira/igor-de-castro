@@ -74,9 +74,12 @@
       sprite.size = size;
     }
 
+    // No toque a tela de pontos nasce com uma folga embaixo: a barra do navegador some e volta sem refazer (e piscar) o fundo.
+    const FOLGA = touch ? 160 : 0;
+
     function setup() {
       dpr = Math.min(window.devicePixelRatio || 1, touch ? 1.5 : 2);
-      w = window.innerWidth; h = window.innerHeight;
+      w = window.innerWidth; h = window.innerHeight + FOLGA;
       cell = w < 520 ? 11 : 13;
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
       canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
@@ -85,7 +88,7 @@
       heat = new Float32Array(n); gain = new Float32Array(n); tone = new Uint8Array(n);
       dens = new Float32Array(n); dist = new Float32Array(n);
       // Distância de cada ponto ao centro, calculada uma vez (a onda da abertura usa a cada quadro).
-      const cx = w / 2, cy = h * .46;
+      const cx = w / 2, cy = (h - FOLGA) * .46;
       far = Math.hypot(cx, Math.max(cy, h - cy));
       for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) dist[y * cols + x] = Math.hypot((x + (y & 1) * .5) * cell - cx, y * cell - cy);
       updateDensity(0, 1);
@@ -312,7 +315,11 @@
       draw(dt);
     }
 
-    const onResize = () => { setup(); if (reduced) draw(0); };
+    const onResize = () => {
+      if (touch && window.innerWidth === w && window.innerHeight <= h && window.innerHeight >= h - FOLGA * 2) return;
+      setup();
+      if (reduced) draw(0);
+    };
     const onMove = e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.on = true; };
     const onLeave = () => { mouse.on = false; };
     const onVis = () => {

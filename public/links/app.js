@@ -65,7 +65,13 @@
       intro.forEach((a, k) => { a.currentTime = saved[k]; });
     };
     place();
-    window.addEventListener('resize', place, { passive: true });
+    // No toque, só refaz quando a largura muda: a barra do navegador muda a altura e reiniciaria o mosaico.
+    let largura = innerWidth;
+    window.addEventListener('resize', () => {
+      if (!finePointer && innerWidth === largura) return;
+      largura = innerWidth;
+      place();
+    }, { passive: true });
   }
 
 
