@@ -6,3 +6,7 @@
 # A raiz em inglês é a mesma página, com o idioma escolhido.
 /en   /?lang=en  302
 /en/  /?lang=en  302
+
+# O portfólio de modelo saiu do ar em 17/12/2026.
+/modelo    /  302
+/modelo/*  /  302

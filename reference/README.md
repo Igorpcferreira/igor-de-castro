@@ -34,10 +34,3 @@ em `docs/pranchas-final.html` e os relatórios de verificação.
 ## portfolio/
 
 Três protótipos do site principal (A · IgorOS, B · Estúdio, C · Jornada) com foco em fechar cliente, aguardando a escolha. Abra `portfolio/prototipos/index.html`; o resumo está em `portfolio/README.md`.
-
-## modelo/
-
-Material de apoio do portfólio de modelo publicado em `/modelo`. O site em si
-fica em `public/modelo/`; aqui ficam o design system (`docs/design-system.html`),
-as pranchas responsivas (`docs/pranchas.html`), a composição Remotion (`motion/`)
-e as notas de entrega. Nada desta pasta é publicado.

@@ -220,7 +220,6 @@ export const socials: { id: "linkedin" | "instagram" | "github"; name: string; h
 export const extras: { icon: IconName | "kyber"; name: string; href: string; download?: boolean }[] = [
   { icon: "kyber", name: "Kyber Tech", href: "https://somoskyber.com.br" },
   { icon: "file", name: "Currículo", href: profile.resume, download: true },
-  { icon: "camera", name: "Modelo", href: "/modelo/" },
   { icon: "qr", name: "QR Code Studio", href: "https://qr-code-studio-free.vercel.app" },
   { icon: "image", name: "Compressify", href: "https://compressify-free.vercel.app" },
 ];

@@ -72,7 +72,6 @@ A página é a tela inicial de um sistema, o "IgorOS", com a identidade do portf
 | `public/links/assets/fonts/` | JetBrains Mono e Space Grotesk (subconjunto latino, OFL em `OFL.txt`) |
 | `public/links/assets/projects/` | Capas dos projetos. **O portfólio principal também usa essas imagens**: não renomeie nem apague |
 | `public/links/assets/igor-poster.webp` | Retrato vertical do pôster (720×960) |
-| `public/links/assets/model/` | Três recortes 3:4 das fotos do portfólio de modelo |
 | `public/links/assets/igor-de-castro.vcf` | Contato para salvar, servido como arquivo estático |
 
 HTML, CSS e JavaScript puros, sem build próprio; scripts clássicos, então a página também abre direto do arquivo. Caminhos relativos e nada de CDN.
