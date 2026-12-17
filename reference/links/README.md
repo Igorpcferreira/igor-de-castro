@@ -78,7 +78,7 @@ HTML, CSS e JavaScript puros, sem build próprio; scripts clássicos, então a p
 
 ## Projetos e vídeos
 
-Todos os vídeos vêm de `https://media.somoskyber.com.br/portfolio/<slug>/<slug>-v1.mp4`, a mesma VPS do site da Kyber. Nenhum MP4 é pedido antes do toque. Com economia de dados ligada, o vídeo não começa sozinho.
+Os vídeos vêm de `https://midia.igordecastro.com.br/portfolio/<slug>/<slug>-v<n>.mp4`, no Cloudflare R2 (desde 17/12/2026; ver `reference/portfolio/MIDIA.md`). Nenhum MP4 é pedido antes do toque. Com economia de dados ligada, o vídeo não começa sozinho.
 
 | Projeto | Etiqueta | Vídeo | Site |
 | --- | --- | --- | --- |

@@ -16,7 +16,7 @@ export const SITE_URL = "https://www.igordecastro.com.br";
 // WhatsApp confirmado por Igor: sem o 9 adicional. É o mesmo da página inicial e do vCard.
 export const WHATSAPP = "556284196646";
 export const waLink = (text: string) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
-const VIDEO = "https://media.somoskyber.com.br/portfolio/";
+const VIDEO = "https://midia.igordecastro.com.br/portfolio/";
 
 export const profile = {
   name: "Igor de Castro",
@@ -192,7 +192,7 @@ export interface Work {
   clip?: string;
 }
 
-// O terceiro argumento é a versão do vídeo na mídia da Kyber ("v2") ou o endereço completo de um vídeo que mora em
+// O terceiro argumento é a versão do vídeo na nossa mídia, no R2 ("v2") ou o endereço completo de um vídeo que mora em
 // outro lugar (sites de marca servem o próprio vídeo).
 const work = (slug: string, data: Omit<Work, "slug" | "video">, version = "v2"): Work => ({
   slug,
