@@ -1,19 +1,23 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Pedra from "@/components/portfolio/Pedra";
+import { waLink } from "@/data/portfolio";
+import { textos, type Idioma } from "@/data/textos";
 
 // Um único <dialog> para todos os vídeos da página. Os botões com data-video abrem o player;
 // o vídeo (uns 10 MB) só é baixado quando alguém pede para ver.
-export default function VideoPlayer() {
+export default function VideoPlayer({ idioma }: { idioma: Idioma }) {
+  const t = textos[idioma].player;
   const dialog = useRef<HTMLDialogElement>(null);
-  const [current, setCurrent] = useState<{ src: string; title: string; href: string } | null>(null);
+  const [current, setCurrent] = useState<{ src: string; title: string; href: string; text: string } | null>(null);
 
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
       const button = (event.target as HTMLElement).closest<HTMLElement>("[data-video]");
       if (!button) return;
       event.preventDefault();
-      setCurrent({ src: button.dataset.video!, title: button.dataset.title ?? "", href: button.dataset.href ?? "" });
+      setCurrent({ src: button.dataset.video!, title: button.dataset.title ?? "", href: button.dataset.href ?? "", text: button.dataset.text ?? "" });
       dialog.current?.showModal();
     };
     document.addEventListener("click", onClick);
@@ -26,7 +30,7 @@ export default function VideoPlayer() {
     <dialog
       ref={dialog}
       className="player"
-      aria-label={current ? `Vídeo: ${current.title}` : "Vídeo"}
+      aria-label={current ? `${t.video}: ${current.title}` : t.video}
       onClose={() => setCurrent(null)}
       onClick={(event) => {
         if (event.target === dialog.current) close();
@@ -39,15 +43,21 @@ export default function VideoPlayer() {
             <span className="player-actions">
               {current.href && (
                 <a href={current.href} target="_blank" rel="noopener">
-                  Abrir site ↗
+                  {t.abrir} ↗
                 </a>
               )}
-              <button type="button" onClick={close} aria-label="Fechar vídeo">
+              <button type="button" onClick={close} aria-label={t.fechar}>
                 ✕
               </button>
             </span>
           </div>
           <video key={current.src} src={current.src} controls autoPlay playsInline muted preload="metadata" />
+          <div className="player-pe">
+            {current.text && <p>{current.text}</p>}
+            <Pedra cor="verde" href={waLink(t.zap(current.title))} target="_blank" rel="noopener">
+              {t.quero}
+            </Pedra>
+          </div>
         </div>
       )}
     </dialog>

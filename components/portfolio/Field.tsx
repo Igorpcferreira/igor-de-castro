@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 declare global {
   interface Window {
@@ -10,7 +10,7 @@ declare global {
 
 // O mesmo fundo de pontos da página de links (public/links/field.js, desenhado em WebGL).
 // O script é carregado depois da primeira pintura, então não atrasa o conteúdo.
-export default function Field() {
+function Tela() {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -33,10 +33,23 @@ export default function Field() {
     };
   }, []);
 
+  return <canvas ref={ref} className="field" />;
+}
+
+// Fica atrás das seções escuras e só existe enquanto uma delas está na tela: a abertura e o mármore não pagam por ele.
+export default function Field() {
+  const caixa = useRef<HTMLDivElement>(null);
+  const [perto, setPerto] = useState(false);
+
+  useEffect(() => {
+    const olho = new IntersectionObserver(([x]) => setPerto(x.isIntersecting), { rootMargin: "25% 0px" });
+    olho.observe(caixa.current!);
+    return () => olho.disconnect();
+  }, []);
+
   return (
-    <>
-      <canvas ref={ref} className="field" aria-hidden="true" />
-      <div className="field-shade" aria-hidden="true" />
-    </>
+    <div ref={caixa} className="campo" aria-hidden="true">
+      {perto && <Tela />}
+    </div>
   );
 }

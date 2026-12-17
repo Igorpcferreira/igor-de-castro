@@ -2,7 +2,19 @@
 
 **Versão atual: IgorOS (25/10/2026).** Escolhida por Igor entre as três direções de `prototipos/` (A · IgorOS, B · Console, C · Stories), que continuam aqui para consulta, com o painel de comparação em `prototipos/index.html`. Substitui a versão de setembro. A página final está em `public/links/`; esta pasta guarda referências e documentação, como acontece com `/modelo`. O histórico das versões anteriores continua em `docs/`.
 
-## Versão Dois Cartões (09/12/2026, local, aguardando o OK do Igor)
+## Versão Três Cartões (17/12/2026, atual)
+
+Entrou o cartão "Ver meu portfólio", que leva ao `/portfolio/`, e os três cabem na primeira tela (conferido de 375 x 667 a
+1440 x 860). No cartão de IA ficou só o cérebro, compacto e à direita (`assets/cards/ia-cerebro.webp`). O rodapé virou um
+botão discreto, "Cofundador da Kyber". A tela de carregamento ficou um pouco mais rápida e é a mesma do `/portfolio/`.
+
+**Idioma (17/12/2026):** o topo virou uma barra da largura dos cartões, com a logo à esquerda e as bandeiras à direita
+(o mesmo seletor do `/portfolio/`). A página continua um HTML só: o português está escrito nele e o inglês mora nos
+atributos `data-en` (texto), `data-en-href` e `data-en-label`; quem troca é o `idioma.js`. `/?lang=en` abre direto em
+inglês e `/en` redireciona para lá. Texto novo na página precisa do `data-en`. A seta ao lado dos títulos é a ponta do
+botão de pedra do portfólio.
+
+## Versão Dois Cartões (09/12/2026)
 
 A /links virou uma página curta: selo com o nome no topo, dois cartões grandes e o rodapé, sobre o mesmo fundo neural. Inspirada na bio de um criador de sites, com a paleta mármore e sinal.
 

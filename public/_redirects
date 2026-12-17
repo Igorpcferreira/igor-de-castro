@@ -2,3 +2,7 @@
 /links             /  301
 /links/            /  301
 /links/index.html  /  301
+
+# A raiz em inglês é a mesma página, com o idioma escolhido.
+/en   /?lang=en  302
+/en/  /?lang=en  302

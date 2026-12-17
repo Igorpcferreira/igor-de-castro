@@ -1,4 +1,4 @@
-// Tela de carregamento da página inicial, versão "o castro" (16/12/2026). Antes era uma imagem parada.
+// Tela de carregamento da página inicial e do /portfolio, versão "o castro" (16/12/2026). Antes era uma imagem parada.
 // Castro quer dizer fortaleza no alto do morro: a malha de pontos do site vira um terreno em 3D e, conforme
 // a página carrega, pontos sobem do chão e constroem o IC de baixo para cima.
 // 1. Tudo num canvas só, em WebGL puro (sem biblioteca): céu, terreno, sinais e os pontos do símbolo.
@@ -36,13 +36,12 @@
   // Estado que a cena lê a cada quadro: porcentagem e a hora em que cada momento começou.
   const estado = { p: 0, onda: -1, saida: -1, abre: -1 };
   const toque = matchMedia('(pointer: coarse)').matches;
-  let min = jaViu ? 900 : 2100, inicio = 0, antes = 0, mostrado = 0;
+  let min = jaViu ? 600 : 1500, inicio = 0, antes = 0, mostrado = 0;
   let cena = montaCena(tela, comeca, () => { cena = null; semWebGL(); comeca(); });
   if (!cena) semWebGL();
 
   // ---------- Contagem real ----------
-  const itens = Array.from(document.querySelectorAll('.ia-person img, .mosaic-col .tile:nth-child(-n+3) img'));
-  const fundoIa = new Image(); fundoIa.src = BASE + 'cards/ia-fundo-cerebro-lado.webp'; itens.push(fundoIa);
+  const itens = Array.from(document.querySelectorAll('.ia-person img, .ia-brain img, .mosaic-col .tile:nth-child(-n+3) img, [data-ab]'));
   const promessas = itens.map((img) => (img.decode ? img.decode() : Promise.resolve()).catch(() => {}));
   if (document.fonts) promessas.push(document.fonts.ready);
   let prontos = 0;
@@ -82,7 +81,7 @@
     if (mostrado < 100) { requestAnimationFrame(conta); return; }
     estado.onda = performance.now();
     ab.classList.add('ab-cheio');
-    setTimeout(sair, jaViu || min === 1 ? 260 : 620);
+    setTimeout(sair, jaViu || min === 1 ? 180 : 420);
   }
 
   // ---------- Passagem ----------
@@ -118,12 +117,15 @@
     setTimeout(encerra, 3000);
   }
 
+  let acabou = false;
   function encerra() {
-    if (!ab.isConnected) return;
+    if (acabou) return;
+    acabou = true;
     html.classList.remove('ab-espera', 'ab-saindo');
     html.classList.add('ab-pousou');
     if (cena) cena.desmonta();
-    ab.remove();
+    // No /portfolio (React) o elemento fica, vazio: tirar do lugar antes da hidratação quebraria a página.
+    if (ab.hasAttribute('data-fica')) ab.replaceChildren(); else ab.remove();
   }
 
   function semWebGL() {

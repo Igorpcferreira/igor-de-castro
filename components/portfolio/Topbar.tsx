@@ -1,31 +1,26 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import SeletorIdioma from "@/components/portfolio/Idioma";
+import { textos, type Idioma } from "@/data/textos";
 
-const SECTIONS = [
-  { id: "experiencia", label: "Experiência" },
-  { id: "competencias", label: "Competências" },
-  { id: "projetos", label: "Projetos" },
-  { id: "formacao", label: "Formação" },
-];
+const SECTIONS = ["servicos", "projetos", "experiencia", "codigo", "contato"] as const;
 
-// Topo do /portfolio: na abertura é uma faixa transparente da largura da tela; ao rolar (is-docked) vira uma barra
-// escura e discreta. Marca a seção atual.
-export default function Topbar({ resume, photo }: { resume: string; photo: string }) {
-  const [docked, setDocked] = useState(false);
+// Topo do /portfolio, sempre à vista. A logo é o destino do voo da tela de carregamento (abertura.js procura
+// .badge-logo .lg), por isso as classes são as mesmas da página inicial.
+export default function Topbar({ idioma, logo, bandeiras }: { idioma: Idioma; logo: string; bandeiras: string }) {
+  const t = textos[idioma];
   const [active, setActive] = useState("");
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     let frame = 0;
     const check = () => {
       frame = 0;
-      const y = window.scrollY;
-      setDocked(y > 24);
-      // Seção atual: a última cujo topo já passou de 40% da tela.
       let current = "";
-      for (const section of SECTIONS) {
-        const el = document.getElementById(section.id);
-        if (el && el.getBoundingClientRect().top < window.innerHeight * 0.4) current = section.id;
+      for (const id of SECTIONS) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top < window.innerHeight * 0.45) current = id;
       }
       setActive(current);
     };
@@ -42,28 +37,39 @@ export default function Topbar({ resume, photo }: { resume: string; photo: strin
     };
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setOpen(false);
+    const onPointer = (event: PointerEvent) => !(event.target as HTMLElement).closest(".topo") && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
+    };
+  }, [open]);
+
+  const close = () => setOpen(false);
   return (
-    <nav className={docked ? "topbar is-docked" : "topbar"} aria-label="Seções">
-      <a className="brand" href="/" title="Página inicial">
-        <img src={photo} alt="" width={32} height={32} />
-        <span className="brand-text">
-          <strong>Igor de Castro</strong>
-          <span>← página inicial</span>
-        </span>
+    <header className={open ? "topo is-aberto" : "topo"}>
+      <a className="badge badge-logo" href="/" aria-label={t.topo.voltar}>
+        <span className="lg" dangerouslySetInnerHTML={{ __html: logo }} />
       </a>
-      <span className="nav-links">
-        {SECTIONS.map((section) => (
-          <a key={section.id} href={`#${section.id}`} className={active === section.id ? "is-active" : undefined}>
-            {section.label}
+      <nav id="menu" className="topo-links" aria-label={t.topo.nav}>
+        {SECTIONS.map((id) => (
+          <a key={id} href={`#${id}`} className={active === id ? "is-active" : undefined} onClick={close}>
+            {t.secoes[id]}
           </a>
         ))}
-      </span>
-      <a className="nav-cv" href={resume} download>
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 3v11m0 0 4.5-4.5M12 14l-4.5-4.5M5 19h14" />
-        </svg>
-        Currículo
+      </nav>
+      <SeletorIdioma idioma={idioma} secao={active} bandeiras={bandeiras} />
+      <a className="topo-pedir" href="#contato" onClick={close}>
+        {t.topo.pedir}
       </a>
-    </nav>
+      <button type="button" className="topo-menu" aria-expanded={open} aria-controls="menu" aria-label={open ? t.topo.fechar : t.topo.abrir} onClick={() => setOpen(!open)}>
+        <i />
+        <i />
+      </button>
+    </header>
   );
 }

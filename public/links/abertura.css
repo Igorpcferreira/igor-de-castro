@@ -10,18 +10,36 @@
 html.ab-espera, .ab-espera body { overflow: hidden; }
 /* Ensaio: atrás da abertura, a página já é desenhada quase invisível. Com opacidade zero o navegador deixaria para
    desenhar cartões, capas e sombras bem na hora da passagem, e ela engasgava (19 quadros por segundo; assim, 80). */
-.ab-espera .page :is(.badge, .card, .mosaic, .ia-bg, .ia-person, .card-copy > *, .title-row, .foot) { opacity: .01 !important; }
+.ab-espera .page :is(.badge-wrap, .card, .mosaic, .ia-brain, .ia-person, .card-copy > *, .title-row, .foot) { opacity: .01 !important; }
 /* A tela de carregamento anda mesmo enquanto o is-wait do site segura o resto. */
 .is-wait .ab *, .is-wait .ab *::before, .is-wait .ab *::after { animation-play-state: running !important; }
 
 /* Logo oficial (SVG em contorno, reference/abertura/logo-oficial.svg). Proporção 2668 x 396. */
 .lg-oficial { display: block; width: 100%; height: auto; aspect-ratio: 2668 / 396; }
 
-/* Na pílula do topo vai a logo. A pílula só esmaece; quem chega é a logo que voou. */
+/* Na pílula do topo vai a logo. A barra só esmaece; quem chega é a logo que voou. */
 .badge.badge-logo { padding: 14px 24px; }
 .badge-logo .lg { position: relative; display: block; width: 168px; }
-.ab-com .badge { animation: ab-surge .8s .15s var(--ease) both; }
+.ab-com .badge-wrap { animation: ab-surge .8s .15s var(--ease) both; }
 .ab-espera .badge-logo .lg, .ab-saindo .badge-logo .lg { opacity: 0; }
+
+/* Seletor de idioma, na página inicial e no topo do /portfolio: Brasil e Estados Unidos como duas pedras com uma junta.
+   A do idioma da página fica acesa e levantada; a outra espera apagada. O toque em qualquer lugar troca. No celular as
+   duas se empilham como fiadas de um muro e ocupam a largura de uma só. */
+.idioma { display: grid; place-items: center; flex: none; min-width: 44px; min-height: 44px; border-radius: 14px; -webkit-tap-highlight-color: transparent; }
+.idioma:focus-visible { outline: 2px solid #52ff7d; outline-offset: 2px; }
+.bandeiras { display: flex; gap: 3px; }
+.bandeira { display: block; width: 37px; height: 27px; border-radius: 11px 4px 4px 11px; filter: saturate(.55) brightness(.5); transition: filter .3s, transform .4s cubic-bezier(.22, 1, .36, 1), box-shadow .4s cubic-bezier(.22, 1, .36, 1); }
+.bandeira-us { border-radius: 4px 11px 11px 4px; }
+html:not([lang="en"]) .bandeira-br, html[lang="en"] .bandeira-us { filter: none; box-shadow: 0 3px 0 #17863f; transform: translateY(-2px); }
+@media (hover: hover) { .idioma:hover .bandeira { filter: none; } }
+.idioma:active .bandeira { box-shadow: none; transform: translateY(1px); transition-duration: .08s; }
+@media (max-width: 899px) {
+  .bandeiras { flex-direction: column; gap: 2px; }
+  .bandeira { width: 31px; height: 21px; border-radius: 9px 9px 3px 3px; }
+  .bandeira-us { border-radius: 3px 3px 9px 9px; }
+  html:not([lang="en"]) .bandeira-br, html[lang="en"] .bandeira-us { box-shadow: none; transform: none; }
+}
 
 /* --horizonte: altura da linha do horizonte (o abertura.js lê daqui). Todo texto fica acima dela, no céu limpo. */
 .ab {

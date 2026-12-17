@@ -17,10 +17,7 @@
   const html = document.documentElement;
   const go = () => requestAnimationFrame(() => requestAnimationFrame(() => html.classList.remove('is-wait')));
   if (html.classList.contains('is-wait')) {
-    const imgs = Array.from(document.querySelectorAll('.ia-person img, .mosaic-col .tile:nth-child(-n+3) img'));
-    const bg = new Image();
-    bg.src = '/links/assets/cards/ia-fundo-cerebro-lado.webp';
-    imgs.push(bg);
+    const imgs = Array.from(document.querySelectorAll('.ia-person img, .ia-brain img, .mosaic-col .tile:nth-child(-n+3) img'));
     const ready = Promise.all(imgs.map(img => (img.decode ? img.decode() : Promise.resolve()).catch(() => {})));
     Promise.race([ready, new Promise(r => setTimeout(r, 1200))]).then(go);
   }

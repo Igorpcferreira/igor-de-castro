@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Igor de Castro · Software e IA</title>
-  <meta name="description" content="Igor de Castro, cofundador da Kyber. Sites profissionais para empresas e consultoria de IA. Fale direto comigo no WhatsApp.">
+  <meta name="description" content="Igor de Castro, desenvolvedor e cofundador da Kyber. Sites profissionais para empresas, consultoria de IA e o portfólio completo. Fale direto comigo no WhatsApp.">
   <meta name="theme-color" content="#070908">
   <meta name="color-scheme" content="dark">
   <link rel="canonical" href="https://www.igordecastro.com.br/">
@@ -25,19 +25,21 @@
   <link rel="icon" type="image/svg+xml" href="/links/assets/favicon.svg">
   <link rel="preload" href="/links/assets/fonts/space-grotesk-links.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/links/assets/fonts/jetbrains-mono-links.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/links/assets/cards/ia-fundo-cerebro-lado.webp" as="image">
+  <link rel="preload" href="/links/assets/cards/ia-cerebro.webp" as="image">
   <link rel="preload" href="/links/assets/cards/igor-recorte-casaco.webp" as="image" fetchpriority="high">
   <link rel="preload" href="/links/assets/sites/vila-nova.webp" as="image">
   <link rel="preload" href="/links/assets/sites/rico.webp" as="image">
-  <link rel="stylesheet" href="/links/styles.css?v=20261217">
-  <link rel="stylesheet" href="/links/abertura.css?v=20261217">
+  <link rel="stylesheet" href="/links/styles.css?v=20261217h">
+  <link rel="stylesheet" href="/links/abertura.css?v=20261217h">
+  <!-- Idioma: português, a não ser que a pessoa tenha escolhido inglês (idioma.js). -->
+  <script>(function(q,s){try{s=localStorage.getItem('idioma')}catch(e){}if((q?q[1]:s)==='en')document.documentElement.lang='en'})(location.search.match(/[?&]lang=(en|pt)/));</script>
   <!-- Tela de carregamento (logo, 0 a 100% e o mergulho até a página). Sem JavaScript ou com movimento reduzido ela não existe; a trava de 7 s garante que nada fique preso. -->
   <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('ab-espera');setTimeout(function(){document.documentElement.classList.remove('ab-espera')},7000);}</script>
   <!-- A abertura espera as imagens da primeira tela (o app.js tira a classe); a trava de 2,5 s garante que nada fique parado. -->
   <script>document.documentElement.classList.add('is-wait');setTimeout(function(){document.documentElement.classList.remove('is-wait')},2500);</script>
-  <script src="/links/field.js?v=20261217" defer></script>
-  <script src="/links/app.js?v=20261217" defer></script>
-  <script src="/links/abertura.js?v=20261217" defer></script>
+  <script src="/links/field.js?v=20261217h" defer></script>
+  <script src="/links/app.js?v=20261217h" defer></script>
+  <script src="/links/abertura.js?v=20261217h" defer></script>
 </head>
 <body>
   <canvas class="field" aria-hidden="true"></canvas>
@@ -72,10 +74,11 @@
 
   <div class="page">
     <!-- O selo leva ao portfólio. No hover a borda acende e o símbolo &lt;/&gt; abre e gira a barra; no toque, o selo afunda. -->
+    <!-- Topo: uma barra só, da largura dos cartões, com a logo à esquerda e o idioma à direita (como o topo do /portfolio). -->
     <header class="badge-wrap">
-      <a class="badge badge-logo" href="/portfolio/" aria-label="Igor de Castro: ver portfólio e currículo">
-        <span class="badge-glow" aria-hidden="true"></span>
-        <span class="badge-beam" aria-hidden="true"><i></i></span>
+      <span class="badge-glow" aria-hidden="true"></span>
+      <span class="badge-beam" aria-hidden="true"><i></i></span>
+      <a class="badge badge-logo" href="/portfolio/" aria-label="Igor de Castro: ver portfólio e currículo" data-en-href="/en/portfolio/" data-en-label="Igor de Castro: see portfolio and resume">
         <span class="lg"><svg class="lg-oficial" xmlns="http://www.w3.org/2000/svg" viewBox="1076 1002 2668 396" aria-hidden="true" focusable="false">
   <g transform="translate(1050 976) scale(3.5)">
     <rect x="10" y="10" width="108" height="108" rx="23.125" fill="#52ff7d"/>
@@ -98,14 +101,17 @@
   </g>
 </svg></span>
       </a>
+      <!-- Seletor de idioma: as duas bandeiras são pedras da mesma fiada, e a acesa é o idioma da página. O /portfolio lê as bandeiras daqui. -->
+      <a class="idioma" href="/?lang=en" hreflang="en" lang="en" aria-label="Switch to English" title="Switch to English"><span class="bandeiras" aria-hidden="true"><svg class="bandeira bandeira-br" viewBox="0 0 28 20" preserveAspectRatio="xMidYMid slice" focusable="false"><path fill="#009739" d="M0 0h28v20H0z"/><path fill="#fedd00" d="M14 2.1 25.6 10 14 17.9 2.4 10z"/><circle cx="14" cy="10" r="4.7" fill="#012169"/><path fill="none" stroke="#fff" stroke-width="1.15" d="M9.5 8.7c3.4-.5 6.7.7 8.9 3"/></svg><svg class="bandeira bandeira-us" viewBox="0 0 28 20" preserveAspectRatio="xMinYMid slice" focusable="false"><path fill="#b31942" d="M0 0h28v20H0z"/><path stroke="#fff" stroke-width="1.538" d="M0 2.31h28M0 5.38h28M0 8.46h28M0 11.54h28M0 14.61h28M0 17.69h28"/><path fill="#0a3161" d="M0 0h13.6v10.77H0z"/><g fill="#fff"><circle cx="1.90" cy="1.50" r=".5"/><circle cx="3.95" cy="1.50" r=".5"/><circle cx="6.00" cy="1.50" r=".5"/><circle cx="8.05" cy="1.50" r=".5"/><circle cx="10.10" cy="1.50" r=".5"/><circle cx="12.15" cy="1.50" r=".5"/><circle cx="2.92" cy="3.45" r=".5"/><circle cx="4.97" cy="3.45" r=".5"/><circle cx="7.02" cy="3.45" r=".5"/><circle cx="9.07" cy="3.45" r=".5"/><circle cx="11.12" cy="3.45" r=".5"/><circle cx="1.90" cy="5.40" r=".5"/><circle cx="3.95" cy="5.40" r=".5"/><circle cx="6.00" cy="5.40" r=".5"/><circle cx="8.05" cy="5.40" r=".5"/><circle cx="10.10" cy="5.40" r=".5"/><circle cx="12.15" cy="5.40" r=".5"/><circle cx="2.92" cy="7.35" r=".5"/><circle cx="4.97" cy="7.35" r=".5"/><circle cx="7.02" cy="7.35" r=".5"/><circle cx="9.07" cy="7.35" r=".5"/><circle cx="11.12" cy="7.35" r=".5"/><circle cx="1.90" cy="9.30" r=".5"/><circle cx="3.95" cy="9.30" r=".5"/><circle cx="6.00" cy="9.30" r=".5"/><circle cx="8.05" cy="9.30" r=".5"/><circle cx="10.10" cy="9.30" r=".5"/><circle cx="12.15" cy="9.30" r=".5"/></g></svg></span></a>
     </header>
 
     <div class="center">
     <main class="cards">
-      <h1 class="sr-only">Igor de Castro: sites para empresas e consultoria de IA</h1>
+      <h1 class="sr-only" data-en="Igor de Castro: websites for companies, AI consulting and portfolio">Igor de Castro: sites para empresas, consultoria de IA e portfólio</h1>
 
+      <!-- A seta ao lado do título é a ponta do botão de pedra do portfólio (components/portfolio/Pedra.tsx), com a seta inclinada do IC. -->
       <!-- Link 1: sites para empresas. A mensagem do WhatsApp já sai pronta. -->
-      <a class="card card-site" href="https://wa.me/556284196646?text=Oi%2C%20Igor!%20Vim%20do%20Instagram%20e%20quero%20fazer%20um%20site%20para%20a%20minha%20empresa." target="_blank" rel="noopener" style="--i:0">
+      <a class="card card-site" href="https://wa.me/556284196646?text=Oi%2C%20Igor!%20Vim%20do%20Instagram%20e%20quero%20fazer%20um%20site%20para%20a%20minha%20empresa." target="_blank" rel="noopener" style="--i:0" data-en-href="https://wa.me/556284196646?text=Hi%2C%20Igor%21%20I%20came%20from%20Instagram%20and%20I%27d%20like%20a%20website%20for%20my%20company.">
         <span class="card-bg" aria-hidden="true"></span>
         <!-- Mosaico: capas mais recentes da Kyber e dos sites de marca, em duas colunas. Os sites de marca abrem as colunas (Vila Nova, adidas e Guaraná na 1ª, Rico, Riachuelo e Havan na 2ª, 16/12/2026): data-anchor diz qual capa o app.js coloca no topo do cartão no primeiro quadro, então eles são a primeira coisa que aparece. Site de marca novo entra no topo de uma coluna (sites-de-marca/LEIA-ME.md, "Fechamento"). A 1ª coluna sobe e a 2ª desce. -->
         <span class="mosaic" aria-hidden="true">
@@ -134,23 +140,37 @@
         </span>
         <span class="card-fade" aria-hidden="true"></span>
         <span class="card-copy">
-          <span class="kicker"><i class="dot" aria-hidden="true"></i>Desenvolvimento web</span>
-          <span class="title"><span class="title-row">Faça seu <i class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h12m-5-5 5 5-5 5"/></svg></i></span><span class="title-row">site comigo</span></span>
-          <span class="tag">Sites profissionais para empresas</span>
+          <span class="kicker" data-en="Web development"><i class="dot" aria-hidden="true"></i>Desenvolvimento web</span>
+          <span class="title"><span class="title-row" data-en="Build your ">Faça seu <i class="go" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M3.2 14.8 4.9 9.2H12.4L13.9 4.2 21.4 11.8 10.5 19.8 12 14.8Z"/></svg><svg viewBox="0 0 24 24"><path d="M3.2 14.8 4.9 9.2H12.4L13.9 4.2 21.4 11.8 10.5 19.8 12 14.8Z"/></svg></span></i></span><span class="title-row" data-en="site with me">site comigo</span></span>
+          <span class="tag" data-en="Professional websites for companies">Sites profissionais para empresas</span>
         </span>
         <span class="spot" aria-hidden="true"></span>
         <span class="sheen" aria-hidden="true"></span>
       </a>
 
-      <!-- Link 2: consultoria de IA. Fundo (cérebro de luz) e recorte do Igor vêm de assets/cards/ (veja reference/links/README.md). -->
-      <a class="card card-ia" href="https://wa.me/556284196646?text=Oi%2C%20Igor!%20Vim%20do%20Instagram%20e%20quero%20entender%20como%20usar%20IA%20na%20minha%20empresa." target="_blank" rel="noopener" style="--i:1">
+      <!-- Link 2: consultoria de IA. A imagem do cartão é o cérebro de luz, compacto, à direita. -->
+      <a class="card card-ia" href="https://wa.me/556284196646?text=Oi%2C%20Igor!%20Vim%20do%20Instagram%20e%20quero%20entender%20como%20usar%20IA%20na%20minha%20empresa." target="_blank" rel="noopener" style="--i:1" data-en-href="https://wa.me/556284196646?text=Hi%2C%20Igor%21%20I%20came%20from%20Instagram%20and%20I%27d%20like%20to%20understand%20how%20to%20use%20AI%20in%20my%20company.">
         <span class="card-bg ia-bg" aria-hidden="true"></span>
-        <span class="ia-person has-cutout" aria-hidden="true"><img src="/links/assets/cards/igor-recorte-casaco.webp" alt="" width="960" height="909" decoding="async" fetchpriority="high"></span>
+        <span class="ia-brain" aria-hidden="true"><img src="/links/assets/cards/ia-cerebro.webp" alt="" width="720" height="537" decoding="async" fetchpriority="high"></span>
         <span class="card-fade card-fade-ia" aria-hidden="true"></span>
         <span class="card-copy">
           <span class="kicker"><i class="dot" aria-hidden="true"></i>Kyber</span>
-          <span class="title title-ia"><span class="title-row title-small">Consultoria de</span><span class="title-row title-huge">IA</span></span>
-          <span class="tag">IA e automação na sua empresa</span>
+          <span class="title title-ia"><span class="title-row title-small" data-en="Consulting in">Consultoria de</span><span class="title-row title-huge" data-en="AI">IA</span></span>
+          <span class="tag" data-en="AI and automation in your company">IA e automação na sua empresa</span>
+        </span>
+        <span class="spot" aria-hidden="true"></span>
+        <span class="sheen" aria-hidden="true"></span>
+      </a>
+
+      <!-- Link 3: o portfólio completo, com a foto do Igor. Abre na mesma aba. -->
+      <a class="card card-pf" href="/portfolio/" style="--i:2" data-en-href="/en/portfolio/">
+        <span class="card-bg pf-bg" aria-hidden="true"></span>
+        <span class="ia-person has-cutout" aria-hidden="true"><img src="/links/assets/cards/igor-recorte-casaco.webp" alt="" width="960" height="909" decoding="async" fetchpriority="high"></span>
+        <span class="card-fade card-fade-ia" aria-hidden="true"></span>
+        <span class="card-copy">
+          <span class="kicker"><i class="dot" aria-hidden="true"></i>Igor de Castro</span>
+          <span class="title"><span class="title-row" data-en="See my ">Ver meu <i class="go" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M3.2 14.8 4.9 9.2H12.4L13.9 4.2 21.4 11.8 10.5 19.8 12 14.8Z"/></svg><svg viewBox="0 0 24 24"><path d="M3.2 14.8 4.9 9.2H12.4L13.9 4.2 21.4 11.8 10.5 19.8 12 14.8Z"/></svg></span></i></span><span class="title-row" data-en="portfolio">portfólio</span></span>
+          <span class="tag" data-en="Projects, experience and resume">Projetos, experiência e currículo</span>
         </span>
         <span class="spot" aria-hidden="true"></span>
         <span class="sheen" aria-hidden="true"></span>
@@ -158,11 +178,10 @@
     </main>
 
     <footer class="foot">
-      <a class="foot-kyber" href="https://somoskyber.com.br/?utm_source=igordecastro&amp;utm_medium=links" target="_blank" rel="noopener"><span class="fk-text">Cofundador da <b>Kyber</b></span> <span class="fk-arrow" aria-hidden="true"><i>↗</i></span></a>
-      <!-- Também leva ao portfólio, com o mesmo gesto do link da Kyber (linha e seta). -->
-      <a class="foot-kyber foot-pf" href="/portfolio/"><span class="fk-text">© 2026 · <b>Igor de Castro</b></span> <span class="fk-arrow" aria-hidden="true"><i>↗</i></span></a>
+      <a class="foot-kyber" href="https://somoskyber.com.br/?utm_source=igordecastro&amp;utm_medium=links" target="_blank" rel="noopener" data-en="Co-founder of ">Cofundador da <b>Kyber</b><span class="fk-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path transform="rotate(-42 12 12)" d="M3.2 14.8 4.9 9.2H12.4L13.9 4.2 21.4 11.8 10.5 19.8 12 14.8Z"/></svg></span></a>
     </footer>
     </div>
   </div>
+  <script src="/links/idioma.js?v=20261217h"></script>
 </body>
 </html>
