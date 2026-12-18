@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Pedra from "@/components/portfolio/Pedra";
-import { waLink } from "@/data/portfolio";
+import { waLink, works } from "@/data/portfolio";
 import { textos, type Idioma } from "@/data/textos";
 
 // Um único <dialog> para todos os vídeos da página. Os botões com data-video abrem o player;
@@ -10,14 +10,19 @@ import { textos, type Idioma } from "@/data/textos";
 export default function VideoPlayer({ idioma }: { idioma: Idioma }) {
   const t = textos[idioma].player;
   const dialog = useRef<HTMLDialogElement>(null);
-  const [current, setCurrent] = useState<{ src: string; title: string; href: string; text: string } | null>(null);
+  const [current, setCurrent] = useState<{ src: string; film?: string; title: string; href: string; text: string } | null>(null);
+
+  const [desktop, setDesktop] = useState(false);
+  const film = desktop ? undefined : current?.film;
 
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
       const button = (event.target as HTMLElement).closest<HTMLElement>("[data-video]");
       if (!button) return;
       event.preventDefault();
-      setCurrent({ src: button.dataset.video!, title: button.dataset.title ?? "", href: button.dataset.href ?? "", text: button.dataset.text ?? "" });
+      const src = button.dataset.video!;
+      setDesktop(false);
+      setCurrent({ src, film: works.find((item) => item.video === src)?.film, title: button.dataset.title ?? "", href: button.dataset.href ?? "", text: button.dataset.text ?? "" });
       dialog.current?.showModal();
     };
     document.addEventListener("click", onClick);
@@ -29,7 +34,7 @@ export default function VideoPlayer({ idioma }: { idioma: Idioma }) {
   return (
     <dialog
       ref={dialog}
-      className="player"
+      className={film ? "player player-vertical" : "player"}
       aria-label={current ? `${t.video}: ${current.title}` : t.video}
       onClose={() => setCurrent(null)}
       onClick={(event) => {
@@ -51,7 +56,12 @@ export default function VideoPlayer({ idioma }: { idioma: Idioma }) {
               </button>
             </span>
           </div>
-          <video key={current.src} src={current.src} controls autoPlay playsInline muted preload="metadata" />
+          <video key={film ?? current.src} src={film ?? current.src} controls autoPlay playsInline muted={!film} preload="metadata" />
+          {current.film && (
+            <button className="player-alternar" type="button" onClick={() => setDesktop(!desktop)}>
+              {film ? t.desktop : t.filme}
+            </button>
+          )}
           <div className="player-pe">
             {current.text && <p>{current.text}</p>}
             <Pedra cor="verde" href={waLink(t.zap(current.title))} target="_blank" rel="noopener">

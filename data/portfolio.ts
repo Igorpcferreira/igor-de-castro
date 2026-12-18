@@ -188,6 +188,8 @@ export interface Work {
   text: string;
   href: string;
   video: string;
+  /** Filme vertical opcional, aberto antes da demonstração horizontal. */
+  film?: string;
   /** Trecho curto e sem som (6 s, até 370 KB) que toca dentro da página. */
   clip?: string;
 }
@@ -215,7 +217,7 @@ export const works: Work[] = [
   work("riachuelo", { clip: "/portfolio/clipes/riachuelo.mp4", name: "Riachuelo", kind: "Conceito não oficial", area: "Moda", href: "https://riachuelo-conceito.pages.dev", text: "Provador de camisetas oversize: uma arara 3D com as estampas da loja, a fábrica desenhada do fio ao silk, as peças na rua e a história numa fita métrica." }, "https://riachuelo-conceito.pages.dev/midia/rolagem.mp4?v=20261214"),
   work("vila-nova", { clip: "/portfolio/clipes/vila-nova.mp4", name: "Vila Nova F.C.", kind: "Conceito não oficial", area: "Futebol", href: "https://vila-nova-conceito.pages.dev", text: "O estádio OBA em 3D no navegador: o torcedor escolhe o setor e o degrau, senta, olha o campo do lugar dele e sai com o ingresso desenhado." }, "https://vila-nova-conceito.pages.dev/midia/rolagem.mp4?v=20261215"),
   work("rico", { clip: "/portfolio/clipes/rico.mp4", name: "Rico", kind: "Conceito não oficial", area: "Finanças", href: "https://rico-conceito.pages.dev", text: "Um único cartão em 3D atravessa a página: corre na linha do logo, que se dobra e escreve o 6 e o 0, vira celular e termina como o botão de abrir a conta." }, "https://rico-conceito.pages.dev/midia/rolagem.mp4?v=20261216"),
-  work("cinemark", { clip: "/portfolio/clipes/cinemark.mp4", name: "Cinemark", kind: "Conceito não oficial", area: "Cinema", href: "https://cinemark-conceito.pages.dev", text: "A sala de cinema em 3D é o mapa de lugares: você escolhe a poltrona, reclina, senta e vê o trailer passando na tela dali, compara com outro lugar e sai com o ingresso." }, "https://cinemark-conceito.pages.dev/midia/rolagem.mp4?v=20261218"),
+  work("cinemark", { film: VIDEO + "cinemark/cinemark-filme-v1.mp4", clip: "/portfolio/clipes/cinemark.mp4", name: "Cinemark", kind: "Conceito não oficial", area: "Cinema", href: "https://cinemark-conceito.pages.dev", text: "A sala de cinema em 3D é o mapa de lugares: você escolhe a poltrona, reclina, senta e vê o trailer passando na tela dali, compara com outro lugar e sai com o ingresso." }, "https://cinemark-conceito.pages.dev/midia/rolagem.mp4?v=20261218"),
   work("bruma", { name: "BRUMA", kind: "Conceito", area: "3D em tempo real", href: "https://bruma-portfolio.vercel.app", text: "Marca fictícia de gin numa cena Three.js renderizada no navegador, guiada pelo scroll." }),
   work("aura", { name: "Aura", kind: "Conceito", area: "Joalheria", href: "https://aura-joalheria-portfolio.vercel.app/", text: "Configurador 3D de anel com pedras e metais, em React e Three.js." }),
   work("lume", { name: "Lume", kind: "Conceito", area: "Beleza", href: "https://lume-portfolio.vercel.app", text: "Narrativa editorial em seis capítulos com seletor interativo de tons." }),
