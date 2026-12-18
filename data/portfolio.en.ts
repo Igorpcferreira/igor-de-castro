@@ -120,6 +120,7 @@ const obras: Record<string, Partial<Work>> = {
   adidas: { area: "Fashion and sports", text: "A sneaker catalog to play with: the Samba is assembled piece by piece, a tower spins with the store's lines, you paint your own pair and it leaves in a 3D box with your name." },
   riachuelo: { area: "Fashion", text: "A fitting room for oversized T-shirts: a 3D clothing rack with the store's prints, the factory drawn from thread to silkscreen, the pieces on the street and the history on a measuring tape." },
   "vila-nova": { area: "Football", text: "The OBA stadium in 3D in the browser: fans pick the section and the row, sit down, see the pitch from their own seat and leave with a drawn ticket." },
+  cinemark: { area: "Cinema", text: "The 3D movie theater is the seat map: you pick a seat, recline it, sit down and watch the trailer playing on the screen from there, compare it with another seat and leave with your ticket." },
   rico: { area: "Finance", text: "A single 3D card crosses the page: it runs along the logo's line, which folds to write the 6 and the 0, turns into a phone and ends as the button to open an account." },
   bruma: { area: "Real-time 3D", text: "A fictional gin brand in a Three.js scene rendered in the browser and guided by the scroll." },
   aura: { area: "Jewelry", text: "A 3D ring configurator with stones and metals, in React and Three.js." },
