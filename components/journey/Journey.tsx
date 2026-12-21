@@ -380,19 +380,11 @@ export default function Journey() {
           <div className="capsule">
             <div className="capsule-price">
               <span>{offer.name}</span>
-              <b>{offer.price}</b>
-              <small>
-                {offer.badge} · {offer.installments}
-              </small>
+              <b>{offer.title}</b>
+              <small>{offer.note}</small>
             </div>
             <p className="capsule-guarantee">
               <Icon name="shield" /> {offer.guarantee}
-            </p>
-            <p className="capsule-note">
-              {offer.others}{" "}
-              <a href={offer.href} target="_blank" rel="noopener">
-                Planos da Kyber <Icon name="arrow-up-right" />
-              </a>
             </p>
           </div>
         </>

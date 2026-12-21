@@ -159,13 +159,10 @@ button { cursor: pointer; }
 .mini-trail p, .case-path p { margin-top: 3px; font: 500 14.5px/1.5 var(--display); color: var(--body); }
 .capsule { margin-top: 18px; padding: 16px; background: radial-gradient(100% 80% at 100% 0%, rgb(82 255 125 / .2), transparent 60%), #071a10; border: 1px solid rgb(82 255 125 / .3); border-radius: 22px; }
 .capsule-price span { display: block; font: 600 13px var(--mono); color: var(--neon); }
-.capsule-price b { display: block; margin-top: 4px; font: 700 56px/.88 var(--display); letter-spacing: -.055em; color: var(--ink); }
+.capsule-price b { display: block; margin-top: 4px; font: 700 34px/1 var(--display); letter-spacing: -.055em; color: var(--ink); }
 .capsule-price small { display: block; margin-top: 8px; font: 500 14px/1.45 var(--display); color: var(--body); }
 .capsule-guarantee { display: flex; gap: 8px; margin-top: 14px; padding: 12px 14px; font: 600 14.5px/1.4 var(--display); color: var(--night); background: var(--neon); border-radius: 16px; }
 .capsule-guarantee .ic { width: 20px; height: 20px; }
-.capsule-note { margin-top: 10px; font: 500 13.5px/1.5 var(--display); color: var(--muted); }
-.capsule-note a { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; color: var(--neon); }
-.capsule-note a .ic { width: 15px; height: 15px; }
 
 /* Fase final: monte seu projeto e destrave a fase */
 .stop.is-final { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 14px; }
@@ -380,7 +377,6 @@ button { cursor: pointer; }
   .mini-trail li { grid-template-columns: 1fr; gap: 10px; }
   .capsule { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; column-gap: 24px; }
   .capsule-guarantee { margin-top: 0; }
-  .capsule-note { grid-column: 1 / -1; }
   .after { margin-top: 90px; }
   .faq { grid-template-columns: 1fr 1fr; align-items: start; }
   .end-actions { display: flex; justify-content: center; }

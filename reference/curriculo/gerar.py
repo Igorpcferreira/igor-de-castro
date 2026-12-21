@@ -20,7 +20,7 @@ from playwright.sync_api import sync_playwright
 
 AQUI = pathlib.Path(__file__).parent
 PUBLIC = AQUI.parents[1] / "public"
-FONE, EMAIL = "+55 62 8419-6646", "igorpcferreira@gmail.com"
+FONE, EMAIL = "+55 62 98300-8852", "igorpcferreira@gmail.com"
 
 PT = {
     "lang": "pt-BR", "arquivo": "Igor_de_Castro_Resume_pt-BR_2026.pdf",
@@ -230,7 +230,7 @@ def monta(c):
 <h1>Igor de Castro</h1>
 <p class="cargo">{e(c['cargo'])}</p>
 <p class="foco">{e(c['foco'])}</p>
-<p class="contato">{e(c['local'])} | <a href="tel:+556284196646">{FONE}</a> | <a href="mailto:{EMAIL}">{EMAIL}</a><br>
+<p class="contato">{e(c['local'])} | <a href="tel:+5562983008852">{FONE}</a> | <a href="mailto:{EMAIL}">{EMAIL}</a><br>
 {link('linkedin.com/in/igor-cferreira')} | {link('github.com/Igorpcferreira')} | {link('igordecastro.com.br')}</p>
 {''.join(o)}</body></html>"""
 

@@ -65,7 +65,7 @@ const checks=[];
     checks.push('Falha de mídia, tentar novamente, Escape, foco restaurado, travamento de rolagem e limpeza de src OK');
     await page.locator('#toggle-motion').click();assert.equal(await page.locator('.letter-i').evaluate(el=>getComputedStyle(el).animationName),'none');
     await page.locator('#toggle-motion').click();assert.equal(await page.locator('.letter-i').evaluate(el=>getComputedStyle(el).animationIterationCount),'infinite');
-    const downloaded=page.waitForEvent('download');await page.locator('#save-contact').click();const download=await downloaded;assert.ok(fs.readFileSync(await download.path(),'utf8').includes('TEL;TYPE=CELL:+556284196646'));
+    const downloaded=page.waitForEvent('download');await page.locator('#save-contact').click();const download=await downloaded;assert.ok(fs.readFileSync(await download.path(),'utf8').includes('TEL;TYPE=CELL:+5562983008852'));
     await page.evaluate(()=>{Object.defineProperty(navigator,'share',{value:undefined,configurable:true});Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>window.copied=text},configurable:true})});
     await page.locator('#share-page').click();assert.equal(await page.evaluate(()=>window.copied),'https://igordecastro.com.br/links');
     await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async()=>{throw Error('denied')}},configurable:true}));await page.locator('#share-page').click();assert.equal(await page.locator('#share-dialog').isVisible(),true);await page.keyboard.press('Escape');
@@ -74,7 +74,7 @@ const checks=[];
     const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});await mobile.goto(url);await mobile.locator('.video-link').first().click();await mobile.waitForFunction(()=>document.querySelector('#video-stage video')?.currentTime>0,{},{timeout:35000});await mobile.screenshot({path:path.join(output,'video-mobile.png')});await mobile.locator('#close-video').click();await mobile.close();
     const context=await browser.newContext({javaScriptEnabled:false,offline:true,viewport:{width:390,height:844}});const nojs=await context.newPage();
     await nojs.goto(pathToFileURL(path.join(root,'public/links/index.html')).href);await nojs.evaluate(()=>Promise.all([...document.images].map(img=>{img.loading='eager';return img.decode()})));
-    assert.equal(await nojs.locator('.project').count(),7);assert.ok((await nojs.locator('.video-link').first().getAttribute('href')).endsWith('.mp4'));assert.ok((await nojs.locator('.primary-cta').getAttribute('href')).includes('556284196646'));await context.close();
+    assert.equal(await nojs.locator('.project').count(),7);assert.ok((await nojs.locator('.video-link').first().getAttribute('href')).endsWith('.mp4'));assert.ok((await nojs.locator('.primary-cta').getAttribute('href')).includes('5562983008852'));await context.close();
     checks.push('Player mobile, contato, compartilhamento, pausa IC e HTML offline/sem JS OK');
     fs.writeFileSync(path.join(output,'checks.json'),JSON.stringify(checks,null,2)+'\n');console.log(checks.join('\n'));
   }finally{await browser.close()}

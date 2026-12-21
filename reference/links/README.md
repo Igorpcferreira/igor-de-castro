@@ -100,6 +100,6 @@ Para incluir um projeto, copie um `<a class="card">` do carrossel e troque o `hr
 
 ## Contatos e metadados
 
-WhatsApp confirmado por Igor: **556284196646**, sem o 9 adicional. A constante está em `app.js`; os `href` estáticos e o `.vcf` repetem o número para funcionar sem JavaScript. Se ele mudar, troque nos três lugares.
+WhatsApp confirmado por Igor: **5562983008852**, com o nono dígito. A constante está em `app.js`; os `href` estáticos e o `.vcf` repetem o número para funcionar sem JavaScript. Se ele mudar, troque nos três lugares.
 
 O status "Disponível" é texto fixo na ilha do `index.html`: troque ou apague quando a agenda fechar. Canonical e Open Graph apontam para `https://igordecastro.com.br/links/`. Sem pixel, cookies, formulário ou analytics; `data-link` marca os destinos e o objeto `UTM` do `app.js` acrescenta parâmetros se um dia for preciso.

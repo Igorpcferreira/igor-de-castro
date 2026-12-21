@@ -3,14 +3,9 @@
 /* -------------------------------------------------------------------------
    CONTATO — trocar aqui e em nenhum outro lugar.
 
-   WHATSAPP: número confirmado por você em 07/09/2026 como
-   https://wa.me/556284196646  (55 + 62 + 84196646).
-   ⚠ PENDENTE DE VALIDAÇÃO: celular brasileiro tem 9 dígitos depois do DDD e
-   este tem 8. Se o link não abrir a conversa, o correto é '5562984196646'
-   (com o 9 na frente). Basta trocar a linha abaixo — o HTML é reescrito por
-   este arquivo no carregamento, e os href estáticos são só fallback sem JS.
+   WHATSAPP: número profissional do Igor. Manter os links estáticos em sincronia.
    ------------------------------------------------------------------------- */
-const WHATSAPP = '556284196646';
+const WHATSAPP = '5562983008852';
 const WHATSAPP_MSG = 'Oi, Igor! Vim pela sua página de links e queria um orçamento.';
 const EMAIL = 'igorpcferreiradev@gmail.com';
 

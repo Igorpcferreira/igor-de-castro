@@ -182,4 +182,4 @@ Os roteiros, a bio e o calendário acima são propostas editoriais específicas 
 - [ ] Organizar os destaques profissionais.
 - [ ] Executar o primeiro mês e revisar quais conteúdos geram conversas relevantes.
 
-WhatsApp adotado: **55 62 8419-6646**, sem o 9 adicional, conforme sua confirmação nesta conversa. O @ da Feral foi preservado na proposta da bio; não foi inventado um site ou destino comercial para ela na página.
+WhatsApp adotado: **55 62 98300-8852**, com o nono dígito, conforme sua confirmação nesta conversa. O @ da Feral foi preservado na proposta da bio; não foi inventado um site ou destino comercial para ela na página.

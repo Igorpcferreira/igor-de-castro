@@ -11,8 +11,8 @@ export const SITE_URL = "https://www.igordecastro.com.br";
 const ASSETS = "/links/assets/";
 const VIDEO = "https://media.somoskyber.com.br/portfolio/";
 
-// WhatsApp confirmado por Igor: sem o 9 adicional. É o mesmo da /links e do vCard.
-export const WHATSAPP = "556284196646";
+// WhatsApp confirmado por Igor: com o nono dígito. É o mesmo da /links e do vCard.
+export const WHATSAPP = "5562983008852";
 export const waLink = (text: string) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
 export const MESSAGE = "Oi, Igor! Vi seu site e quero conversar sobre um projeto.";
 export const projectMessage = (name: string) => `Oi, Igor! Vi o projeto ${name} no seu site e quero algo nessa linha.`;
@@ -182,20 +182,17 @@ export const processSteps = [
   { title: "No ar", text: "Depois da aprovação e do pagamento, publico no seu domínio e acompanho os primeiros 30 dias." },
 ];
 
-// Valores da página de preços da Kyber Tech (25/10/2026). A parcela sempre acompanha o total.
+// Sem preço no site pessoal (Igor, 21/12/2026): todo pedido vira orçamento.
 export const offer = {
-  name: "Site Completo",
-  badge: "Pagamento único",
-  price: "R$ 569",
-  installments: "ou até 12x de aproximadamente R$ 47,42 no cartão",
-  guarantee: "Você só paga depois de ver a primeira versão e aprovar.",
-  others: "Sistemas, automações e IA recebem orçamento depois que eu entendo o seu caso.",
-  href: "https://somoskyber.com.br/precos",
+  name: "Seu projeto",
+  title: "Orçamento sob medida",
+  note: "Você me conta a ideia e recebe a proposta por escrito.",
+  guarantee: "No site padrão, você só paga depois de ver a primeira versão e aprovar.",
 };
 
 export const faq = [
   { q: "Preciso chegar com tudo pronto?", a: "Não. Me conta a ideia e o que você quer resolver. Para o site, eu te passo um briefing simples e te ajudo com os textos." },
-  { q: "Quanto custa um site?", a: "O Site Completo da Kyber Tech custa R$ 569 em pagamento único, ou até 12x de aproximadamente R$ 47,42 no cartão, com domínio, hospedagem e SSL por 12 meses. Sistemas, automações e IA recebem orçamento depois que eu entendo o seu caso." },
+  { q: "Quanto custa um site?", a: "Depende do que ele precisa ter. Você me conta a ideia pelo WhatsApp e eu te mando um orçamento por escrito, com escopo e prazo, antes de qualquer pagamento." },
   { q: "Quanto tempo leva?", a: "No site padrão, a primeira versão fica pronta em até 3 dias úteis depois do briefing e dos materiais completos. Projetos maiores recebem prazo próprio na proposta." },
   { q: "Quando eu pago?", a: "Depois de ver a primeira versão e aprovar. Antes disso, você pede os ajustes que precisar dentro do escopo." },
   { q: "O domínio fica no meu nome?", a: "Sempre. Ele é registrado no seu CPF ou CNPJ e continua seu mesmo se a gente parar de trabalhar junto." },

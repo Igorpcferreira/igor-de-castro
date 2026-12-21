@@ -157,11 +157,7 @@ Movimento no resto da página é bem-vindo, desde que sutil, com propósito e ig
 
 ## 6. Dados de contato
 
-- **WhatsApp profissional:** o número que tenho anotado é **(62) 8419-6646**.
-  ⚠️ **Confirmar antes de publicar.** Celular brasileiro tem 9 dígitos e esse tem 8, então o link
-  correto quase certamente é `https://wa.me/5562984196646`, com o 9 na frente. Enquanto isso não
-  é confirmado, deixe o número em **uma única constante no topo do JS**, comentada como pendente,
-  para trocar em uma linha.
+- **WhatsApp profissional:** (62) 98300-8852, https://wa.me/5562983008852.
 - ❗ Não use o número que aparece no meu portfólio de dev (`5562986430079`). Aquele é o antigo.
   Este `/links` usa o número **profissional novo**.
 - Instagram: `@igor_cferreira`.

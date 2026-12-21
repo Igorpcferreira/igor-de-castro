@@ -22,7 +22,7 @@ const url = pathToFileURL(path.join(root,'preview.html')).href;
         assert.equal(await page.locator('html').getAttribute('data-theme'),theme);
         assert.equal(await page.locator('.letter-i').evaluate(el=>getComputedStyle(el).animationName),'none');
         for (const href of await page.locator('[data-wa]').evaluateAll(els=>els.map(el=>el.href))) {
-          assert.equal(new URL(href).pathname,'/556284196646'); assert.ok(new URL(href).searchParams.get('text').includes('Instagram'));
+          assert.equal(new URL(href).pathname,'/5562983008852'); assert.ok(new URL(href).searchParams.get('text').includes('Instagram'));
         }
         const smallTargets = await page.locator('a,button,summary').evaluateAll(els=>els.filter(el=>el.getClientRects().length && getComputedStyle(el).visibility!=='hidden' && !el.classList.contains('skip') && el.getBoundingClientRect().height<43).map(el=>el.textContent.trim()));
         assert.deepEqual(smallTargets,[],`touch targets ${theme} ${name}`);
@@ -46,7 +46,7 @@ const url = pathToFileURL(path.join(root,'preview.html')).href;
     assert.equal(await page.locator('.letter-i').evaluate(el=>getComputedStyle(el).animationIterationCount),'infinite');
     const downloadPromise=page.waitForEvent('download'); await page.locator('#save-contact').click();
     const download=await downloadPromise; const contact=fs.readFileSync(await download.path(),'utf8');
-    assert.ok(contact.includes('TEL;TYPE=CELL:+556284196646')); assert.ok(contact.includes('\r\n'));
+    assert.ok(contact.includes('TEL;TYPE=CELL:+5562983008852')); assert.ok(contact.includes('\r\n'));
     await page.evaluate(()=>{Object.defineProperty(navigator,'share',{value:undefined,configurable:true});Object.defineProperty(navigator,'clipboard',{value:{writeText:async value=>{window.copied=value}},configurable:true})});
     await page.locator('#share-page').click(); assert.equal(await page.evaluate(()=>window.copied),'https://igordecastro.com.br/links');
     await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async()=>{throw Error('denied')}},configurable:true}));

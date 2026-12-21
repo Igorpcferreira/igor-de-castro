@@ -8,8 +8,8 @@ export const ASSETS = '../../../../public/links/assets/';
 export const IMG = '../../../links/prototipos/shared/img/';
 export const VIDEO = 'https://media.somoskyber.com.br/portfolio/';
 
-// WhatsApp confirmado por Igor: sem o 9 adicional.
-export const WHATSAPP = '556284196646';
+// WhatsApp confirmado por Igor: com o nono dígito.
+export const WHATSAPP = '5562983008852';
 export const MESSAGE = 'Oi, Igor! Vi seu site e quero conversar sobre um projeto.';
 export const PAGE_URL = 'https://igordecastro.com.br/';
 export const KYBER_PRICES = 'https://somoskyber.com.br/precos';

@@ -50,7 +50,7 @@ vertical e assinatura em caixa alta) em vez de redesenhá-lo.
 Constante única no topo do `app.js`:
 
 ```js
-const WHATSAPP = '556284196646';
+const WHATSAPP = '5562983008852';
 ```
 
 O `app.js` reescreve todos os `a[data-wa]` a partir dela; os `href` no HTML são fallback
@@ -59,12 +59,10 @@ para o caso de o JS não carregar. Mensagem pré-preenchida:
 
 ## Pendências
 
-1. **Número com 8 dígitos.** Usei o que você confirmou. Se não abrir a conversa, troque a
-   constante por `5562984196646`.
-2. **Miniaturas dos sites** em `assets/sites/*.png` são placeholders gerados e marcados como
+1. **Miniaturas dos sites** em `assets/sites/*.png` são placeholders gerados e marcados como
    tal. Prints em 1200 × 750 substituem os arquivos sem tocar no CSS.
-3. **Imagem OG** é tipográfica, sem foto.
-4. **UTM** vazio de propósito no `app.js`; cada link já tem `data-link` para virar
+2. **Imagem OG** é tipográfica, sem foto.
+3. **UTM** vazio de propósito no `app.js`; cada link já tem `data-link` para virar
    `utm_content`.
-5. **Sem teste em navegador real** — `.vcf`, Web Share API e `backdrop-filter` do dock não
+4. **Sem teste em navegador real** — `.vcf`, Web Share API e `backdrop-filter` do dock não
    foram validados em iOS ou Android.

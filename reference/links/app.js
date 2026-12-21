@@ -1,6 +1,6 @@
 'use strict';
-// WhatsApp confirmado por Igor nesta conversa: sem o 9 adicional.
-const WHATSAPP = '556284196646';
+// WhatsApp confirmado por Igor nesta conversa: com o nono dígito.
+const WHATSAPP = '5562983008852';
 const PAGE_URL = 'https://igordecastro.com.br/links';
 const MESSAGE = 'Oi, Igor! Vim do Instagram e quero conversar sobre um projeto.';
 const UTM = {}; // Opcional: utm_source, utm_medium, utm_campaign. Não instala rastreamento.

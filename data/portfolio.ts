@@ -13,8 +13,8 @@
 // Domínio principal: o endereço sem www redireciona (308) para este.
 export const SITE_URL = "https://www.igordecastro.com.br";
 
-// WhatsApp confirmado por Igor: sem o 9 adicional. É o mesmo da página inicial e do vCard.
-export const WHATSAPP = "556284196646";
+// WhatsApp confirmado por Igor: com o nono dígito. É o mesmo da página inicial e do vCard.
+export const WHATSAPP = "5562983008852";
 export const waLink = (text: string) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
 const VIDEO = "https://midia.igordecastro.com.br/portfolio/";
 
