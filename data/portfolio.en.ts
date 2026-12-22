@@ -122,7 +122,7 @@ const obras: Record<string, Partial<Work>> = {
   "vila-nova": { area: "Football", text: "The OBA stadium in 3D in the browser: fans pick the section and the row, sit down, see the pitch from their own seat and leave with a drawn ticket." },
   cinemark: { area: "Cinema", text: "The 3D movie theater is the seat map: you pick a seat, recline it, sit down and watch the trailer playing on the screen from there, compare it with another seat and leave with your ticket." },
   rico: { area: "Finance", text: "A single 3D card crosses the page: it runs along the logo's line, which folds to write the 6 and the 0, turns into a phone and ends as the button to open an account." },
-  bruma: { area: "Real-time 3D", text: "A fictional gin brand in a Three.js scene rendered in the browser and guided by the scroll." },
+  fresta: { area: "Aesthetics", text: "A fictional clinic you visit from the inside: the 3D house opens, you pick a room, adjust the light, the blanket and the door, and the WhatsApp message comes out already written. Plants and objects are AI-generated images." },
   aura: { area: "Jewelry", text: "A 3D ring configurator with stones and metals, in React and Three.js." },
   lume: { area: "Beauty", text: "An editorial story in six chapters with an interactive shade picker." },
 };
