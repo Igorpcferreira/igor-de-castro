@@ -44,7 +44,7 @@ Botão novo usa `Pedra`, nunca um estilo avulso.
   lá muda aqui.
 - **Sem preço**: tudo vira pedido de orçamento (pedido do Igor).
 - **Projeto novo**: uma entrada em `works`, a capa 960 x 600 em `public/portfolio/projects/<slug>.webp` e o clipe em
-  `public/portfolio/clipes/`. Os números de projetos se ajustam sozinhos na galeria.
+  `public/portfolio/clipes/`. Os números de projetos se ajustam sozinhos na galeria. A abertura (`ORBIT`) fica com 5: para um entrar, outro sai.
 - **Imagens opcionais**: cinco peças dos serviços e a imagem de compartilhamento, com o pedido pronto em `CODEX.md`.
 - **Currículos**: `python reference/curriculo/gerar.py [caminho do Chrome]` e depois `conferir.py`, que lê o PDF como um
   robô de recrutamento e acusa texto faltando ou fora de ordem. Mudou a experiência no site, mude lá também.
