@@ -123,6 +123,7 @@ const obras: Record<string, Partial<Work>> = {
   cinemark: { area: "Cinema", text: "The 3D movie theater is the seat map: you pick a seat, recline it, sit down and watch the trailer playing on the screen from there, compare it with another seat and leave with your ticket." },
   rico: { area: "Finance", text: "A single 3D card crosses the page: it runs along the logo's line, which folds to write the 6 and the 0, turns into a phone and ends as the button to open an account." },
   fresta: { area: "Aesthetics", text: "A fictional clinic in 3D: enter a room, set the light, blanket and door, and leave with your WhatsApp message written. Plants and objects made with AI." },
+  "casa-vesper": { area: "Real estate", text: "A fictional house you visit on foot: each gesture leads to the next room, you stop and look around, open the scale model, see the floor plan and enter through the room you choose." },
   aura: { area: "Jewelry", text: "A 3D ring configurator with stones and metals, in React and Three.js." },
   lume: { area: "Beauty", text: "An editorial story in six chapters with an interactive shade picker." },
 };
