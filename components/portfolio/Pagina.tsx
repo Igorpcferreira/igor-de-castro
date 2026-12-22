@@ -187,7 +187,6 @@ export default function Pagina({ idioma }: { idioma: Idioma }) {
                   const obra = works.find((w) => w.slug === service.example.slug);
                   const produto = products.find((p) => p.image?.includes(`/${service.example.slug}.webp`));
                   const nome = obra?.name ?? produto!.name;
-                  const objeto = arte(`servico-${service.id}.webp`);
                   return (
                     <details key={service.id} name="servicos" className="servico" open={k === 0}>
                       <summary>
@@ -221,7 +220,6 @@ export default function Pagina({ idioma }: { idioma: Idioma }) {
                           aria-label={t.verVideoDe(nome)}
                         >
                           <img src={produto?.image ?? `/portfolio/projects/${service.example.image ?? service.example.slug}.webp`} alt="" width={960} height={600} loading="lazy" decoding="async" />
-                          {objeto && <img className="servico-arte" src={objeto} alt="" loading="lazy" decoding="async" />}
                           <span>
                             <strong>{nome}</strong> {service.example.note}
                           </span>
@@ -265,8 +263,8 @@ export default function Pagina({ idioma }: { idioma: Idioma }) {
                 </div>
                 <img
                   className="exp-foto"
-                  src="/portfolio/igor/pensando-1200.webp"
-                  srcSet="/portfolio/igor/pensando-760.webp 555w, /portfolio/igor/pensando-1200.webp 877w"
+                  src="/portfolio/igor/pensando-1200.webp?v=20261221"
+                  srcSet="/portfolio/igor/pensando-760.webp?v=20261221 555w, /portfolio/igor/pensando-1200.webp?v=20261221 877w"
                   sizes="(max-width: 900px) 80vw, 480px"
                   alt={t.exp.foto}
                   width={877}

@@ -36,6 +36,8 @@ para cada serviço, como uma coleção de peças de maquete fotografadas em est�
 
 ### As cinco peças
 
+**Fora da página desde 21/12/2026 (pedido do Igor): os objetos cobriam a imagem do site. Os arquivos ficaram na pasta.**
+
 Salve em `public/portfolio/arte/` (crie a pasta). WebP com alfa, **1000 x 1000 px**, qualidade 82, **menos de 120 KB** cada.
 
 1. `servico-landing.webp`: **um portal.** Um arco único de pedra, em pé, com uma porta verde acesa no vão e um caminho

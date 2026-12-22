@@ -335,8 +335,8 @@ export default function Palco({ idioma, telas, children }: { idioma: Idioma; tel
         <img
           className="igor"
           data-ab=""
-          src="/portfolio/igor/corpo-1500.webp"
-          srcSet="/portfolio/igor/corpo-900.webp 543w, /portfolio/igor/corpo-1500.webp 905w"
+          src="/portfolio/igor/corpo-1500.webp?v=20261221"
+          srcSet="/portfolio/igor/corpo-900.webp?v=20261221 543w, /portfolio/igor/corpo-1500.webp?v=20261221 905w"
           sizes="(max-width: 900px) 90vw, 60vh"
           alt={t.abre.foto}
           width={905}

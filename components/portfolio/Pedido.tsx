@@ -73,8 +73,8 @@ export default function Pedido({ idioma, services, children }: { idioma: Idioma;
           </svg>
         </div>
         <img
-          src="/portfolio/igor/apontando-1100.webp"
-          srcSet="/portfolio/igor/apontando-700.webp 703w, /portfolio/igor/apontando-1100.webp 1105w"
+          src="/portfolio/igor/apontando-1100.webp?v=20261221"
+          srcSet="/portfolio/igor/apontando-700.webp?v=20261221 703w, /portfolio/igor/apontando-1100.webp?v=20261221 1105w"
           sizes="(max-width: 900px) 100vw, 600px"
           alt={t.foto}
           width={1105}
