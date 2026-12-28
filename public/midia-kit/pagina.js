@@ -12,6 +12,35 @@ document.querySelector('.grade').innerHTML = '<button class="vazio" type="button
 document.querySelector('.data').textContent = `Visualizações no Instagram em ${NUMEROS.data}.`;
 document.querySelector('.vazio').onclick = () => { scrollTo(0, 0); document.getElementById('marca').focus({ preventScroll: true }); };
 
+/* Rolagem. No celular, a barra de endereço some e volta, e a altura da tela muda no meio da rolagem: o topo encolhia e a
+   página pulava. Aqui a altura é medida uma vez e só muda quando a largura muda (aparelho girado).
+   No mouse, o Lenis amortece a roda. O laço dorme com a página parada. */
+const rolagem = (() => {
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches, raiz = document.documentElement;
+  if (matchMedia('(pointer: coarse)').matches) {
+    const regua = document.createElement('div'); regua.style.cssText = 'position:absolute;visibility:hidden;width:0;height:100svh';
+    let largura = 0;
+    const medir = () => {
+      if (innerWidth === largura) return;
+      largura = innerWidth; raiz.append(regua); raiz.style.setProperty('--tela', `${regua.offsetHeight}px`); regua.remove();
+    };
+    medir(); addEventListener('resize', medir);
+  }
+  let lenis = null, acordado = false;
+  const laco = (t) => { lenis.raf(t); if (lenis.isScrolling === 'smooth') requestAnimationFrame(laco); else acordado = false; };
+  const acorda = () => { if (!acordado) { acordado = true; requestAnimationFrame((t) => { lenis.raf(t); requestAnimationFrame(laco); }); } };
+  if (!calmo && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const s = document.createElement('script'); s.src = '/midia-kit/lenis.min.js';
+    s.onload = () => { lenis = new window.Lenis({ lerp: .11, autoRaf: false, allowNestedScroll: true }); lenis.on('virtual-scroll', acorda); };
+    document.head.append(s);
+  }
+  const ir = (alvo) => {
+    if (!lenis) { alvo.scrollIntoView({ behavior: calmo ? 'auto' : 'smooth' }); return; }
+    lenis.resize(); lenis.scrollTo(alvo.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(alvo).scrollMarginTop) || 0), { force: true }); acorda();
+  };
+  return { ir };
+})();
+
 /* Botão e mensagem do WhatsApp. Nada é guardado nem enviado: o nome da marca vive só nesta página. */
 (() => {
   const WHATSAPP = '5562983008852'; // o mesmo de data/portfolio.ts
@@ -164,7 +193,7 @@ document.querySelector('.vazio').onclick = () => { scrollTo(0, 0); document.getE
   topo.querySelector('.fiadas').addEventListener('click', (e) => { if (e.target.closest('a')) abrir(false); });
   links.forEach((a) => a.addEventListener('click', (e) => {
     e.preventDefault(); const alvo = document.querySelector(a.hash);
-    alvo.tabIndex = -1; alvo.focus({ preventScroll: true }); alvo.scrollIntoView({ behavior: kit.calmo ? 'auto' : 'smooth' });
+    alvo.tabIndex = -1; alvo.focus({ preventScroll: true }); rolagem.ir(alvo);
   }));
 
   // Brilho que acompanha o mouse no vidro.

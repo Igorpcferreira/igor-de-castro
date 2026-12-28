@@ -159,7 +159,7 @@ h1 { font-weight: 700; line-height: .98; letter-spacing: -.05em; color: var(--pr
 .fim h2.com-nome span { display: block; }
 .fim .pedra { margin-top: clamp(24px, 3vw, 44px); --base: #1a6d37; } .fim .pedra-ponta { background: #fff; box-shadow: 0 calc(4px + var(--sobe)) 0 #1a6d37 !important; } .fim .depois { margin-top: 18px; color: #0c3a1c; }
 .fim img { display: block; width: 116%; max-width: none; height: auto; margin: 6px 0 0 -9%; }
-@media (min-width: 900px) { .fim { grid-template-columns: 1.15fr 1fr; align-items: end; min-height: min(86svh, 860px); } .fim-texto { align-self: center; padding: 60px 0 60px clamp(40px, 5vw, 90px); } .fim img { width: 100%; max-width: 820px; margin: 60px 0 0; } }
+@media (min-width: 900px) { .fim { grid-template-columns: 1.15fr 1fr; align-items: end; min-height: min(var(--tela, 100svh) * .86, 860px); } .fim-texto { align-self: center; padding: 60px 0 60px clamp(40px, 5vw, 90px); } .fim img { width: 100%; max-width: 820px; margin: 60px 0 0; } }
 .rodape { display: flex; flex-wrap: wrap; gap: 6px 26px; justify-content: space-between; max-width: 1320px; margin: 0 auto; padding: 26px var(--lado) max(30px, env(safe-area-inset-bottom)); font-size: 15px; }
 .rodape a { display: inline-block; padding: 13px 0; } .rodape nav { display: flex; gap: 24px; } .rodape p { padding: 13px 0; }
 .virgula { font-style: normal; }
@@ -230,8 +230,12 @@ main, section { scroll-margin-top: 104px; } section.feitos { scroll-margin-top: 
 @media (max-width: 1099px) { main, section { scroll-margin-top: 92px; } section.feitos { scroll-margin-top: 26px; } }
 @media (prefers-reduced-transparency: reduce) { .vidro { background: #fff !important; backdrop-filter: none !important; } .no-escuro .vidro { background: #141916 !important; } }
 
+/* Rolagem macia no mouse (Lenis): sem isto a roda trava em cima do site aberto na moldura. */
+.lenis.lenis-smooth iframe { pointer-events: none; }
+
+/* --tela é a altura da tela em pixel, medida uma vez no celular (pagina.js): a barra de endereço some e volta, e o topo não muda junto. */
 /* O Reel do topo: a marca escreve o nome dentro do vídeo, e ele também aparece em "Parceria paga com". */
-.hero { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 16px; justify-items: center; height: 100svh; min-height: 580px; max-height: 1000px; padding: 80px var(--lado) max(20px, env(safe-area-inset-bottom)); text-align: center; }
+.hero { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 16px; justify-items: center; height: var(--tela, 100svh); min-height: 580px; max-height: 1000px; padding: 80px var(--lado) max(20px, env(safe-area-inset-bottom)); text-align: center; }
 h1 { font-size: clamp(34px, 10vw, 48px); }
 .apoio { margin-top: 10px; font-size: clamp(16px, 4.2vw, 19px); }
 .video { position: relative; width: 100%; max-width: 480px; }
