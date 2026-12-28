@@ -2,7 +2,20 @@
 
 **Versão atual: IgorOS (25/10/2026).** Escolhida por Igor entre as três direções de `prototipos/` (A · IgorOS, B · Console, C · Stories), que continuam aqui para consulta, com o painel de comparação em `prototipos/index.html`. Substitui a versão de setembro. A página final está em `public/links/`; esta pasta guarda referências e documentação, como acontece com `/modelo`. O histórico das versões anteriores continua em `docs/`.
 
-## Versão Três Cartões (17/12/2026, atual)
+## Versão Site, Curso e Vídeo (27/12/2026, atual)
+
+Cada cartão fala com um público, e a linha de cima do cartão diz qual é:
+
+1. **Faça seu site comigo** (cliente): leva ao WhatsApp, por isso o ícone ao lado do título é o do WhatsApp, e não a seta.
+2. **Método Um Prompt** (quem quer aprender): leva a `https://umprompt.com.br`. A árvore que nasce da tecla é a imagem do
+   curso (`assets/cards/metodo-arvore.webp`). A etiqueta é "Sites com IA para vender".
+3. **Vire o próximo vídeo** (marcas): leva ao `/midia-kit/`. O celular é CSS (`.fone3`) e a foto é a mesma do mídia kit
+   (`/midia-kit/assets/igor-claro-900.webp`), então as duas páginas precisam ir ao ar juntas.
+
+O portfólio virou botão no rodapé, ao lado da Kyber, e a logo do topo continua levando a ele. A consultoria de IA saiu da
+página. Imagem de compartilhamento: `og-igor-de-castro-v3.jpg` (mesma arte da v2, com a frase nova).
+
+## Versão Três Cartões (17/12/2026)
 
 Entrou o cartão "Ver meu portfólio", que leva ao `/portfolio/`, e os três cabem na primeira tela (conferido de 375 x 667 a
 1440 x 860). No cartão de IA ficou só o cérebro, compacto e à direita (`assets/cards/ia-cerebro.webp`). O rodapé virou um

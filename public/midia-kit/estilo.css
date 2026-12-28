@@ -1,0 +1,272 @@
+/* Mídia kit: a página em que uma marca contrata um Reel. Fundo branco, uma ideia por tela, verde em dose pequena e o botão de pedra do portfólio. */
+@font-face { font-family: "Space Grotesk"; src: url("/links/assets/fonts/space-grotesk.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+:root { --noite: #070908; --tinta: #f1ece0; --texto: #c2bdaf; --marmore: #efe9dd; --carvao: #101712; --neon: #52ff7d; --neon-2: #a5ffbe; --ease: cubic-bezier(.22, 1, .36, 1); --mola: cubic-bezier(.34, 1.4, .64, 1); --lado: clamp(16px, 4vw, 56px); }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: "Space Grotesk", system-ui, sans-serif; color: var(--texto); background: var(--noite); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; overflow-x: clip; }
+h1, p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; }
+button { padding: 0; background: none; border: 0; cursor: pointer; }
+img, video, svg { display: block; }
+:focus-visible { outline: 3px solid var(--neon); outline-offset: 4px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Botão de pedra (components/portfolio/Pedra.tsx): duas peças e uma junta. Sobe no mouse, afunda no toque. */
+.pedra { --sobe: 0px; --face: var(--neon); --ponta: var(--neon-2); --base: #16803a; display: inline-flex; gap: 3px; min-height: 56px; font-size: 18px; font-weight: 600; line-height: 1; white-space: nowrap; color: #061009; transform: translateY(calc(var(--sobe) * -1)); transition: transform .35s var(--ease), gap .2s; }
+.pedra > span { display: grid; place-items: center; box-shadow: 0 calc(4px + var(--sobe)) 0 var(--base); transition: box-shadow .35s var(--ease); }
+.pedra-texto { flex: 1; padding: 0 24px; background: var(--face); border-radius: 17px 5px 5px 17px; }
+.pedra-ponta { width: 50px; overflow: hidden; background: var(--ponta); border-radius: 5px 17px 17px 5px; }
+.pedra-ponta span { display: flex; width: 22px; }
+.pedra svg { flex: none; width: 22px; height: 22px; margin-right: 34px; fill: currentColor; transition: transform .45s var(--ease); }
+.pedra svg:first-child { margin-left: -56px; }
+.pedra-ponta span:has(.zap) { width: 28px; } .pedra svg.zap { width: 28px; height: 28px; margin-right: 28px; }
+@media (hover: hover) { .pedra:hover { --sobe: 4px; } .pedra:hover svg { transform: translateX(56px); } }
+.pedra:active { --sobe: -4px; gap: 0; transition-duration: .07s; }
+.pedra:active > span { transition-duration: .07s; }
+
+/* Escolha: pedras de uma fiada só. A acesa sobe. */
+.fiada { display: flex; gap: 4px; }
+.fiada button { flex: 1 1 0; min-width: 0; min-height: 50px; padding: 0 14px; font-size: 16px; font-weight: 600; white-space: nowrap; color: var(--tinta); background: #202a23; border-radius: 7px; box-shadow: 0 4px 0 #0e1410; transition: transform .35s var(--ease), box-shadow .35s var(--ease), background .2s, color .2s; }
+.fiada button:first-child { border-radius: 17px 7px 7px 17px; }
+.fiada button:last-child { border-radius: 7px 17px 17px 7px; }
+.fiada button[aria-pressed="true"] { color: #101712; background: var(--tinta); box-shadow: 0 7px 0 #8f8671; transform: translateY(-3px); }
+.fiada button:active { transform: translateY(4px); box-shadow: none; transition-duration: .07s; }
+@media (hover: hover) { .fiada button:not([aria-pressed="true"]):hover { background: #2c3930; } }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+
+:root { --papel: #ffffff; --preto: #0c0f0d; --cinza: #5d635e; --linha: #e3e5e1; }
+body { color: var(--cinza); background: var(--papel); }
+h1 { font-weight: 700; line-height: .98; letter-spacing: -.05em; color: var(--preto); text-wrap: balance; }
+.apoio { line-height: 1.4; letter-spacing: -.01em; }
+.aviso { font-size: 14px; line-height: 1.35; color: #6b716c; }
+/* Nome da marca: sempre texto puro; a letra encolhe para caber. */
+.nome { padding: 0; font: inherit; color: inherit; background: none; border: 0; outline: 0; }
+.nome::placeholder { color: inherit; opacity: .55; }
+/* Peças do Instagram, desenhadas em CSS e SVG. */
+.ig { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; letter-spacing: 0; }
+.ig svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.foto { flex: none; border-radius: 50%; }
+.selo { display: inline-block; width: .95em; height: .95em; margin-left: .25em; vertical-align: -.1em; }
+.ig .selo svg { width: 100%; height: 100%; fill: #0095f6; stroke: none; }
+/* O Reel tem duas partes, como no aplicativo: o vídeo e a barra de baixo. Em tela curta, some o que não é essencial. */
+.reel { position: relative; container-type: size; overflow: hidden; color: #fff; background: #000; text-align: left; }
+.reel-tela { --nav: 50px; position: absolute; inset: 0 0 var(--nav); overflow: hidden; background: radial-gradient(90% 60% at 50% 42%, #86ffa6, #52ff7d 48%, #35dc62); }
+.reel-eu { position: absolute; left: 50%; bottom: 0; width: var(--eu, 128cqw); max-width: none; height: auto; transform: translateX(-51%); pointer-events: none; }
+.reel-som { position: absolute; inset: auto 0 0; height: 48%; background: linear-gradient(0deg, rgb(0 0 0 / .82), rgb(0 0 0 / .5) 42%, transparent); pointer-events: none; }
+.reel-status { display: none; }
+.reel-topo { position: absolute; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; color: var(--preto); }
+.reel-topo .simula { font-size: 14px; font-weight: 500; }
+.ig .reel .selo svg, .reel .selo svg { fill: #fff; } .reel .selo svg path + path { stroke: #000 !important; }
+.reel-lado { position: absolute; z-index: 4; right: 4px; bottom: 14px; display: grid; justify-items: center; }
+.reel-lado > * { display: grid; place-items: center; width: 44px; height: 44px; }
+.reel-lado svg { filter: drop-shadow(0 1px 2px rgb(0 0 0 / .35)); }
+.curtir svg { transition: transform .35s var(--mola); } .curtir:active svg { transform: scale(.8); }
+.curtir[aria-pressed="true"] svg { fill: #ff3040; stroke: #ff3040; animation: bate .4s var(--mola); }
+@keyframes bate { 40% { transform: scale(1.35); } }
+.reel-pe { position: absolute; z-index: 4; left: 14px; right: 58px; bottom: 16px; display: grid; gap: 9px; font-size: 14px; line-height: 1.3; }
+.quem { display: flex; align-items: center; gap: 10px; } .dados { min-width: 0; }
+.quem .foto { width: 38px; height: 38px; }
+.reel-pe b { font-size: 15px; display: flex; align-items: center; font-weight: 600; line-height: 1.2; }
+.seguir { position: relative; margin-left: 10px; padding: 4px 10px; font-size: 13px; font-weight: 600; border: 1px solid rgb(255 255 255 / .75); border-radius: 8px; } .seguir::after { content: ""; position: absolute; inset: -10px -8px; }
+.par { display: block; margin-top: 2px; overflow-wrap: anywhere; }
+.legenda { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.reel-barra { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgb(255 255 255 / .3); }
+.reel-barra i { display: block; height: 100%; background: #fff; transform-origin: 0 50%; animation: toca 14s linear infinite; }
+@keyframes toca { from { transform: scaleX(0); } }
+.reel-nav { position: absolute; inset: auto 0 0; display: flex; align-items: center; justify-content: space-around; height: 50px; padding: 0 6px; }
+@container (max-height: 480px) { .reel-tela { --nav: 0px; } .reel-nav, .some { display: none !important; } .reel-eu { width: min(112cqw, 74cqh); } }
+@media (prefers-reduced-motion: reduce) { .reel-barra i { animation: none; transform: scaleX(.4); } }
+/* Se o script não carregar, o botão continua inteiro e abre o WhatsApp. */
+.pedra:not(:has(.pedra-texto)) { align-items: center; justify-content: center; padding: 0 24px; background: var(--face); border-radius: 17px; }
+/* Botão em pedra preta: o verde fica só na ponta, que é onde a ação está. */
+.pedra { --face: #0c0f0d; --ponta: #52ff7d; --base: #3b423d; color: #fff; } .pedra-ponta { color: #061009; box-shadow: 0 calc(4px + var(--sobe)) 0 #16803a !important; }
+:focus-visible { outline-color: #16803a; }
+@keyframes pisca { 50% { opacity: 0; } }
+
+/* Da grade para baixo. Fundo branco, uma ideia por tela, a história de uma marca só. */
+.parte { max-width: 1320px; margin: 0 auto; padding: 0 var(--lado) clamp(84px, 11vw, 160px); }
+.feitos { padding-bottom: clamp(84px, 11vw, 160px) !important; }
+.parte h2, .fim h2 { margin: 0; font-size: clamp(34px, 5vw, 68px); font-weight: 700; line-height: 1; letter-spacing: -.05em; color: var(--preto); text-wrap: balance; }
+.parte h2 + .apoio { margin-top: 14px; font-size: clamp(17px, 1.7vw, 23px); }
+.depois { font-size: 15px; color: #6b716c; }
+.hero .depois { display: none; }
+@media (min-width: 900px) and (min-height: 560px) { .hero .depois { display: block; grid-area: 4 / 1; align-self: start; margin-top: 20px; } }
+
+/* O site de verdade: o vídeo mostra, o botão troca pelo site no ar. */
+.janela { position: relative; aspect-ratio: 16 / 10; margin-top: clamp(26px, 3.4vw, 46px); overflow: hidden; background: #0b0807; border-radius: clamp(22px, 3vw, 40px); }
+.janela video, .janela iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.mexer { margin-top: 26px; } .janela.no-ar ~ .mexer { display: none; }
+.legenda-site { display: flex; flex-wrap: wrap; gap: 4px 20px; justify-content: space-between; margin-top: 14px; } .legenda-site a { display: inline-block; margin: -12px 0; padding: 12px 0; }
+.legenda-site a { color: var(--preto); text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 899px) { .janela { aspect-ratio: 1; } .mexer { width: 100%; } }
+
+/* Do produto ao Reel: três quadros da mesma altura, larguras diferentes, uma história. */
+.passos { display: grid; gap: 38px; margin: clamp(26px, 3.4vw, 46px) 0 0; padding: 0; list-style: none; }
+.passos video { width: 100%; height: 100%; object-fit: cover; background: #0f3d22; }
+.passos .quadro { overflow: hidden; border-radius: 24px; }
+.passos b { display: block; font-size: 24px; font-weight: 700; line-height: 1.08; letter-spacing: -.035em; color: var(--preto); }
+.passos p { margin-top: 8px; font-size: 17px; line-height: 1.4; }
+@media (max-width: 899px) {
+  .passos li { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; align-items: center; } .passos .quadro { aspect-ratio: 4 / 5; }
+  .passos li:nth-child(2) { grid-template-columns: 1fr; gap: 16px; } .passos li:nth-child(2) .quadro { aspect-ratio: 16 / 10; }
+  .passos li:nth-child(3) .quadro { order: 2; }
+}
+@media (min-width: 900px) { .passos { grid-template-columns: 9fr 25.6fr 9fr; gap: 14px; } .passos .quadro { border-radius: 30px; } .passos li { display: grid; grid-template-rows: auto 1fr; gap: 22px; } .passos .quadro { aspect-ratio: 9 / 16; } .passos li:nth-child(2) .quadro { aspect-ratio: 25.6 / 16; } .passos b { font-size: clamp(22px, 2vw, 28px); } }
+
+/* O que a marca leva: a escolha põe ou tira o site de trás do Reel. */
+.leva { display: grid; gap: 30px clamp(40px, 6vw, 90px); align-items: center; }
+.palco { position: relative; aspect-ratio: 1 / .86; overflow: hidden; background: radial-gradient(80% 80% at 50% 45%, #86ffa6, #52ff7d 55%, #35dc62); border-radius: clamp(24px, 3vw, 40px); }
+.palco img { position: absolute; object-fit: cover; box-shadow: 0 24px 50px -16px rgb(6 40 18 / .5); transition: transform .7s var(--ease), opacity .4s, clip-path .7s var(--ease); }
+.palco .peca-reel { z-index: 2; left: 50%; top: 9%; width: auto; height: 82%; aspect-ratio: 9 / 16; border-radius: clamp(16px, 2vw, 26px); transform: translateX(-50%); }
+.palco .peca-site { right: 5%; top: 22%; width: 70%; height: auto; aspect-ratio: 16 / 10; border-radius: clamp(12px, 1.6vw, 20px); opacity: 0; transform: translateX(-16%) scale(.86); }
+.com-site .peca-reel { transform: translateX(-122%) scale(.78); outline: 5px solid #fff; } .com-site .peca-site { opacity: 1; transform: none; }
+.leva .fiada { margin: 28px 0 26px; }
+.leva .fiada button { color: var(--preto); background: #eef0ec; box-shadow: 0 4px 0 #cfd3cc; } .leva .fiada button[aria-pressed="true"] { color: #fff; background: #0c0f0d; box-shadow: 0 7px 0 #3b423d; }
+@media (hover: hover) { .leva .fiada button:not([aria-pressed="true"]):hover { background: #e2e5df; } }
+.itens { margin: 0; padding: 0; list-style: none; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.35; letter-spacing: -.01em; color: var(--preto); }
+.itens li { padding: 13px 0; border-top: 1px solid var(--linha); } .itens li:first-child { border-top: 0; padding-top: 0; }
+.itens li { text-wrap: balance; }
+.itens .extra, .preco .extra, .com-site .preco .so { display: none; } .com-site .itens .extra { display: list-item; } .com-site .preco .extra { display: inline; }
+.leva .pedra { margin-top: 0; }
+.preco { margin: 14px 0 26px; font-size: clamp(26px, 2.6vw, 36px); font-weight: 700; letter-spacing: -.04em; color: var(--preto); }
+@media (min-width: 900px) { .leva { grid-template-columns: 1.15fr 1fr; } .leva .palco { grid-area: 1 / 1; } }
+@media (max-width: 899px) { .leva .palco { order: 2; } .leva .pedra { width: 100%; } .leva .opcoes { display: contents; } .leva h2 { order: 0; } .leva .fiada { order: 1; margin: 0; } .leva .resto { order: 3; } .combinado { order: 4; } }
+
+/* O combinado: uma fiada de pedras claras. A última é um botão. */
+.combinado { display: grid; gap: 3px; margin: 14px 0 0; padding: 0; list-style: none; color: var(--preto); }
+.combinado li { padding: 24px 22px; background: #eef0ec; border-radius: 6px; } .combinado li:first-child { border-radius: 22px 22px 6px 6px; }
+.combinado li:last-child { padding: 0; background: none; border-radius: 6px 6px 22px 22px; }
+.combinado a { display: flex; align-items: center; justify-content: space-between; gap: 18px; height: 100%; padding: 24px 22px; background: #eef0ec; border-radius: inherit; transition: background .3s, transform .35s var(--ease); } .combinado a:active { transform: translateY(3px); transition-duration: .07s; }
+.combinado svg { flex: none; width: 32px; height: 32px; fill: currentColor; }
+.combinado b { display: block; font-size: clamp(21px, 1.9vw, 26px); font-weight: 700; line-height: 1.1; letter-spacing: -.035em; text-wrap: balance; } .combinado p, .combinado .p { display: block; margin-top: 8px; font-size: 17px; line-height: 1.4; color: #59605a; }
+@media (hover: hover) { .combinado a:hover { background: #52ff7d; } .combinado a:hover .p { color: #0c3a1c; } }
+@media (min-width: 900px) { .combinado { grid-column: 1 / -1; grid-template-columns: repeat(3, 1fr); margin-top: 34px; } .combinado li, .combinado a { padding: 34px 32px; } .combinado li:last-child { padding: 0; } .combinado a { align-items: flex-start; } .combinado li:first-child { border-radius: 28px 6px 6px 28px; } .combinado li:last-child { border-radius: 6px 28px 28px 6px; } }
+
+.duvidas { display: grid; gap: 26px clamp(40px, 6vw, 90px); }
+.duvidas details { border-top: 1px solid var(--linha); } .duvidas details:last-child { border-bottom: 1px solid var(--linha); }
+.duvidas summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 68px; padding: 14px 0; font-size: clamp(18px, 1.7vw, 22px); font-weight: 600; line-height: 1.25; letter-spacing: -.02em; color: var(--preto); list-style: none; cursor: pointer; }
+.duvidas summary::-webkit-details-marker { display: none; }
+.duvidas summary svg { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .35s var(--ease); } .duvidas [open] summary svg { transform: rotate(180deg); }
+.duvidas details p { max-width: 56ch; padding: 0 40px 24px 0; font-size: 17px; line-height: 1.5; }
+@media (min-width: 900px) { .duvidas { grid-template-columns: 1fr 1.6fr; } }
+
+/* O fim volta ao estúdio verde do topo, agora do tamanho da tela. */
+.fim { position: relative; display: grid; margin: 0 clamp(8px, 1.4vw, 20px); overflow: hidden; color: var(--preto); background: radial-gradient(80% 90% at 68% 50%, #86ffa6, #52ff7d 50%, #35dc62); border-radius: clamp(28px, 4vw, 56px); }
+.fim-texto { position: relative; z-index: 2; padding: clamp(44px, 6vw, 96px) clamp(20px, 4vw, 70px) 0; }
+.fim h2 { font-size: clamp(46px, 8.2vw, 124px); line-height: .94; overflow-wrap: anywhere; }
+.fim h2.com-nome span { display: block; }
+.fim .pedra { margin-top: clamp(24px, 3vw, 44px); --base: #1a6d37; } .fim .pedra-ponta { background: #fff; box-shadow: 0 calc(4px + var(--sobe)) 0 #1a6d37 !important; } .fim .depois { margin-top: 18px; color: #0c3a1c; }
+.fim img { display: block; width: 116%; max-width: none; height: auto; margin: 6px 0 0 -9%; }
+@media (min-width: 900px) { .fim { grid-template-columns: 1.15fr 1fr; align-items: end; min-height: min(86svh, 860px); } .fim-texto { align-self: center; padding: 60px 0 60px clamp(40px, 5vw, 90px); } .fim img { width: 100%; max-width: 820px; margin: 60px 0 0; } }
+.rodape { display: flex; flex-wrap: wrap; gap: 6px 26px; justify-content: space-between; max-width: 1320px; margin: 0 auto; padding: 26px var(--lado) max(30px, env(safe-area-inset-bottom)); font-size: 15px; }
+.rodape a { display: inline-block; padding: 13px 0; } .rodape nav { display: flex; gap: 24px; } .rodape p { padding: 13px 0; }
+.virgula { font-style: normal; }
+
+/* O topo é o botão de pedra em tamanho grande: uma lâmina translúcida, uma junta e a ponta verde.
+   Vidro igual do começo ao fim e sem barra de leitura (pedido do Igor, 27/12/2026). */
+.cabeca { --alt: 60px; --face: rgb(255 255 255 / .56); --fio: rgb(12 15 13 / .09); --letra: #0c0f0d; position: fixed; z-index: 60; top: max(14px, env(safe-area-inset-top)); left: 0; right: 0; max-width: 1320px; margin: 0 auto; padding: 0 var(--lado); color: var(--letra); pointer-events: none; }
+.cabeca.no-escuro { --face: rgb(16 20 17 / .5); --fio: rgb(255 255 255 / .16); --letra: #fff; }
+.cabeca.no-verde { --face: rgb(255 255 255 / .3); --fio: rgb(255 255 255 / .5); }
+.lamina, .ponta { pointer-events: auto; }
+.fileira { display: flex; gap: 3px; height: var(--alt); animation: encaixa .8s var(--ease) backwards; }
+/* Só a junta e a altura: transparência aqui desligaria o vidro. */
+@keyframes encaixa { from { gap: 44px; transform: translateY(-90px); } }
+.lamina { position: relative; display: flex; flex: 1; align-items: center; justify-content: space-between; min-width: 0; padding: 0 10px 0 20px; border-radius: 20px 6px 6px 20px; transition: color .35s; }
+/* O vidro fica atrás, numa camada só dele, para a letra nunca borrar. */
+.vidro { position: absolute; z-index: -1; inset: 0; overflow: hidden; background: var(--face); border-radius: inherit; -webkit-backdrop-filter: blur(22px) saturate(1.9); backdrop-filter: blur(22px) saturate(1.9); box-shadow: inset 0 0 0 1px var(--fio), inset 0 1.5px 0 rgb(255 255 255 / .55), 0 14px 34px -18px rgb(12 15 13 / .38); transition: background .35s, box-shadow .35s; }
+.no-escuro .vidro { backdrop-filter: blur(22px) saturate(1.5); box-shadow: inset 0 0 0 1px var(--fio), inset 0 1.5px 0 rgb(255 255 255 / .22), 0 14px 34px -18px #000; }
+.vidro::after { content: ""; position: absolute; inset: 0; background: radial-gradient(190px 90px at var(--x, 50%) var(--y, 0%), rgb(255 255 255 / .75), transparent); opacity: 0; transition: opacity .35s; }
+@media (hover: hover) { .lamina:hover .vidro::after { opacity: 1; } .no-escuro .lamina:hover .vidro::after { opacity: .22; } }
+
+/* Marca. Quando a empresa escreve o nome, os dois assinam juntos. */
+.assina { display: flex; align-items: center; min-width: 0; min-height: 48px; }
+.assina-logo { position: relative; flex: none; width: 158px; height: 24px; overflow: hidden; transition: width .55s var(--ease); }
+.assina-logo img { position: absolute; top: 0; left: 0; width: 158px; max-width: none; height: 24px; transition: opacity .35s; }
+.assina-logo img:last-child, .no-escuro .assina-logo img:first-child { opacity: 0; } .no-escuro .assina-logo img:last-child { opacity: 1; }
+.com { display: flex; align-items: center; min-width: 0; font-size: 17px; font-weight: 700; letter-spacing: -.035em; white-space: nowrap; opacity: 0; transform: translateX(-10px); transition: opacity .3s, transform .5s var(--ease); }
+.com svg { flex: none; width: 13px; height: 13px; margin: 0 11px; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; opacity: .5; }
+.com span { overflow: hidden; max-width: 190px; padding: 4px 2px 4px 0; text-overflow: ellipsis; }
+.tem-dupla .com { opacity: 1; transform: none; }
+
+.capitulos { display: flex; gap: 2px; }
+.capitulos a { position: relative; display: grid; align-items: center; min-height: 44px; padding: 0 14px; font-size: 16px; font-weight: 500; letter-spacing: -.01em; white-space: nowrap; border-radius: 10px; }
+@media (hover: hover) { .capitulos a { transition: background .25s; } .capitulos a:hover { background: color-mix(in srgb, currentColor 9%, transparent); } }
+
+/* A ponta: no começo é só a seta. Quando o botão grande sai da tela, ela abre e assume o convite. */
+.ponta { display: flex; align-items: center; flex: none; height: 100%; padding: 0 15px; font-size: 17px; font-weight: 600; white-space: nowrap; color: #061009; background: #52ff7d; border-radius: 6px 20px 20px 6px; box-shadow: 0 4px 0 #16803a; transition: transform .3s var(--ease), box-shadow .3s var(--ease), background .35s, color .35s; }
+.ponta-texto { display: grid; grid-template-columns: 0fr; transition: grid-template-columns .55s var(--ease); } .ponta-texto span { overflow: hidden; min-width: 0; opacity: 0; transition: opacity .3s; }
+.ponta-texto span::after { content: ""; display: inline-block; width: 13px; }
+.chama .ponta-texto { grid-template-columns: 1fr; } .chama .ponta-texto span { opacity: 1; }
+.ponta svg { flex: none; width: 28px; height: 28px; fill: currentColor; transition: transform .4s var(--ease); }
+.no-verde .ponta { color: #fff; background: #0c0f0d; box-shadow: 0 4px 0 #1a6d37; }
+@media (hover: hover) { .ponta:hover { transform: translateY(-3px); box-shadow: 0 7px 0 #16803a; } .ponta:hover svg { animation: chacoalha .5s var(--ease); } }
+@keyframes chacoalha { 25% { transform: rotate(-14deg) scale(1.08); } 60% { transform: rotate(10deg) scale(1.08); } }
+.ponta:active { transform: translateY(4px); box-shadow: 0 0 0 #16803a; transition-duration: .07s; }
+
+.abre, .fiadas { display: none; }
+@media (max-width: 1099px) {
+  .cabeca { --alt: 54px; top: max(9px, env(safe-area-inset-top)); padding: 0 max(10px, calc(var(--lado) - 6px)); }
+  .capitulos, .ponta { display: none; }
+  .lamina { padding: 0 14px; }
+  .assina-logo, .assina-logo img { width: 145px; height: 22px; }
+  .com span { max-width: min(46vw, 260px); }
+  .abre { position: relative; display: block; flex: none; width: 54px; color: #fff; background: #0c0f0d; border-radius: 6px 20px 20px 6px; pointer-events: auto; transition: background .35s, color .35s; } .no-escuro .abre { color: #0c0f0d; background: #fff; }
+  .abre i { position: absolute; left: 15px; width: 24px; height: 2.6px; background: currentColor; border-radius: 2px; transition: transform .35s var(--ease), width .35s var(--ease); }
+  .abre i:first-child { top: 21px; } .abre i:last-child { top: 30px; width: 15px; }
+  .aberto .abre i:first-child { transform: translateY(4.5px) rotate(45deg); } .aberto .abre i:last-child { width: 24px; transform: translateY(-4.5px) rotate(-45deg); }
+  /* O menu desce como fiadas de pedra, com a mesma junta. */
+  .fiadas { position: absolute; top: calc(100% + 3px); left: max(10px, calc(var(--lado) - 6px)); right: max(10px, calc(var(--lado) - 6px)); display: grid; grid-template-columns: 1fr 1fr; gap: 3px; max-height: calc(100svh - 84px); overflow-y: auto; background: #3b423d; overscroll-behavior: contain; font-size: 18px; font-weight: 600; letter-spacing: -.02em; color: #fff; border-radius: 6px 6px 20px 20px; visibility: hidden; pointer-events: none; opacity: 0; transition: visibility .25s, opacity .25s; }
+  .fiadas a { display: flex; align-items: center; grid-column: 1 / -1; min-height: 52px; padding: 0 18px; background: #0c0f0d; border-radius: 6px; opacity: 0; transform: translateY(-16px); transition: opacity .2s, transform .45s var(--ease); }
+  .fiadas a[aria-current] { background: #29312b; } .fiadas .meia { grid-column: auto; padding: 0 clamp(12px, 4.4vw, 18px); font-size: clamp(15px, 4.1vw, 16px); font-weight: 500; white-space: nowrap; }
+  .fiadas .vai { justify-content: space-between; min-height: 58px; color: #061009; background: #52ff7d; border-radius: 6px 6px 20px 20px; } .fiadas .vai svg { width: 28px; height: 28px; fill: currentColor; }
+  .aberto .fiadas { opacity: 1; visibility: visible; pointer-events: auto; } .aberto .fiadas a { opacity: 1; transform: none; transition-delay: calc(var(--n) * 28ms); }
+  .aberto .lamina { --letra: #0c0f0d; }
+}
+@media (max-width: 599px) { .tem-dupla .assina-logo { width: 22px; } }
+@media (max-width: 1099px) and (max-height: 520px) { .cabeca { --alt: 48px; top: 6px; } .fiadas { grid-template-columns: repeat(12, 1fr); } .fiadas a { grid-column: span 3; min-height: 48px; } .fiadas a:nth-child(n + 5) { grid-column: span 4; } .fiadas a.vai:last-child { grid-column: 1 / -1; } .abre i:first-child { top: 18px; } .abre i:last-child { top: 27px; } }
+main, section { scroll-margin-top: 104px; } section.feitos { scroll-margin-top: 0; } section:focus { outline: none; } .janela { scroll-margin-top: 90px; }
+@media (max-width: 1099px) { main, section { scroll-margin-top: 92px; } section.feitos { scroll-margin-top: 26px; } }
+@media (prefers-reduced-transparency: reduce) { .vidro { background: #fff !important; backdrop-filter: none !important; } .no-escuro .vidro { background: #141916 !important; } }
+
+/* O Reel do topo: a marca escreve o nome dentro do vídeo, e ele também aparece em "Parceria paga com". */
+.hero { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 16px; justify-items: center; height: 100svh; min-height: 580px; max-height: 1000px; padding: 80px var(--lado) max(20px, env(safe-area-inset-bottom)); text-align: center; }
+h1 { font-size: clamp(34px, 10vw, 48px); }
+.apoio { margin-top: 10px; font-size: clamp(16px, 4.2vw, 19px); }
+.video { position: relative; width: 100%; max-width: 480px; }
+.reel { width: 100%; height: 100%; border-radius: 30px; --eu: min(112cqw, 65cqh); }
+.campo { position: absolute; z-index: 5; top: 44px; left: 8%; right: 8%; height: calc(25% - 44px); display: grid; align-content: end; gap: 0; color: var(--preto); }
+.nome { --teto: 46px; width: 100%; font-weight: 700; line-height: 1.1; letter-spacing: -.045em; text-align: center; caret-color: var(--preto); }
+.campo::after { content: ""; justify-self: center; width: min(100%, 280px); height: 3px; margin-top: 4px; background: var(--preto); border-radius: 3px; transform-origin: 50%; transition: transform .4s var(--ease); animation: pisca 1.2s steps(1) infinite; } .campo:focus-within::after, .tem-nome .campo::after { animation: none; }
+.tem-nome .campo:not(:focus-within)::after { transform: scaleX(0); }
+.pedra { width: min(100%, 480px); }
+@media (min-width: 900px) and (min-height: 560px) {
+  .hero { grid-template: 1fr auto auto 1fr / minmax(0, 1.12fr) minmax(0, 1fr); gap: 0 5vw; max-width: 1320px; max-height: none; min-height: 640px; margin: 0 auto; padding: 104px var(--lado) 30px; text-align: left; justify-items: start; }
+  .texto { grid-area: 2 / 1; } h1 { font-size: clamp(54px, 6.3vw, 96px); } .apoio { margin-top: 26px; font-size: clamp(20px, 1.7vw, 25px); }
+  .pedra { grid-area: 3 / 1; width: auto; min-width: 300px; margin-top: 38px; }
+  .video { grid-area: 1 / 2 / 5 / 3; place-self: center; width: auto; height: min(100%, 800px); aspect-ratio: 9 / 18.9; padding: 10px; background: #0b0d0c; border-radius: 60px; box-shadow: inset 0 0 0 2px #3a3f3b, 0 0 0 2px #b9bdb8, 0 0 0 3px #7d827c, 0 50px 90px -30px rgb(12 15 13 / .38); }
+  .video::before, .video::after { content: ""; position: absolute; z-index: -1; width: 5px; background: #9a9f99; border-radius: 3px; } .video::before { left: -6px; top: 19%; height: 13%; } .video::after { right: -6px; top: 23%; height: 11%; }
+  .video .reel { border-radius: 50px; --eu: 132cqw; }
+  .reel-status { display: flex; align-items: center; justify-content: space-between; position: absolute; z-index: 2; inset: 0 0 auto; height: 50px; padding: 4px 24px 0 34px; font-size: 16px; font-weight: 600; color: var(--preto); } .ig .reel-status svg { width: 62px; height: 14px; stroke: none; }
+  .reel-status::after { content: ""; position: absolute; left: 50%; top: 11px; width: 28%; height: 27px; background: #000; border-radius: 20px; transform: translateX(-50%); }
+  .reel-topo { top: 48px; padding: 6px 18px; } .campo { top: 100px; height: calc(30% - 100px); } .nome { --teto: 50px; }
+  .reel .reel-tela { --nav: 64px; } .reel .reel-nav { height: 64px; padding: 0 12px 12px; }
+  .reel::after { content: ""; position: absolute; left: 50%; bottom: 7px; width: 36%; height: 4px; background: #fff; border-radius: 4px; transform: translateX(-50%); }
+}
+@media (max-height: 559px) and (min-width: 560px) {
+  .hero { grid-template: 1fr auto auto 1fr / 1fr 1.1fr; gap: 0 32px; min-height: 340px; padding-top: 62px; padding-bottom: 14px; text-align: left; justify-items: start; }
+  .video { grid-area: 1 / 1 / 5 / 2; height: 100%; } .texto { grid-area: 2 / 2; } .pedra { grid-area: 3 / 2; width: auto; min-width: 290px; margin-top: 18px; } h1 { font-size: 38px; } .nome { --teto: 34px; } .reel-lado, .reel-topo i { display: none; } .campo { top: 36px; height: calc(25% - 24px); } .reel-topo { padding: 10px 16px; justify-content: center; }
+}
+/* Os vídeos que já existem, com um lugar livre. A ordem e os números vêm do começo de pagina.js. */
+.feitos { max-width: 1320px; margin: 0 auto; padding: clamp(56px, 9vw, 120px) var(--lado) clamp(64px, 9vw, 130px); }
+.feitos h2 { margin: 0; font-size: clamp(34px, 5vw, 68px); font-weight: 700; line-height: 1; letter-spacing: -.05em; color: var(--preto); }
+.grade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; margin: 26px 0 18px; overflow: hidden; border-radius: 22px; }
+.grade > * { position: relative; display: block; overflow: hidden; aspect-ratio: 9 / 16; background: #eceee9; color: #fff; }
+.grade img { width: 100%; height: 100%; object-fit: cover; object-position: var(--p, 50% 60%); transition: transform .7s var(--ease); }
+.grade a::after { content: ""; position: absolute; inset: auto 0 0; height: 40%; background: linear-gradient(0deg, rgb(0 0 0 / .72), transparent); }
+.grade .v { position: absolute; z-index: 1; left: 9px; bottom: 9px; display: flex; align-items: center; gap: 3px; font-size: 14px; font-weight: 600; } .grade .v svg { width: 15px; height: 15px; }
+.grade .vazio { display: grid; place-items: center; padding: 8px; color: var(--preto); background: #52ff7d; } .vazio b { font-family: "Space Grotesk", sans-serif; font-size: clamp(19px, 5.4vw, 30px); line-height: 1.05; letter-spacing: -.045em; text-align: center; overflow-wrap: anywhere; min-width: 0; }
+.grade > :focus-visible { outline-offset: -4px; }
+@media (hover: hover) { .grade a:hover img { transform: scale(1.04); } }
+@media (min-width: 900px) { .grade { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; margin: 44px 0 24px; border-radius: 30px; } .grade .v { left: 14px; bottom: 13px; font-size: 17px; } .vazio b { font-size: clamp(22px, 2.3vw, 32px); } }

@@ -269,6 +269,8 @@ img, svg, canvas { display: block; max-width: 100%; }
 .go span { display: flex; width: .5em; }
 .go svg { flex: none; width: .5em; height: .5em; max-width: none; margin-right: .7em; fill: currentColor; transition: transform .45s var(--ease); }
 .go svg:first-child { margin-left: -1.2em; }
+.go-zap span { width: .68em; }
+.go-zap svg { width: .68em; height: .68em; margin-right: .52em; }
 @media (hover: hover) {
   .card:hover .go { --sobe: 3px; transform: translateY(-3px); }
   .card:hover .go svg { transform: translateX(1.2em); }
@@ -320,9 +322,6 @@ img, svg, canvas { display: block; max-width: 100%; }
 .card .ia-person { z-index: 2; left: auto; width: 72%; right: -7%; }
 .ia-person img { position: absolute; right: 0; bottom: 0; width: 100%; height: 104%; object-fit: contain; object-position: bottom right; filter: drop-shadow(-8px 10px 18px rgb(0 0 0 / .6)); }
 .card-fade-ia { background: linear-gradient(90deg, rgb(var(--n) / .88) 0%, rgb(var(--n) / .6) 30%, rgb(var(--n) / .14) 50%, transparent 62%); }
-.title-ia { gap: 0; }
-.title-small { font-size: .56em; letter-spacing: -.01em; }
-.title-huge { font-size: 2.35em; line-height: .86; letter-spacing: -.05em; background: linear-gradient(100deg, var(--ink) 20%, var(--neon-bright) 55%, var(--neon) 80%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 4px 20px rgb(var(--a) / .25)); animation: shine 6s ease-in-out infinite alternate; }
 
 
 /* Abertura: o fundo acende do centro (field.js), o selo cai com uma volta de luz, os cartões sobem
@@ -369,10 +368,25 @@ img, svg, canvas { display: block; max-width: 100%; }
 @keyframes sweep { from { transform: translateX(0) skewX(-12deg); } to { transform: translateX(420%) skewX(-12deg); } }
 @keyframes ping { 0% { opacity: .8; transform: scale(.6); } 70%, 100% { opacity: 0; transform: scale(1.8); } }
 @keyframes col-up { from { transform: translateY(0); } to { transform: translateY(calc(-50% - 6px)); } }
-@keyframes shine { from { background-position: 100% 0; } to { background-position: 0 0; } }
 
 /* A animação de entrada usa transform; depois dela, o cartão volta a obedecer a inclinação. */
 .card.is-in { animation: none; }
+
+/* Cartões 2 e 3 e os dois botões do rodapé (27/12/2026). */
+.card-curso .ia-brain img { right: 5.5cqw; width: min(36cqw, 72cqh); }
+
+/* Cartão 3: o telefone fica atrás, o Igor sai dele e aponta para o lugar da marca. Tudo mede pelo telefone (--f). */
+.card-marca { --f: min(41cqw, 76cqh); --t: max(8cqh, 100cqh - var(--f) * 1.72); }
+.card-marca .pf-bg { background: radial-gradient(46% 100% at 76% 60%, rgb(var(--a) / .2), transparent 72%), linear-gradient(150deg, #0e1310, #070908 75%); }
+.card .cena { left: auto; right: -3cqw; width: calc(var(--f) * 1.5); }
+.fone3 { position: absolute; left: 50%; top: var(--t); width: var(--f); height: calc(var(--f) * 2); overflow: hidden; background: radial-gradient(90% 40% at 50% 34%, #86ffa6, #52ff7d 55%, #35dc62); border: calc(var(--f) * .035) solid #050706; border-radius: calc(var(--f) * .17); box-shadow: 0 0 0 1.5px #59615b; transform: translateX(-50%); }
+.fone3::before { content: ""; position: absolute; left: 50%; top: calc(var(--f) * .045); width: 28%; height: calc(var(--f) * .075); background: #050706; border-radius: 99px; transform: translateX(-50%); }
+.fone3 b { position: absolute; inset: calc(var(--f) * .17) 0 auto; font-size: calc(var(--f) * .168); font-weight: 700; line-height: 1; letter-spacing: -.045em; text-align: center; white-space: nowrap; color: #0c0f0d; }
+.card-marca .cena img { inset: auto; left: 50%; top: calc(var(--t) + var(--f) * .37); width: calc(var(--f) * 1.4); height: auto; max-width: none; object-fit: fill; transform: translateX(-51%); filter: drop-shadow(0 6px 14px rgb(0 0 0 / .35)); }
+.card-marca .title { font-size: clamp(17px, min(14.5cqh, 7.6cqw), 33px); }
+.title-row:nth-child(3) { --r: 2; }
+
+.foot-dois { grid-auto-flow: column; justify-content: center; gap: 8px; }
 
 @media (min-width: 720px) {
   .cards { --vao: 14px; }
@@ -386,6 +400,8 @@ img, svg, canvas { display: block; max-width: 100%; }
   .card .tag { display: none; }
   .ia-brain img { top: auto; bottom: 2cqh; width: 66cqw; transform: none; }
   .mosaic-plane { width: 84%; }
+  .card-curso .ia-brain img { bottom: 6cqh; width: 46cqw; }
+  .card-marca { --f: min(44cqw, 60cqh); } .card-marca .title { font-size: clamp(16px, 8.6cqw, 25px); }
 }
 
 @media (prefers-reduced-motion: reduce) {

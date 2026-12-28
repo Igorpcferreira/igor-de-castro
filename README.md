@@ -1,8 +1,8 @@
 # Igor de Castro — site principal
 
 Site de Igor de Castro, desenvolvedor Full Stack e cofundador da Kyber Tech, em
-igordecastro.com.br. A raiz é a página de links da bio, com três cartões (site,
-consultoria de IA e portfólio). O `/portfolio/` fala com dois públicos na mesma
+igordecastro.com.br. A raiz é a página de links da bio, com três cartões (site, curso
+e vídeo para marcas). O `/portfolio/` fala com dois públicos na mesma
 página: cliente (serviços, projetos e orçamento) e recrutador (experiência,
 código aberto e currículo).
 
@@ -30,6 +30,7 @@ O build de produção é gerado em `out/`.
 ```text
 public/index.html            página inicial (links da bio), HTML puro; usa os arquivos de public/links/
 public/links/                estilos, scripts (field.js, o fundo em WebGL) e imagens da página inicial
+public/midia-kit/            mídia kit para marcas, HTML puro: index.html, estilo.css, pagina.js e assets/
 app/(pt)/portfolio/          /portfolio em português (padrão); app/(en)/en/portfolio/ é a versão em inglês
 components/portfolio/        a página (Pagina.tsx), o estilo e os componentes; textos em data/
 components/portfolio/        peças do /portfolio: palco, galeria, botões (Pedra), pedido, carreira, testes e player
@@ -46,6 +47,9 @@ reference/                   protótipos, materiais e o estudo de hospedagem (ho
 - **`/`**: a página de links da bio. O selo "Igor de Castro" no topo leva ao `/portfolio/`; no celular, uma linha de
   luz passa sob o nome a cada 6 s para mostrar que dá para tocar. Manutenção em `reference/links/README.md`.
 - **`/links/`**: endereço antigo, redireciona (301) para `/`.
+- **`/midia-kit/`**: onde uma marca contrata um Reel. A marca escreve o nome no topo e ele aparece na página toda;
+  `?marca=Nome` já abre preenchido. Os números do Instagram ficam no começo de `public/midia-kit/pagina.js`, com a data da
+  leitura: releia antes de publicar. Nada que a pessoa digita é guardado ou enviado.
 - **`/modelo/`**: saiu do ar em 17/12/2026 e redireciona para `/`. Guardada em `../portfolio-modelo`.
 - **`/portfolio/`**: palco com os projetos em órbita, serviços, galeria de sites, experiência, código aberto, como funciona e
   pedido de orçamento pelo WhatsApp. Sem preço na página. Manutenção em `reference/portfolio/README.md`; travas de

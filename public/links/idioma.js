@@ -7,7 +7,7 @@
   const botao = document.querySelector('.idioma');
   const cabeca = [
     [document.querySelector('title'), 'textContent', 'Igor de Castro · Software and AI'],
-    [document.querySelector('meta[name="description"]'), 'content', 'Igor de Castro, developer and co-founder of Kyber. Professional websites for companies, AI consulting and the full portfolio. Talk to me directly on WhatsApp.'],
+    [document.querySelector('meta[name="description"]'), 'content', 'Igor de Castro, developer and co-founder of Kyber. Professional websites for companies, the Método Um Prompt course and videos for brands. Talk to me directly on WhatsApp.'],
   ].map(([el, campo, en]) => ({ el, campo, pt: el[campo], en }));
   const itens = [...cabeca];
   document.querySelectorAll('[data-en], [data-en-href], [data-en-label]').forEach((el) => {
