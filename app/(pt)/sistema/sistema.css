@@ -1,0 +1,20 @@
+/* Só a arrumação da folha /sistema/. As peças vêm de components/portfolio. */
+.sis h1 { font: 900 clamp(48px, 9vw, 140px)/.86 var(--titulo); font-stretch: 70%; letter-spacing: -.025em; color: var(--frente); }
+.sis-lead { max-width: 52ch; margin-top: var(--e2); font-size: var(--f4); }
+.sis .bloco > h2 { margin: var(--e5) 0 var(--e3); }
+.sis h3 { margin-bottom: var(--e2); font: 800 var(--d1)/1.1 var(--titulo); color: var(--frente); }
+.sis code { font: 500 var(--f1)/1.4 var(--mono); }
+.sis-cores { margin-bottom: var(--e3); }
+.sis-cores ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(116px, 1fr)); gap: var(--e2) var(--junta); }
+.sis-cores i { display: block; height: 84px; margin-bottom: 8px; border-radius: var(--r3); box-shadow: inset 0 0 0 1px var(--fio); }
+.sis-letras { display: grid; gap: var(--e3); }
+.sis-letras li { display: grid; gap: var(--e1); padding-top: var(--e2); border-top: 1px solid var(--divisor); }
+.sis-letras p { color: var(--frente); line-height: 1.2; }
+.sis-letras .is-titulo { font-family: var(--titulo); font-weight: 800; font-stretch: 88%; line-height: .95; }
+.sis-cantos { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--e2); }
+.sis-cantos i { display: block; height: 96px; margin-bottom: 8px; background: var(--peca-toque); }
+.sis-tema { background: var(--fundo); border-radius: var(--r-secao); }
+.sis-tema.tema-noite { box-shadow: inset 0 0 0 1px var(--fio); }
+.sis-pecas { display: grid; gap: var(--e4); }
+.sis-linha { display: flex; flex-wrap: wrap; gap: var(--e1); }
+@media (min-width: 900px) { .sis-pecas { grid-template-columns: 1fr 1fr; } }

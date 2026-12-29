@@ -1,0 +1,17 @@
+/* Entradas simples, só onde o navegador sabe ligar a animação à rolagem. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .cabeca h2, .marmore h2, .obra, .produto, .conta-valor strong { animation: sobe linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+    .conta-pedras li.is-acesa { animation: acende linear both; animation-timeline: view(); animation-range: entry calc(20% + var(--i) * 5%) entry calc(60% + var(--i) * 5%); }
+    @keyframes acende { from { color: var(--peca-cor); background: var(--peca); } }
+    /* Um degrau acende de cada vez, na ordem da subida. */
+    .degraus li { animation: degrau linear both; animation-timeline: view(); animation-range: cover calc(14% + var(--d, 0) * 5%) cover calc(26% + var(--d, 0) * 5%); }
+    @keyframes degrau { from { color: var(--texto); background: var(--noite-3); transform: translateY(30px); } }
+    @keyframes sobe { from { opacity: .2; transform: translateY(48px); } }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .palco { height: calc(var(--svh) * 100); }
+  .pf *, .pf *::before, .pf *::after { animation: none !important; transition: none !important; }
+}

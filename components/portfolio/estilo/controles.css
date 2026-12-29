@@ -1,0 +1,36 @@
+/* ---------- Controles: pedras da muralha ----------
+   Canto na proporção do símbolo IC, peças cheias (sem contorno), junta fina entre elas. --face é a frente, --lado a
+   lateral que aparece quando a pedra sobe, --ponta a peça menor. */
+.pf .pedra, .player .pedra { --face: var(--forte); --lado: var(--forte-lado); --ponta: var(--forte-ponta); --cor: var(--forte-cor); --cor-ponta: var(--forte-risco); --sobe: 0px; display: inline-flex; gap: 3px; min-height: 54px; font: 600 var(--f3)/1 var(--texto-fonte); white-space: nowrap; color: var(--cor); text-decoration: none; background: none; border: 0; padding: 0; cursor: pointer; transform: translateY(calc(var(--sobe) * -1)); transition: transform .35s var(--ease), gap .2s; }
+.pedra-texto, .pedra-ponta { display: grid; place-items: center; box-shadow: 0 var(--sobe) 0 var(--lado); transition: box-shadow .35s var(--ease), border-radius .35s var(--ease), background .25s; }
+.pedra-texto { flex: 1 1 auto; padding: 0 20px 0 22px; background: var(--face); border-radius: var(--r4) var(--r2) var(--r2) var(--r4); }
+.pedra-ponta { flex: none; width: 46px; overflow: hidden; color: var(--cor-ponta); background: var(--ponta); border-radius: var(--r2) var(--r4) var(--r4) var(--r2); }
+.pedra-ponta > span { display: flex; width: 20px; }
+.pedra svg { flex: none; width: 20px; height: 20px; max-width: none; margin-right: 34px; fill: currentColor; transition: transform .45s var(--ease); }
+.pedra svg:first-child { margin-left: -54px; }
+.pf .pedra-leve { --face: var(--leve); --lado: var(--leve-lado); --ponta: var(--leve-ponta); --cor: var(--leve-cor); --cor-ponta: var(--leve-risco); }
+.pf .pedra-claro { --face: var(--tinta); --lado: var(--marmore-7); --ponta: var(--marmore-4); --cor: var(--sobre-neon); --cor-ponta: var(--sobre-neon); }
+@media (hover: hover) {
+  .pf .pedra:hover, .player .pedra:hover { --sobe: 5px; }
+  .pedra:hover svg { transform: translateX(54px); }
+}
+.pf .pedra:active, .player .pedra:active { --sobe: 0px; gap: 0; transform: translateY(2px); transition-duration: .08s; }
+
+/* Parede: as opções são pedras de uma fiada. Cada linha se completa até a borda, e a escolhida acende e sobe. */
+.parede { display: flex; flex-wrap: wrap; gap: var(--junta); }
+.pf .parede button { flex: 1 1 auto; min-height: 48px; padding: 0 17px; font-weight: 600; white-space: nowrap; color: var(--peca-cor); background: var(--peca); border-radius: var(--r3); transition: transform .35s var(--ease), box-shadow .35s var(--ease), background .2s, color .2s, border-radius .35s var(--ease); }
+.pf .parede button:first-child { border-top-left-radius: var(--r4); border-bottom-left-radius: var(--r4); }
+.pf .parede button:last-child { border-top-right-radius: var(--r4); border-bottom-right-radius: var(--r4); }
+.pf .parede button[aria-pressed="true"] { color: var(--peca-acesa-cor); background: var(--peca-acesa); border-radius: var(--r4); box-shadow: 0 4px 0 var(--peca-acesa-lado); transform: translateY(-4px); }
+.pf .parede button:active { transform: translateY(1px); box-shadow: none; transition-duration: .08s; }
+@media (hover: hover) { .pf .parede button:not([aria-pressed="true"]):hover { color: var(--frente); background: var(--peca-toque); } }
+
+/* Degrau: o abrir e fechar é o castro em três linhas. Fechado desce, aberto sobe. */
+.degrau { display: grid; flex: none; place-content: center; justify-items: center; gap: var(--junta); width: 50px; height: 46px; background: var(--peca); border-radius: var(--r4); transition: background .3s; }
+.degrau i { width: 8px; height: 4px; background: var(--peca-risco); border-radius: var(--r1); transition: width .4s var(--ease), background .3s; }
+.degrau i:nth-child(1) { width: 24px; }
+.degrau i:nth-child(2) { width: 16px; }
+details[open] > summary .degrau { background: var(--peca-acesa); }
+details[open] > summary .degrau i { background: var(--peca-acesa-cor); }
+details[open] > summary .degrau i:nth-child(1) { width: 8px; }
+details[open] > summary .degrau i:nth-child(3) { width: 24px; }

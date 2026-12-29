@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import SeletorIdioma from "@/components/portfolio/Idioma";
+import { Icone } from "@/components/portfolio/Pedra";
 import { textos, type Idioma } from "@/data/textos";
 
 const SECTIONS = ["servicos", "projetos", "experiencia", "codigo", "contato"] as const;
@@ -64,6 +65,7 @@ export default function Topbar({ idioma, logo, bandeiras }: { idioma: Idioma; lo
       </nav>
       <SeletorIdioma idioma={idioma} secao={active} bandeiras={bandeiras} />
       <a className="topo-pedir" href="#contato" onClick={close}>
+        <Icone ponta="zap" />
         {t.topo.pedir}
       </a>
       <button type="button" className="topo-menu" aria-expanded={open} aria-controls="menu" aria-label={open ? t.topo.fechar : t.topo.abrir} onClick={() => setOpen(!open)}>

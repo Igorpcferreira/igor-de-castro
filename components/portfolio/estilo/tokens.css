@@ -1,0 +1,114 @@
+/* Tokens do portfólio. Três camadas:
+   1. PRIMITIVOS: os valores crus. Só este arquivo pode ter cor em hexadecimal.
+   2. PAPÉIS: o que cada valor faz (fundo, título, corpo, fio, destaque). Componente usa papel, não primitivo.
+   3. TEMAS: noite, mármore e neon trocam os papéis. O mesmo componente funciona nos três sem regra nova.
+   --a, --a2, --n, --neon, --mono e --ease também são lidos pela abertura (public/links/abertura.css). */
+:root {
+  /* Verde da marca */
+  --a: 82 255 125;
+  --a2: 165 255 190;
+  --neon: rgb(var(--a));
+  --neon-bright: rgb(var(--a2));
+  --neon-2: #35db60;
+  --neon-3: #2bc754;
+  --neon-lado: #16803a;
+  --mata-1: #17884a;
+  --mata: #0d6b33;
+  --mata-3: #0a5427;
+  --mata-4: #12331f;
+  /* Noite */
+  --n: 7 9 8;
+  --noite: rgb(var(--n));
+  --noite-0: #050806;
+  --noite-1: #0e1310;
+  --noite-2: #131a15;
+  --noite-3: #1c251f;
+  --noite-4: #2c3a31;
+  /* Mármore */
+  --branco: #fff;
+  --marmore-0: #fffdf7;
+  --marmore-1: #f0ebdf;
+  --marmore: #e9e3d5;
+  --marmore-3: #dfd7c7;
+  --pedra: #d6cebd;
+  --marmore-4: #d1c7b3;
+  --marmore-5: #c6bba5;
+  --marmore-6: #a69b85;
+  --marmore-7: #8f8671;
+  /* Letra sobre escuro e sobre claro */
+  --tinta: #f1ece0;
+  --texto: #c2bdaf;
+  --tinta-escura: #101712;
+  --texto-escuro: #3d443c;
+  --texto-mata: #0b2614;
+  --sobre-neon: #061009;
+  /* Véus e fios */
+  --fio: rgb(241 236 224 / .15);
+  --veu: rgb(241 236 224 / .1);
+  --veu-2: rgb(241 236 224 / .24);
+  --apagado: rgb(241 236 224 / .62);
+  --fio-escuro: rgb(16 23 18 / .18);
+
+  /* Letra: três famílias, quatro tamanhos de leitura (f) e cinco de título (d) */
+  --titulo: var(--font-archivo), "Arial Narrow", sans-serif;
+  --texto-fonte: var(--font-space-grotesk), sans-serif;
+  --mono: var(--font-jetbrains-mono), ui-monospace, Consolas, monospace;
+  --f1: 15px;
+  --f2: 16px;
+  --f3: clamp(17px, 1.3vw, 19px);
+  --f4: clamp(19px, 1.7vw, 25px);
+  --d1: 23px;
+  --d2: clamp(21px, 2vw, 29px);
+  --d3: clamp(30px, 3.3vw, 50px);
+  --d4: clamp(38px, 6vw, 90px);
+  --d5: clamp(150px, 19.5vw, 340px);
+
+  /* Canto, na proporção do símbolo IC: junta entre peças (r2), pedra (r4), cartão (r5), janela (r6), seção */
+  --r1: 2px;
+  --r2: 5px;
+  --r3: 9px;
+  --r4: 16px;
+  --r5: 22px;
+  --r6: 30px;
+  --r-secao: clamp(32px, 5vw, 72px);
+
+  /* Espaço */
+  --junta: 4px;
+  --e1: 10px;
+  --e2: 18px;
+  --e3: 28px;
+  --e4: clamp(32px, 5vw, 72px);
+  --e5: clamp(84px, 9.5vw, 150px);
+  --lado: clamp(20px, 5vw, 80px);
+  --linha: calc(max(0px, 50vw - 680px) + var(--lado)); /* onde o conteúdo começa: menu, abertura e seções */
+  --toque: 44px; /* menor alvo de dedo */
+
+  /* Movimento */
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --rapido: .2s;
+  --medio: .35s;
+  --lento: .6s;
+}
+
+/* Papéis, por tema. Tema novo = um bloco destes, e todas as peças funcionam nele. */
+.pf, .tema-noite {
+  --fundo: var(--noite); --frente: var(--tinta); --corpo: var(--texto); --divisor: var(--fio); --destaque: var(--neon); --foco: var(--neon); --marca-fundo: var(--neon); --marca-letra: var(--noite);
+  --peca: var(--noite-3); --peca-toque: var(--noite-4); --peca-cor: var(--texto); --peca-acesa: var(--neon); --peca-acesa-lado: var(--neon-lado); --peca-acesa-cor: var(--sobre-neon); --peca-risco: var(--neon-bright);
+  --forte: var(--neon); --forte-lado: var(--neon-lado); --forte-ponta: var(--neon-bright); --forte-cor: var(--sobre-neon); --forte-risco: var(--sobre-neon);
+  --leve: var(--noite-3); --leve-lado: var(--noite-0); --leve-ponta: var(--noite-4); --leve-cor: var(--tinta); --leve-risco: var(--neon-bright);
+}
+.tema-marmore {
+  --fundo: var(--marmore); --frente: var(--tinta-escura); --corpo: var(--texto-escuro); --divisor: var(--fio-escuro); --destaque: var(--mata); --foco: var(--mata); --marca-fundo: var(--mata); --marca-letra: var(--marmore);
+  --peca: var(--marmore-4); --peca-toque: var(--marmore-5); --peca-cor: var(--tinta-escura); --peca-acesa: var(--mata); --peca-acesa-lado: var(--mata-3); --peca-acesa-cor: var(--branco); --peca-risco: var(--mata);
+  --forte: var(--noite-1); --forte-lado: var(--noite-4); --forte-ponta: var(--neon); --forte-cor: var(--tinta); --forte-risco: var(--sobre-neon);
+  --leve: var(--marmore-4); --leve-lado: var(--marmore-6); --leve-ponta: var(--marmore-5); --leve-cor: var(--tinta-escura); --leve-risco: var(--mata);
+}
+.tema-neon {
+  --fundo: var(--neon); --frente: var(--sobre-neon); --corpo: var(--texto-mata); --divisor: rgb(6 16 9 / .22); --destaque: var(--sobre-neon); --foco: var(--sobre-neon); --marca-fundo: var(--sobre-neon); --marca-letra: var(--neon);
+  --peca: var(--neon-2); --peca-toque: var(--neon-3); --peca-cor: var(--texto-mata); --peca-acesa: var(--sobre-neon); --peca-acesa-lado: var(--neon-lado); --peca-acesa-cor: var(--neon); --peca-risco: var(--sobre-neon);
+  --forte: var(--noite-1); --forte-lado: var(--neon-lado); --forte-ponta: var(--noite-4); --forte-cor: var(--tinta); --forte-risco: var(--neon-bright);
+  --leve: var(--neon-2); --leve-lado: var(--neon-lado); --leve-ponta: var(--neon-3); --leve-cor: var(--sobre-neon); --leve-risco: var(--sobre-neon);
+}
+.pf, .tema-noite, .tema-marmore, .tema-neon { color: var(--corpo); }
+:is(.tema-noite, .tema-marmore, .tema-neon) :focus-visible { outline-color: var(--foco); }
+:is(.tema-noite, .tema-marmore, .tema-neon) ::selection { color: var(--marca-letra); background: var(--marca-fundo); }

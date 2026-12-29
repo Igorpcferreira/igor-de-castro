@@ -1,4 +1,4 @@
-/* Página inicial: três cartões sobre o fundo neural. Paleta mármore e sinal do site principal. */
+/* Página inicial: dois cartões sobre o fundo neural. Paleta mármore e sinal do site principal. */
 @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jetbrains-mono-links.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
 @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk-links.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
 
@@ -61,7 +61,6 @@ img, svg, canvas { display: block; max-width: 100%; }
   background: linear-gradient(180deg, rgb(20 24 21 / .82), rgb(10 12 11 / .82));
   border-radius: 999px;
   box-shadow: 0 14px 40px rgb(0 0 0 / .45), inset 0 1px 0 rgb(255 255 255 / .06);
-  animation: badge-in 1s .1s var(--ease) both;
 }
 /* Luz que corre pela borda: o anel é uma máscara parada e quem gira é a luz dentro dele (transform, na placa de vídeo).
    Antes girava o ângulo do degradê, o que obrigava o processador a redesenhar a borda em todo quadro. */
@@ -145,10 +144,10 @@ img, svg, canvas { display: block; max-width: 100%; }
 .cards {
   display: grid;
   align-content: center;
-  /* Os três cartões aparecem inteiros na primeira tela: cada um leva um terço do que sobra depois do selo (54 px),
-     do link da Kyber (34 px), dos respiros (30 px) e dos dois vãos. O texto e as imagens acompanham a altura do cartão. */
+  /* Os dois cartões (o de marcas saiu em 28/12/2026) aparecem inteiros na primeira tela: cada um leva metade do que sobra depois do selo (54 px),
+     do link da Kyber (34 px), dos respiros (30 px) e do vão. O texto e as imagens acompanham a altura do cartão. */
   --vao: 12px;
-  --alto: clamp(112px, calc((100svh - var(--topo) - var(--pe) - 118px - 2 * var(--vao)) / 3), 236px);
+  --alto: clamp(112px, calc((100svh - var(--topo) - var(--pe) - 118px - var(--vao)) / 2), 280px);
   gap: var(--vao);
   width: min(100%, 470px);
   padding: 16px 0 14px;
@@ -165,7 +164,6 @@ img, svg, canvas { display: block; max-width: 100%; }
   letter-spacing: .02em;
   color: rgb(236 230 216 / .62);
   text-shadow: 0 1px 10px rgb(0 0 0 / .8);
-  animation: rise-soft 1s 1.45s var(--ease) both;
 }
 /* Link da Kyber: discreto, mas com cara de botão (contorno fino e seta sempre à vista), para ninguém ter dúvida
    de que dá para tocar. No hover ele acende e a seta anda na diagonal; no celular a seta se mexe de vez em quando. */
@@ -200,7 +198,6 @@ img, svg, canvas { display: block; max-width: 100%; }
   transform: translateY(var(--lift, 0px)) rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--s, 1));
   /* Ao sair, o cartão volta com uma leve sobra (mola); enquanto o mouse anda, a resposta é curta (is-tilting). */
   transition: transform .8s var(--spring), opacity .45s var(--ease), filter .45s var(--ease), box-shadow .45s var(--ease);
-  animation: card-in 1.15s calc(.45s + var(--i) * .18s) var(--ease) both;
   will-change: transform;
 }
 .card > span { position: absolute; inset: 0; }
@@ -324,37 +321,9 @@ img, svg, canvas { display: block; max-width: 100%; }
 .card-fade-ia { background: linear-gradient(90deg, rgb(var(--n) / .88) 0%, rgb(var(--n) / .6) 30%, rgb(var(--n) / .14) 50%, transparent 62%); }
 
 
-/* Abertura: o fundo acende do centro (field.js), o selo cai com uma volta de luz, os cartões sobem
-   girando de leve e destravam de baixo para cima, e o conteúdo de cada um entra em sequência:
-   texto linha a linha, mosaico deslizando, cérebro acendendo e foto chegando pela direita.
-   No fim, um brilho atravessa cada cartão. */
-.badge-text > * { animation: rise-soft .8s calc(.35s + var(--k, 0) * .1s) var(--ease) both; }
-.badge-role { --k: 1; }
-.badge-mark { animation: pop .7s .25s var(--spring) both; }
-.card-copy > * { animation: rise-soft .8s calc(.85s + var(--i) * .18s + var(--k, 0) * .09s) var(--ease) both; }
-.card-copy > :nth-child(2) { --k: 1; }
-.card-copy > :nth-child(3) { --k: 2; }
-.title-row { animation: line-in .9s calc(.95s + var(--i) * .18s + var(--r, 0) * .08s) var(--ease) both; }
-.title-row + .title-row { --r: 1; }
-.mosaic { animation: slide-in 1.4s calc(.7s + var(--i) * .18s) var(--ease) both; }
-.card .ia-brain { animation: glow-in 1.6s calc(.75s + var(--i) * .18s) var(--ease) both; }
-.card .ia-person { animation: person-in 1.2s calc(.95s + var(--i) * .18s) var(--ease) both; }
-.card .sheen::after { animation: sweep 1.3s calc(1.55s + var(--i) * .18s) var(--ease) both; }
-@keyframes card-in {
-  0% { opacity: 0; transform: perspective(900px) translateY(46px) rotateX(16deg) scale(.94); }
-  100% { opacity: 1; transform: perspective(900px) translateY(0) rotateX(0) scale(1); }
-}
-@keyframes badge-in { from { opacity: 0; transform: translateY(-18px) scale(.9); } to { opacity: 1; transform: none; } }
-@keyframes rise-soft { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-@keyframes line-in { from { opacity: 0; transform: translateY(.55em); } to { opacity: 1; transform: none; } }
-@keyframes pop { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
-@keyframes slide-in { from { opacity: 0; transform: translateX(28%); } to { opacity: 1; transform: none; } }
-@keyframes glow-in { from { opacity: 0; transform: scale(1.12); } to { opacity: 1; transform: none; } }
-@keyframes person-in { from { opacity: 0; transform: translateX(14%); } to { opacity: 1; transform: none; } }
-
-/* Enquanto html.is-wait (posto no <head> e tirado pelo app.js quando as imagens principais estão prontas),
-   a abertura espera no quadro zero: começa inteira e lisa, sem disputar a tela com o carregamento. */
-.is-wait *, .is-wait *::before, .is-wait *::after { animation-play-state: paused !important; }
+/* Sem entrada nenhuma: os links aparecem prontos no primeiro quadro (Igor, 29/12/2026). Só o fundo acende do centro
+   (field.js) e, no fim, um brilho atravessa cada cartão. */
+.card .sheen::after { animation: sweep 1.3s calc(.9s + var(--i) * .18s) var(--ease) both; }
 .card, .mosaic, .card .ia-brain, .card .ia-person { backface-visibility: hidden; }
 
 /* Movimento */
@@ -368,9 +337,6 @@ img, svg, canvas { display: block; max-width: 100%; }
 @keyframes sweep { from { transform: translateX(0) skewX(-12deg); } to { transform: translateX(420%) skewX(-12deg); } }
 @keyframes ping { 0% { opacity: .8; transform: scale(.6); } 70%, 100% { opacity: 0; transform: scale(1.8); } }
 @keyframes col-up { from { transform: translateY(0); } to { transform: translateY(calc(-50% - 6px)); } }
-
-/* A animação de entrada usa transform; depois dela, o cartão volta a obedecer a inclinação. */
-.card.is-in { animation: none; }
 
 /* Cartões 2 e 3 e os dois botões do rodapé (27/12/2026). */
 .card-curso .ia-brain img { right: 5.5cqw; width: min(36cqw, 72cqh); }
@@ -391,10 +357,10 @@ img, svg, canvas { display: block; max-width: 100%; }
 @media (min-width: 720px) {
   .cards { --vao: 14px; }
 }
-/* Celular deitado ou janela baixa e larga: os três lado a lado. */
+/* Celular deitado ou janela baixa e larga: os dois lado a lado. */
 @media (min-width: 640px) and (max-height: 520px) {
   .badge-wrap { width: min(100%, 980px); }
-  .cards { grid-template-columns: repeat(3, 1fr); --alto: clamp(150px, calc(100svh - var(--topo) - var(--pe) - 118px), 240px); width: min(100%, 980px); }
+  .cards { grid-template-columns: repeat(2, 1fr); --alto: clamp(150px, calc(100svh - var(--topo) - var(--pe) - 118px), 240px); width: min(100%, 980px); }
   .title { font-size: clamp(17px, 9.4cqw, 27px); }
   .card-copy { justify-content: flex-start; padding-top: 16px; }
   .card .tag { display: none; }

@@ -27,7 +27,7 @@ export const profile = {
   kyber: "https://somoskyber.com.br/?utm_source=igordecastro&utm_medium=portfolio",
   email: "igorpcferreira@gmail.com",
   summary:
-    "Mais de quatro anos em tecnologia e desenvolvimento de software desde 2022. Hoje na Minsait, do Grupo Indra, em sistemas corporativos de grande porte para o setor público, com Java, Spring Boot, Quarkus, Angular e Vue. Fora dela, cofundei a Kyber, estúdio de sites e IA, e mantenho produtos próprios com foco em privacidade, desempenho e testes.",
+    "Cofundei a Kyber: sites sob medida e automações com IA. Na Minsait, do Grupo Indra, desenvolvo sistemas de grande porte para o setor público, com Java, Spring Boot, Quarkus, Angular e Vue.",
   resumes: [
     { label: "Currículo (PT)", href: "/Igor_de_Castro_Resume_pt-BR_2026.pdf" },
     { label: "Resume (EN)", href: "/Igor_de_Castro_Resume_EN_2026.pdf" },
@@ -226,26 +226,41 @@ export const works: Work[] = [
 
 // Telas da órbita na abertura: só os 5 mais fortes (pedido do Igor, 21/12/2026; com 6 ou mais elas se sobrepõem). Site novo
 // só entra no lugar de outro. A última da lista é a primeira a passar na frente; a rolagem começa pela primeira.
-const ORBIT = ["cinemark", "adidas", "vila-nova", "rico", "fresta"];
+const ORBIT = ["cinemark", "casa-vesper", "vila-nova", "rico", "fresta"];
 export const orbit = ORBIT.map((slug) => works.find((item) => item.slug === slug)!);
+
+// A vitrine: só os melhores e todos os negócios de verdade. O resto da lista continua em `works`, para as provas dos serviços.
+// O valor é a cor média da capa: preenche o lugar da imagem enquanto ela não chega.
+export const TONS: Record<string, string> = {
+  "dr-joao-pedro": "#131c18",
+  "cinemark": "#0f0e09",
+  "casa-vesper": "#3b3630",
+  "abea-go": "#727279",
+  "kounting-streetwear": "#120f10",
+  "vila-nova": "#272714",
+  "manus-barbearia": "#120d09",
+  "fresta": "#34282f",
+  "gabriela-camargo": "#6c6b68",
+  "rico": "#746c6e",
+  "guarana-antarctica": "#2c3525",
+  "andre-mei": "#384036",
+};
+export const vitrine = Object.keys(TONS).map((slug) => works.find((item) => item.slug === slug)!);
 
 // Grupos do filtro da galeria.
 export const workGroups: { id: string; label: string; kinds: WorkKind[] }[] = [
   { id: "reais", label: "Negócios reais", kinds: ["Cliente", "Marca própria", "Site de atleta"] },
-  { id: "releituras", label: "Releituras", kinds: ["Conceito não oficial"] },
-  { id: "autorais", label: "Marcas fictícias", kinds: ["Conceito"] },
+  { id: "conceitos", label: "Conceitos", kinds: ["Conceito não oficial", "Conceito"] },
 ];
 
-const online = works.length + products.filter((item) => item.image).length;
 export const tests = products.reduce((sum, item) => sum + (item.tests ?? 0), 0);
 
-// Números contados a partir do currículo e das listas deste arquivo: mudou a lista, mudou o número.
-export const facts = [
-  { value: "+4", label: "anos em tecnologia" },
-  { value: String(online), label: "projetos no ar" },
-  { value: String(systems.length), label: "sistemas do setor público" },
-  { value: String(tests), label: "testes automatizados nos projetos abertos" },
-];
+// Os números da página, num lugar só. PROJETOS é a conta do Igor (27/12/2026); os outros saem dos dados.
+export const numeros = {
+  projetos: 50,
+  anos: ["2022", "2023", "2024", "2025", "2026"],
+  sistemas: systems.map((s) => s.name),
+};
 
 // Serviços, sem preço: todo pedido vira orçamento no WhatsApp. `example` aponta um trabalho que já existe.
 export interface Service {
@@ -262,7 +277,7 @@ export const services: Service[] = [
     id: "landing",
     name: "Landing page",
     line: "Uma página, um objetivo",
-    text: "Para anúncio, lançamento ou campanha. A pessoa entende a oferta, confia e chama, sem se perder em menu.",
+    text: "Para anúncio, lançamento ou campanha. A oferta, as provas e o botão de contato numa página só, sem menu para se perder.",
     items: ["Texto e ordem pensados para a ação", "Abre rápido no celular", "Botão direto para o WhatsApp ou formulário", "Pronta para medir o anúncio"],
     ask: "uma landing page",
     example: { slug: "guarana-antarctica", note: "releitura não oficial, em camadas" },

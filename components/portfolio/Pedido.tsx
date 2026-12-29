@@ -59,13 +59,13 @@ export default function Pedido({ idioma, services, children }: { idioma: Idioma;
       </div>
 
       <div className="pedido-cena">
-        <div className="balao">
+        <div className="balao tema-marmore">
           <p aria-live="polite">
             {partes.map((p) => (
               <span key={p.id}>{p.texto}</span>
             ))}
           </p>
-          <Pedra cor="noite" ponta="fora" href={waLink(partes.map((p) => p.texto).join(""))} target="_blank" rel="noopener">
+          <Pedra peso="forte" ponta="zap" href={waLink(partes.map((p) => p.texto).join(""))} target="_blank" rel="noopener">
             {t.enviar}
           </Pedra>
           <svg className="balao-rabo" viewBox="0 0 60 80" aria-hidden="true">

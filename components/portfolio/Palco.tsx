@@ -1,18 +1,19 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { LONGE, lugar, monta, type Tela3D } from "@/components/portfolio/orbita";
 import Pedra from "@/components/portfolio/Pedra";
 import type { Work } from "@/data/portfolio";
 import { textos, type Idioma } from "@/data/textos";
 
-// Abertura do /portfolio: o Igor de corpo inteiro e as telas dos projetos em órbita, passando de verdade na frente e
-// atrás dele (z-index muda com a profundidade). Uma cena só, presa na tela, em dois tempos guiados pela rolagem:
-// 1. órbita livre, com o nome atrás dele; dá para girar com o dedo ou o mouse;
-// 2. o nome abre, a câmera chega perto e a órbita para em cada projeto, com o trecho em vídeo e a ficha ao lado.
-// Tudo em transform e opacity, sem biblioteca. Com movimento reduzido a cena fica parada e não prende a rolagem.
+// Abertura do /portfolio: o Igor no centro e as telas dos projetos em órbita inclinada, passando na frente e atrás dele.
+// 1. órbita livre, com o nome atrás dele; dá para girar com o dedo ou o mouse e tocar numa tela;
+// 2. rolando, o nome abre, a câmera chega perto e a órbita para em cada projeto, com o trecho em vídeo e a ficha ao lado.
+// O HTML funciona sozinho (telas paradas em volta dele). O desenho em 3D (orbita.ts) entra por cima quando há WebGL2.
+// Com movimento reduzido sai um quadro só, e a cena não prende a rolagem.
 const VOLTA = Math.PI * 2;
 const ENTRADA = 0.7; // rolagem (em telas) entre o tempo 1 e o primeiro projeto
-const PASSO = 0.5; // rolagem (em telas) de cada projeto
+const PASSO = 0.55; // rolagem (em telas) de cada projeto
 
 const trava = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -26,9 +27,13 @@ function Seta({ volta = false }: { volta?: boolean }) {
   );
 }
 
+// O navegador escolhe o tamanho pela tela e pela densidade dela.
+const fundo = (nome: string, larguras: number[]) => larguras.map((l) => `/portfolio/arte/${nome}-${l}.webp ${l}w`).join(", ");
+
 export default function Palco({ idioma, telas, children }: { idioma: Idioma; telas: Work[]; children: ReactNode }) {
   const secao = useRef<HTMLElement>(null);
   const cena = useRef<HTMLDivElement>(null);
+  const quadroGl = useRef<HTMLCanvasElement>(null);
   const vai = useRef<(i: number) => void>(() => {});
   const [atual, setAtual] = useState(0);
   const n = telas.length;
@@ -36,81 +41,37 @@ export default function Palco({ idioma, telas, children }: { idioma: Idioma; tel
   useEffect(() => {
     const sec = secao.current!;
     const palco = cena.current!;
+    const canvas = quadroGl.current!;
     const html = document.documentElement;
     const parado = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const mouse = matchMedia("(hover: hover)").matches;
     const economia = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData ?? false;
-    const cartoes = Array.from(palco.querySelectorAll<HTMLElement>(".tela"));
-    const sombras = cartoes.map((c) => c.querySelector<HTMLElement>(".tela-sombra")!);
-    const videos = cartoes.map((c) => c.querySelector("video"));
-    const igor = palco.querySelector<HTMLElement>(".igor")!;
+    const botoes = Array.from(palco.querySelectorAll<HTMLButtonElement>(".tela"));
+    const videos = botoes.map((c) => c.querySelector("video"));
+    const igor = palco.querySelector<HTMLImageElement>(".igor")!;
     const ficha = palco.querySelector<HTMLElement>(".ficha")!;
-    const aneis = Array.from(palco.querySelectorAll<HTMLCanvasElement>(".aneis"));
-    const ctx = aneis.map((c) => c.getContext("2d"));
 
-    let W = 0, H = 0, cel = false, dpr = 1, quadro = 0, antes = 0, visivel = true, par = 0;
-    let giro = 0.35, impulso = 0, entra = parado ? 1 : 0, base: number | null = null;
-    let fichaFim = 0; // borda direita da ficha no computador
+    let motor: ReturnType<typeof monta> = null;
+
+    let W = 0, H = 0, cel = false, quadro = 0, antes = 0, visivel = true;
+    let giro = 0.35, impulso = 0, vel = 0, entra = parado ? 1 : 0, base: number | null = null;
     let teto = 0, tetoAgora = 0; // topo da ficha no celular: a tela da frente para logo acima dela
-    let mostrado = -1, tocando = -1, candidato = -1, desde = 0;
-
-    // Ponto de luz pronto: desenhar a imagem é bem mais leve que desenhar o brilho ponto a ponto.
-    const ponto = (cor: string) => {
-      const c = document.createElement("canvas");
-      c.width = c.height = 24;
-      const g = c.getContext("2d")!;
-      const r = g.createRadialGradient(12, 12, 0, 12, 12, 12);
-      r.addColorStop(0, `rgb(${cor} / 1)`);
-      r.addColorStop(0.28, `rgb(${cor} / .9)`);
-      r.addColorStop(0.45, `rgb(${cor} / .2)`);
-      r.addColorStop(1, `rgb(${cor} / 0)`);
-      g.fillStyle = r;
-      g.fillRect(0, 0, 24, 24);
-      return c;
-    };
-    const verde = ponto("82 255 125");
-    const marfim = ponto("236 230 216");
+    let mostrado = -1, tocando = -1, candidato = -1, desde = 0, ultimoVideo = -1, focado = -1, sobre = -1;
+    let olhoX = 0, olhoY = 0, vistaX = 0, vistaY = 0;
+    let caixaIgor = { x: 0, y: 0, l: 1, a: 1 };
+    const claro = telas.map(() => 0), aceso = telas.map(() => 0);
+    let alvos: { x: number; y: number; l: number; a: number; z: number }[] = [];
 
     const mede = () => {
       W = palco.clientWidth;
       H = palco.clientHeight;
       cel = W < 900 && H > 520;
-      dpr = Math.min(window.devicePixelRatio || 1, cel ? 1.5 : 1.75);
+      const dpr = Math.min(window.devicePixelRatio || 1, cel ? 1.6 : 1.75);
       teto = ficha.offsetTop;
-      fichaFim = ficha.offsetLeft + ficha.offsetWidth;
       if (!tetoAgora) tetoAgora = teto;
-      const largura = Math.round(W * dpr);
-      if (aneis[0].width === largura && aneis[0].height === Math.round(H * dpr)) return;
-      aneis.forEach((c) => {
-        c.width = Math.round(W * dpr);
-        c.height = Math.round(H * dpr);
-      });
-    };
-
-    // As muralhas do castro: anéis de pontos em volta dele, cada um um degrau abaixo, girando em sentidos alternados.
-    const desenhaAneis = (cx: number, cy: number, rx: number, ry: number, t: number, forca: number) => {
-      ctx.forEach((g, lado) => {
-        if (!g) return;
-        g.setTransform(dpr, 0, 0, dpr, 0, 0);
-        g.clearRect(0, 0, W, H);
-        [0.64, 1, 1.34, 1.7].forEach((f, k) => {
-          const total = Math.round((cel ? 54 : 92) * f);
-          const sentido = k % 2 ? -0.5 : 1;
-          const onda = Math.max(0, 1 - Math.abs(((t * 0.45) % 3) - f) * 3.2);
-          for (let i = 0; i < total; i++) {
-            const a = (i / total) * VOLTA + giro * sentido;
-            const z = Math.cos(a);
-            if (lado === 1 ? z <= 0 : z > 0) continue;
-            const perto = (z + 1) / 2;
-            const x = cx + Math.sin(a) * rx * f;
-            if (x < -10 || x > W + 10) continue;
-            const y = cy + z * ry * f + k * H * 0.018;
-            const s = mix(3, 8.5, perto) * (k === 1 ? 1.15 : 0.9) * (1 + onda * 0.5);
-            g.globalAlpha = trava((mix(0.1, 0.6, perto) * (k === 1 ? 1 : 0.55) + onda * 0.4) * forca);
-            g.drawImage(k === 1 || onda > 0.45 ? verde : marfim, x - s / 2, y - s / 2, s, s);
-          }
-        });
-        g.globalAlpha = 1;
-      });
+      const a = igor.offsetHeight, l = igor.offsetWidth;
+      caixaIgor = { x: 0, y: (H / 2 - (igor.offsetTop + a / 2)) / H, l: l / H, a: a / H };
+      motor?.tamanho(Math.round(W * dpr), Math.round(H * dpr));
     };
 
     const desenha = (agora: number) => {
@@ -123,64 +84,111 @@ export default function Palco({ idioma, telas, children }: { idioma: Idioma; tel
       const i = Math.floor(u);
       const pos = i < n - 1 ? i + suave(trava((u - i - 0.6) / 0.4)) : i;
 
-      if (!html.classList.contains("ab-espera")) entra = Math.min(1, entra + dt / 1.5);
-      const e = 1 - Math.pow(1 - entra, 3);
+      if (!html.classList.contains("ab-espera")) entra = Math.min(1, entra + dt / 2.1);
+      const e = 1 - Math.pow(1 - entra, 4);
 
       // Tempo 1: gira sozinho (mais o impulso de quem arrastou). Tempo 2: a rolagem manda, pelo caminho mais curto.
+      const antesGiro = giro;
       const alvo = (-pos * VOLTA) / n;
       if (b < 0.02) {
         base = null;
-        if (!parado) giro += (0.16 + impulso) * dt;
-        impulso *= Math.exp(-dt * 1.8);
+        if (focado >= 0) giro += (Math.round((giro + (focado * VOLTA) / n) / VOLTA) * VOLTA - (focado * VOLTA) / n - giro) * (1 - Math.exp(-dt * 6));
+        else if (!parado) giro += ((sobre >= 0 ? 0.05 : 0.2) + impulso) * dt;
+        impulso *= Math.exp(-dt * 1.5);
       } else {
         if (base === null) base = Math.round((giro - alvo) / VOLTA) * VOLTA;
         giro += (base + alvo - giro) * trava(b * b * (1 - Math.exp(-dt * 14)) * 1.4);
       }
+      if (dt > 0) vel += ((giro - antesGiro) / dt - vel) * (1 - Math.exp(-dt * 9));
 
+      const segue = 1 - Math.exp(-dt * 4);
+      vistaX += (olhoX - vistaX) * segue;
+      vistaY += (olhoY - vistaY) * segue;
       tetoAgora += (teto - tetoAgora) * Math.min(1, dt * 8);
-      const larg = cel ? Math.min(W * 0.42, 220) : trava(W * 0.175, 180, 290);
-      // No celular a tela da frente cresce até 24% da altura, para a ficha caber embaixo também nos aparelhos curtos.
-      const cresce = cel ? Math.min(1.82, (H * 0.24) / (larg * 0.625)) : 1.85;
-      const meia = larg * 0.3125 * cresce;
-      const ryFim = H * (cel ? 0.06 : 0.1);
-      const cyFim = cel ? tetoAgora - 14 - meia - ryFim : H * 0.6;
-      const cx = mix(W * 0.5, W * (cel ? 0.5 : 0.63), b);
-      const cy = mix(H * (cel ? 0.55 : 0.63), cyFim, b);
-      const rx = mix(cel ? W * 0.56 : Math.min(W * 0.43, 700), cel ? W * 0.74 : Math.min(W * 0.32, 560), b) * mix(0.15, 1, e);
-      const ry = mix(H * (cel ? 0.05 : 0.085), ryFim, b) * mix(0.3, 1, e);
-      // Ele sobe até o queixo (26% da foto) ficar acima da tela.
-      const alto = igor.offsetHeight;
-      const sobe = cel ? Math.min(0, cyFim + ryFim - meia + 4 - (H * 1.05 - alto * 0.74)) : 0;
+
+      const t = agora / 1000;
+      const asp = W / H;
+      const roda = giro - Math.pow(1 - entra, 3) * 5.2;
+      const larg = (cel ? Math.min(asp * 0.4, 0.26) : trava(asp * 0.141, 0.19, 0.26)) * mix(0.3, 1, e);
+      const raio0 = cel ? asp * 0.58 : Math.min(asp * 0.42, 0.76);
+      const queda0 = cel ? 0.05 : 0.024;
+      // A tela da frente passa sempre abaixo do queixo (26% da foto), em qualquer formato de tela.
+      const pf = LONGE / (LONGE - raio0);
+      const queixo = caixaIgor.y + caixaIgor.a * (0.5 - 0.26);
+      const linha = Math.min(cel ? -0.05 : 0.014, (queixo - 0.012) / pf - larg * 0.3125 + queda0 * raio0);
+      const orbita = {
+        cx: mix(0, cel ? 0 : 0.15 * asp, b) - vistaX * 0.012,
+        cy: mix(linha, cel ? 0.02 : -0.12, b) - (1 - e) * 0.3 + vistaY * 0.01,
+        raio: mix(raio0, cel ? asp * 0.8 : Math.min(asp * 0.4, 0.72), b) * mix(0.12, 1, e),
+        queda: mix(queda0, 0.1, b) + vistaY * 0.012,
+        giro: 0, // órbita deitada, sem diagonal: pedido do Igor em 29/12/2026
+      };
+
+      // A tela em foco: no computador ocupa quase metade da largura; no celular, a largura toda, logo acima da ficha.
+      const grandeL = cel ? Math.min(asp * 0.9, 0.24 * 1.6) : Math.min(asp * 0.475, 0.84);
+      const grandeA = grandeL * 0.625;
+      const grandeX = cel ? 0 : asp * 0.5 - grandeL / 2 - asp * 0.075;
+      const grandeY = cel ? 0.5 - (tetoAgora - 14) / H + grandeA / 2 : -0.47 + grandeA / 2 + 0.03;
+      const Z = 0.42, w = (LONGE - Z) / LONGE;
 
       let frente = 0, maior = -2;
-      cartoes.forEach((c, k) => {
-        const ang = (k / n) * VOLTA + giro;
+      const lista: Tela3D[] = telas.map((_, k) => {
+        const ang = (k / n) * VOLTA + roda;
         const s = Math.sin(ang), z = Math.cos(ang);
         if (z > maior) {
           maior = z;
           frente = k;
         }
         const perto = (z + 1) / 2;
-        const foco = Math.pow(Math.max(0, z), 8) * b;
-        const esc = mix(0.46, 1, perto) * mix(1, cresce, foco) * mix(0.4, 1, e);
-        const px = cx + s * rx, py = cy + z * ry;
-        c.style.width = `${larg}px`;
-        c.style.transform = `translate3d(${(px - larg / 2).toFixed(1)}px, ${(py - larg * 0.3125).toFixed(1)}px, 0) perspective(900px) rotateY(${(s * -34).toFixed(1)}deg) scale(${esc.toFixed(3)})`;
-        c.style.zIndex = String(z > 0 ? 50 + Math.round(z * 20) : 10 + Math.round(perto * 18));
-        // No tempo 2 some quem está bem atrás dele, para não espiar pelo ombro.
-        // No computador também some quem passa por trás do texto da ficha.
-        const invade = cel ? 0 : trava((fichaFim + 70 - (px - (larg * esc) / 2)) / 70) * (1 - foco);
-        c.style.opacity = trava(Math.min(e * 1.6 - 0.2, 1 - b * Math.max(invade, trava((-z - 0.6) * 5)))).toFixed(2);
-        sombras[k].style.opacity = trava(mix(0.74, 0, Math.pow(perto, 0.8)) + b * 0.34 * (1 - foco) * (perto > 0.5 ? 1 : 0)).toFixed(2);
+        const foco = Math.pow(Math.max(0, z), 7) * b;
+        const [x0, y0, z0] = lugar(orbita, ang);
+        // No tempo 2 as outras se afastam do texto e apagam.
+        const some = b * (1 - foco) * trava(cel ? (0.5 - z) * 2 + 0.75 : x0 < orbita.cx ? 1 : 0.35);
+        const liga = trava((k === frente ? 1 : 0) + (sobre === k ? 1 : 0));
+        aceso[k] += ((sobre === k || focado === k ? 1 : 0) - aceso[k]) * segue;
+        const v = videos[k];
+        claro[k] = trava(claro[k] + (tocando === k && v && v.readyState > 2 && !v.paused ? dt * 4 : -dt * 4));
+        return {
+          x: mix(x0, grandeX * w, foco),
+          y: mix(y0, grandeY * w, foco),
+          z: mix(z0, Z, foco),
+          largura: mix(larg * (1 + aceso[k] * 0.05), grandeL * w, foco),
+          vira: mix(s * 0.62, vistaX * 0.05, foco),
+          tomba: mix(orbita.giro * 0.75, 0, foco),
+          curva: mix(-0.75 - trava(Math.abs(vel) * 0.12, 0, 0.7), 0.34, foco),
+          ang,
+          brilho: trava(mix(0.2, 1, Math.pow(perto, 0.75)) + aceso[k] * 0.2) * (1 - 0.35 * b * (1 - foco) * (liga ? 0.6 : 1)),
+          alfa: trava(e * 1.5 - 0.15) * (1 - some),
+          aceso: aceso[k],
+          video: claro[k],
+        };
       });
 
-      igor.style.transform = `translate3d(calc(-50% + ${(cx - W / 2).toFixed(1)}px), ${(sobe * b).toFixed(1)}px, 0)`;
+      // Ele sobe no celular até o queixo (26% da foto) ficar acima da tela em foco.
+      const sobe = cel ? Math.max(0, grandeY + grandeA / 2 - 0.006 - (caixaIgor.y + caixaIgor.a * (0.5 - 0.26))) : 0;
+      const ix = mix(0, cel ? 0 : grandeX, b) + vistaX * 0.004;
+      const iy = caixaIgor.y + sobe * b;
+      if (motor) {
+        if (tocando >= 0) {
+          const v = videos[tocando];
+          if (v && v.readyState > 2 && v.currentTime !== ultimoVideo) {
+            ultimoVideo = v.currentTime;
+            motor.video(tocando, v);
+          }
+        }
+        motor.desenha(
+          { t, orbita, giro: roda, entra: e, b, cauda: trava(0.62 + Math.abs(vel) * 0.35, 0, 1.15), telas: lista, igor: { ...caixaIgor, x: ix, y: iy, luz: mix(1.5, 1.15, b) * e } },
+          // No celular o chão escurece a partir da ficha, para o texto nunca cair em cima da camiseta.
+          cel ? [mix(0.56, tetoAgora / H - 0.17, b), 1] : [0.62, 0],
+        );
+        alvos = lista.map((c) => {
+          const p = LONGE / (LONGE - c.z);
+          return { x: W / 2 + c.x * p * H, y: H / 2 - c.y * p * H, l: c.largura * p * H * Math.cos(c.vira), a: c.largura * p * H * 0.625, z: c.alfa > 0.3 ? c.z : -9 };
+        });
+      }
       palco.style.setProperty("--b", b.toFixed(3));
       palco.style.setProperty("--sai", a.toFixed(3));
       palco.classList.toggle("is-ficha", b > 0.72);
-
-      // No celular os anéis são redesenhados quadro sim, quadro não.
-      if (!cel || par++ % 2 === 0) desenhaAneis(cx, cy + larg * 0.34, rx, ry, agora / 1000, e);
 
       const marcado = Math.round(pos);
       if (marcado !== mostrado) {
@@ -189,20 +197,19 @@ export default function Palco({ idioma, telas, children }: { idioma: Idioma; tel
       }
 
       // Só a tela da frente toca, e só depois de ficar um instante parada: nada de baixar vídeo de quem passou.
-      const quer = !economia && !parado && entra === 1 && maior > 0.94 && (b > 0.7 || !cel) ? frente : -1;
+      const quer = motor && !economia && !parado && entra === 1 && maior > 0.94 && (b > 0.7 || !cel) ? frente : -1;
       if (quer !== candidato) {
         candidato = quer;
         desde = agora;
       }
       if (candidato !== tocando && agora - desde > (candidato < 0 ? 0 : 260)) {
         videos[tocando]?.pause();
-        cartoes[tocando]?.classList.remove("is-tocando");
         tocando = candidato;
+        ultimoVideo = -1;
         const v = videos[tocando];
         if (v) {
           if (!v.src) v.src = v.dataset.src!;
-          const dono = cartoes[tocando];
-          v.play().then(() => dono.classList.add("is-tocando")).catch(() => {});
+          v.play().catch(() => {});
         }
       }
       if (visivel && !parado) quadro = requestAnimationFrame(desenha);
@@ -212,32 +219,78 @@ export default function Palco({ idioma, telas, children }: { idioma: Idioma; tel
       antes = performance.now();
       quadro = requestAnimationFrame(desenha);
     };
+    // A foto aparece primeiro; só depois a placa de vídeo prepara o 3D, que leva um tempo e travaria a pintura.
+    let montado = true;
+    const prepara = () => {
+      if (!montado) return;
+      try {
+        motor = monta(canvas, botoes.map((c) => c.querySelector("img")!), igor);
+      } catch (erro) {
+        console.warn(erro);
+      }
+      mede();
+      motor?.pronto.then((ok) => {
+        if (!ok || !montado) return;
+        palco.classList.add("tem-gl");
+        if (parado) {
+          liga();
+          setTimeout(liga, 1200);
+        }
+      });
+    };
+    igor
+      .decode()
+      .catch(() => {})
+      .then(() => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(prepara, 60))));
+    const perdeu = (ev: Event) => {
+      ev.preventDefault();
+      motor = null;
+      palco.classList.remove("tem-gl");
+    };
+    canvas.addEventListener("webglcontextlost", perdeu);
 
     vai.current = (k: number) => {
       const i = trava(k, 0, n - 1);
       window.scrollTo({ top: sec.offsetTop + H * (ENTRADA + (i + 0.3) * PASSO), behavior: "smooth" });
     };
 
+    // Qual tela está debaixo do ponteiro (a mais perto de quem olha).
+    const acha = (ev: PointerEvent | MouseEvent) => {
+      const r = palco.getBoundingClientRect(), x = ev.clientX - r.left, yy = ev.clientY - r.top;
+      let k = -1;
+      alvos.forEach((c, j) => {
+        if (Math.abs(x - c.x) < c.l / 2 && Math.abs(yy - c.y) < c.a / 2 && c.z > (k < 0 ? -0.35 : alvos[k].z)) k = j;
+      });
+      return k;
+    };
+    const fora = (ev: Event) => (ev.target as HTMLElement).closest("a, .ficha, .abre-acoes");
+
     // Arrastar: no tempo 1 gira a órbita; no tempo 2 passa para o projeto vizinho.
     let dedo: number | null = null, x0 = 0, ultimo = 0, andou = 0, hora = 0;
     const desce = (ev: PointerEvent) => {
       andou = 0;
-      if (parado || ev.button !== 0 || (ev.target as HTMLElement).closest("a, .ficha")) return;
+      if (parado || ev.button !== 0 || fora(ev)) return;
       dedo = ev.pointerId;
       x0 = ultimo = ev.clientX;
       hora = performance.now();
       impulso = 0;
     };
     const anda = (ev: PointerEvent) => {
+      if (mouse && ev.pointerType === "mouse" && visivel) {
+        olhoX = (ev.clientX / innerWidth) * 2 - 1;
+        olhoY = (ev.clientY / innerHeight) * 2 - 1;
+        sobre = dedo === null && palco.contains(ev.target as Node) && !fora(ev) ? acha(ev) : -1;
+        palco.classList.toggle("is-sobre", sobre >= 0);
+      }
       if (ev.pointerId !== dedo) return;
       const d = ev.clientX - ultimo;
       ultimo = ev.clientX;
       andou = Math.max(andou, Math.abs(ev.clientX - x0));
       if (andou < 6 || palco.classList.contains("is-ficha")) return;
       const agora = performance.now();
-      const rad = d / (W * 0.4);
+      const rad = d / (W * (cel ? 0.5 : 0.4));
       giro += rad;
-      impulso = trava(rad / Math.max(0.008, (agora - hora) / 1000), -5, 5);
+      impulso = trava(rad / Math.max(0.008, (agora - hora) / 1000), -7, 7);
       hora = agora;
       palco.classList.add("is-arrastando");
     };
@@ -249,10 +302,22 @@ export default function Palco({ idioma, telas, children }: { idioma: Idioma; tel
       if (ev.type === "pointerup" && palco.classList.contains("is-ficha") && Math.abs(d) > 40) vai.current(mostrado + (d < 0 ? 1 : -1));
     };
     const clique = (ev: MouseEvent) => {
-      if (andou <= 6) return;
-      ev.preventDefault();
-      ev.stopPropagation();
-      andou = 0;
+      if (andou > 6) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        andou = 0;
+        return;
+      }
+      if (!motor || fora(ev) || (ev.target as HTMLElement).closest(".tela")) return;
+      const k = acha(ev);
+      if (k >= 0) botoes[k].click();
+    };
+    const foca = (ev: FocusEvent) => {
+      const k = botoes.indexOf(ev.target as HTMLButtonElement);
+      focado = k >= 0 && botoes[k].matches(":focus-visible") ? k : -1;
+    };
+    const desfoca = () => {
+      focado = -1;
     };
 
     // No toque, a altura da cena só muda quando a largura muda (girar o aparelho), nunca com a barra do navegador.
@@ -288,34 +353,42 @@ export default function Palco({ idioma, telas, children }: { idioma: Idioma; tel
     });
     olho.observe(sec);
     palco.addEventListener("pointerdown", desce);
+    palco.addEventListener("focusin", foca);
+    palco.addEventListener("focusout", desfoca);
     window.addEventListener("pointermove", anda, { passive: true });
     window.addEventListener("pointerup", solta);
     window.addEventListener("pointercancel", solta);
     palco.addEventListener("click", clique, true);
     return () => {
       cancelAnimationFrame(quadro);
-      visivel = false;
+      visivel = montado = false;
+      motor?.fim();
+      canvas.removeEventListener("webglcontextlost", perdeu);
       window.removeEventListener("resize", travaAltura);
       tamanho.disconnect();
       olho.disconnect();
       palco.removeEventListener("pointerdown", desce);
+      palco.removeEventListener("focusin", foca);
+      palco.removeEventListener("focusout", desfoca);
       window.removeEventListener("pointermove", anda);
       window.removeEventListener("pointerup", solta);
       window.removeEventListener("pointercancel", solta);
       palco.removeEventListener("click", clique, true);
     };
-  }, [n]);
+  }, [n, telas]);
 
   const item = telas[atual];
   const t = textos[idioma];
   return (
     <section ref={secao} id="inicio" className="palco" data-capitulo={t.secoes.inicio} style={{ "--telas": n } as CSSProperties}>
       <div ref={cena} className="cena">
-        <div className="halo" aria-hidden="true" />
+        <picture className="fundo">
+          <source media="(max-width: 899px) and (min-height: 521px)" srcSet={fundo("fundo-hero-cel", [1080, 1440, 2160])} sizes="max(100vw, 56.3vh)" width={2160} height={3840} />
+          <img data-ab="" src="/portfolio/arte/fundo-hero-1920.webp" srcSet={fundo("fundo-hero", [1920, 2560, 3840])} sizes="max(100vw, 177.8vh)" alt="" width={3840} height={2160} decoding="async" draggable={false} />
+        </picture>
         <h1 className="nome">
           <span className="nome-a">Igor de</span> <span className="nome-b">Castro</span>
         </h1>
-        <canvas className="aneis aneis-tras" aria-hidden="true" />
         {telas.map((tela) => (
           <button
             key={tela.slug}
@@ -327,9 +400,8 @@ export default function Palco({ idioma, telas, children }: { idioma: Idioma; tel
             data-text={tela.text}
             aria-label={t.abre.ver(tela.name, t.tipos[tela.kind])}
           >
-            <img data-ab="" src={`/portfolio/projects/${tela.slug}.webp`} alt="" width={960} height={600} decoding="async" draggable={false} />
+            <img data-ab="" src={`/portfolio/projects/${tela.slug}.webp`} alt="" width={960} height={600} decoding="async" fetchPriority="low" draggable={false} />
             {tela.clip && <video data-src={tela.clip} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} />}
-            <span className="tela-sombra" aria-hidden="true" />
           </button>
         ))}
         <img
@@ -344,8 +416,8 @@ export default function Palco({ idioma, telas, children }: { idioma: Idioma; tel
           fetchPriority="high"
           draggable={false}
         />
-        <canvas className="aneis aneis-frente" aria-hidden="true" />
         <div className="chao" aria-hidden="true" />
+        <canvas ref={quadroGl} className="orbita" aria-hidden="true" />
         <div className="abre">{children}</div>
 
         <div className="ficha">
@@ -357,10 +429,10 @@ export default function Palco({ idioma, telas, children }: { idioma: Idioma; tel
             <p className="ficha-desc">{item.text}</p>
           </div>
           <div className="ficha-acoes">
-            <Pedra cor="claro" ponta="fora" href={item.href} target="_blank" rel="noopener">
+            <Pedra peso="claro" ponta="fora" href={item.href} target="_blank" rel="noopener">
               {t.abrirSite}
             </Pedra>
-            <Pedra cor="musgo" ponta="toca" data-video={item.video} data-title={item.name} data-href={item.href} data-text={item.text}>
+            <Pedra peso="leve" ponta="toca" data-video={item.video} data-title={item.name} data-href={item.href} data-text={item.text}>
               {t.verVideo}
             </Pedra>
           </div>

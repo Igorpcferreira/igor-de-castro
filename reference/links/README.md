@@ -2,7 +2,20 @@
 
 **Versão atual: IgorOS (25/10/2026).** Escolhida por Igor entre as três direções de `prototipos/` (A · IgorOS, B · Console, C · Stories), que continuam aqui para consulta, com o painel de comparação em `prototipos/index.html`. Substitui a versão de setembro. A página final está em `public/links/`; esta pasta guarda referências e documentação, como acontece com `/modelo`. O histórico das versões anteriores continua em `docs/`.
 
-## Versão Site, Curso e Vídeo (27/12/2026, atual)
+## Versão Site e Curso (29/12/2026, atual)
+
+Dois cartões: o "Faça seu site comigo" em primeiro e o Método Um Prompt em segundo (ordem pedida pelo Igor em 29/12/2026). O "Vire o próximo vídeo" saiu a pedido
+do Igor até ele ter vídeos com mais resultado. O `/midia-kit/` continua no ar para ele mandar por direct. Para o cartão
+voltar: o bloco "Link 3" e o preload da foto dele estão no `public/index.html` do commit 276b424; no `styles.css`, a
+altura volta de `/ 2` para `/ 3` com dois vãos, e a grade deitada, de 2 para 3 colunas. As regras `.card-marca` ficaram no CSS.
+A imagem `og-igor-de-castro-v3.jpg` ainda é a da versão de três cartões.
+
+**Sem tela de carregamento (Igor, 29/12/2026).** A página inicial abre direto, com os links prontos no primeiro quadro; a
+abertura "o castro" ficou só no `/portfolio` (`components/portfolio/abertura.html` e `public/links/abertura.*`). A logo e o
+seletor de idioma, usados nas duas páginas, moram em `public/links/topo.css`. No build, o `scripts/embute-estilo.mjs`
+põe o CSS dentro do HTML publicado.
+
+## Versão Site, Curso e Vídeo (27/12/2026)
 
 Cada cartão fala com um público, e a linha de cima do cartão diz qual é:
 

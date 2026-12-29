@@ -34,7 +34,7 @@ export default function VideoPlayer({ idioma }: { idioma: Idioma }) {
   return (
     <dialog
       ref={dialog}
-      className={film ? "player player-vertical" : "player"}
+      className={film ? "player tema-noite player-vertical" : "player tema-noite"}
       aria-label={current ? `${t.video}: ${current.title}` : t.video}
       onClose={() => setCurrent(null)}
       onClick={(event) => {
@@ -64,7 +64,7 @@ export default function VideoPlayer({ idioma }: { idioma: Idioma }) {
           )}
           <div className="player-pe">
             {current.text && <p>{current.text}</p>}
-            <Pedra cor="verde" href={waLink(t.zap(current.title))} target="_blank" rel="noopener">
+            <Pedra peso="forte" ponta="zap" href={waLink(t.zap(current.title))} target="_blank" rel="noopener">
               {t.quero}
             </Pedra>
           </div>

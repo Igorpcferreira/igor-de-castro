@@ -1,0 +1,41 @@
+/* A troca de idioma é uma passagem suave entre as duas páginas, não um piscar. */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+
+/* Topo: sempre à vista. */
+.topo { position: fixed; z-index: 100; top: max(12px, env(safe-area-inset-top)); left: 50%; display: flex; align-items: center; gap: 6px; width: calc(100% - var(--linha) * 2); padding: 7px; color: var(--tinta); background: rgb(11 14 12 / .74); backdrop-filter: blur(18px) saturate(1.3); border-radius: var(--r5); box-shadow: inset 0 0 0 1px var(--fio), 0 14px 40px rgb(0 0 0 / .34); transform: translateX(-50%); }
+@media (min-width: 900px) and (max-width: 1199px) { .topo .topo-links a { padding: 11px 7px; font-size: var(--f1); white-space: nowrap; } .topo .badge-logo .lg { width: 132px; } }
+@media (min-width: 900px) and (max-width: 979px) { .topo .topo-links a { padding: 11px 5px; font-size: var(--f1); } .topo .topo-pedir { padding: 0 13px; } }
+.topo .badge.badge-logo { display: block; padding: 8px 6px 8px 10px; margin-right: auto; animation: none; }
+.topo .badge-logo .lg { width: clamp(132px, 38vw, 160px); }
+.topo-links { display: flex; }
+.topo-links a { padding: 11px 14px; font-size: var(--f2); font-weight: 500; color: var(--texto); border-radius: var(--r4); transition: color .2s, background .2s; }
+.topo-links a.is-active { color: var(--tinta); background: var(--veu); }
+.topo-pedir { white-space: nowrap; display: flex; gap: 8px; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; font-size: var(--f2); font-weight: 600; color: var(--sobre-neon); background: var(--neon); border-radius: var(--r4); transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+.topo-pedir svg { flex: none; width: 19px; height: 19px; fill: currentColor; }
+.topo-menu { position: relative; display: none; width: 44px; height: 44px; border-radius: var(--r4); }
+.topo-menu i { position: absolute; left: 12px; width: 20px; height: 2px; background: currentColor; border-radius: var(--r1); transition: transform .3s var(--ease); }
+.topo-menu i:first-child { top: 17px; }
+.topo-menu i:last-child { top: 25px; width: 13px; }
+.is-aberto .topo-menu i:first-child { transform: translateY(4px) rotate(45deg); }
+.is-aberto .topo-menu i:last-child { width: 20px; transform: translateY(-4px) rotate(-45deg); }
+@media (hover: hover) { .topo-links a:hover { color: var(--tinta); } .topo-pedir:hover { transform: translateY(-3px); box-shadow: 0 3px 0 var(--neon-lado); } }
+@media (max-width: 899px) {
+  .topo-menu { display: block; }
+  .topo { gap: 3px; }
+  .topo .badge-logo .lg { width: clamp(108px, 29vw, 160px); }
+  .topo .idioma { min-width: 37px; }
+  .topo-pedir { gap: 5px; padding: 0 11px 0 9px; font-size: var(--f1); white-space: nowrap; }
+  .topo-links { position: absolute; top: calc(100% + 8px); left: 0; right: 0; display: grid; padding: 10px; background: var(--noite-1); border-radius: var(--r5); box-shadow: inset 0 0 0 1px var(--fio), 0 24px 60px rgb(0 0 0 / .6); visibility: hidden; opacity: 0; transform: translateY(-10px); transition: opacity .2s, transform .3s var(--ease), visibility .2s; }
+  .is-aberto .topo-links { visibility: visible; opacity: 1; transform: none; }
+  .topo-links a { padding: 13px 18px; font-size: var(--f3); }
+}
+
+/* Trilho de rolagem. */
+.trilho { position: fixed; z-index: 90; top: 96px; bottom: 24px; right: 4px; width: 14px; mix-blend-mode: difference; touch-action: none; cursor: grab; }
+.trilho:active { cursor: grabbing; }
+.trilho a { position: absolute; right: 0; display: flex; justify-content: flex-end; align-items: center; width: 14px; height: 18px; margin-top: -9px; }
+.trilho a::before { content: ""; width: 8px; height: 2px; background: var(--branco); opacity: .5; border-radius: var(--r1); }
+.trilho a span { position: absolute; right: 18px; padding: 0 4px; font-size: var(--f1); color: var(--branco); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.trilho-pega { position: absolute; top: 0; right: 0; width: 4px; background: var(--branco); border-radius: var(--r1); opacity: .8; }
+@media (hover: hover) { .trilho a:hover span { opacity: 1; } .trilho a:hover::before { width: 14px; opacity: 1; } }
+@media (hover: none) { .trilho { width: 4px; right: 2px; pointer-events: none; } .trilho a { display: none; } .trilho-pega { width: 3px; } }

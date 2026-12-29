@@ -1,0 +1,25 @@
+/* ---------- Player ---------- */
+.player { width: min(1080px, 100% - 24px); max-width: none; max-height: calc(100dvh - 24px); padding: 0; overflow: auto; background: var(--noite-1); border: 0; border-radius: var(--r6); box-shadow: 0 40px 120px rgb(0 0 0 / .7); }
+.player::backdrop { background: rgb(4 6 5 / .84); }
+.player[open] { animation: troca .4s var(--ease); }
+.player-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 12px 12px 24px; }
+.player-head strong { font: 800 var(--d1)/1.1 var(--titulo); color: var(--tinta); }
+.player-actions { display: flex; align-items: center; gap: 8px; }
+.player-actions a { padding: 10px 12px; font-weight: 600; color: var(--tinta); text-decoration: none; white-space: nowrap; }
+.player-actions button { width: 48px; height: 44px; font-size: var(--f3); color: var(--tinta); background: var(--noite-3); border: 0; border-radius: var(--r4); cursor: pointer; }
+.player video { display: block; width: 100%; max-height: 66dvh; background: var(--noite-0); }
+.player.player-vertical { width: min(100% - 24px, 46dvh); }
+.player-vertical video { aspect-ratio: 9 / 16; max-height: 79dvh; object-fit: contain; }
+.player-vertical .player-head { gap: 4px; padding: 8px 10px 8px 16px; }
+.player-vertical .player-head strong { font-size: var(--f3); }
+.player-vertical .player-actions a { padding: 8px; font-size: var(--f1); }
+.player-alternar { display: block; margin: 0 auto; padding: 14px 20px; cursor: pointer; color: var(--neon); font-weight: 600; background: none; border: 0; }
+.player-alternar:hover { text-decoration: underline; }
+.player-alternar + .player-pe { padding-top: 6px; }
+@media (orientation: landscape) and (max-height: 640px) {
+  .player.player-vertical { width: min(100% - 24px, 660px); }
+  .player-vertical .player-box { display: grid; grid-template-columns: 48dvh 1fr; }
+  .player-vertical video { grid-area: 1 / 1 / 4; max-height: 90dvh; }
+}
+.player-pe { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding: 20px 24px 24px; }
+.player-pe p { flex: 1 1 320px; max-width: 64ch; margin: 0; }

@@ -1,0 +1,141 @@
+/* ---------- Palco ---------- */
+/* --svh: 1% da altura da tela. No toque o Palco.tsx trava o valor em px, porque em navegador de aplicativo o svh muda quando a
+   barra some ou volta, e a abertura, com mais de 6 telas, empurrava a página inteira no meio da rolagem. */
+.palco { --svh: 1svh; position: relative; height: calc(calc(var(--svh) * 100) * (1.7 + var(--telas) * .55)); }
+.cena { --sai: 0; --b: 0; --alto: min(calc(var(--svh) * 92), 64vw); position: sticky; top: 0; height: calc(var(--svh) * 100); min-height: 480px; overflow: clip; isolation: isolate; background: var(--noite); touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.cena.is-arrastando { cursor: grabbing; }
+/* O cenário: imagem única, atrás de tudo. Fica parada: quem se move são as telas. */
+.fundo { position: absolute; z-index: 1; inset: 0; pointer-events: none; }
+.pf .fundo img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 60%; }
+.cena::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(rgb(var(--n) / .62), transparent 46%, transparent 78%, var(--noite)); pointer-events: none; }
+.orbita { position: absolute; z-index: 50; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; }
+.tem-gl .orbita { opacity: 1; }
+.tem-gl :is(.igor, .chao) { visibility: hidden; }
+.tem-gl .tela { opacity: 0; pointer-events: none; }
+.cena.is-sobre { cursor: pointer; }
+
+.pf .nome { position: absolute; z-index: 2; inset: calc(var(--svh) * 16) 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--alto) * .26); padding: 0 2vw; font: 900 min(17.5vw, calc(var(--svh) * 34))/.8 var(--titulo); font-stretch: 62%; letter-spacing: -.025em; color: var(--tinta); opacity: calc(1 - var(--b) * 1.5); pointer-events: none; }
+.nome span { white-space: nowrap; }
+.nome-a { text-align: right; transform: translateX(calc(var(--b) * -24vw)); }
+.nome-b { transform: translateX(calc(var(--b) * 24vw)); }
+
+.tela { --l: clamp(130px, 17vw, 270px); position: absolute; top: var(--y, 51.5%); left: var(--x); z-index: 10; width: var(--l); aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--r4); box-shadow: 0 18px 44px rgb(0 0 0 / .5); transform: translate(-50%, -50%) scale(var(--e, 1)); }
+.pf .tela { background: var(--noite-2); }
+.tela :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.tela video { opacity: 0; }
+/* Sem WebGL ou antes dele: as telas paradas em volta do Igor, no mesmo desenho da órbita. */
+.tela:nth-of-type(1) { --x: 55%; z-index: 48; }
+.tela:nth-of-type(2) { --x: 88%; --e: .85; }
+.tela:nth-of-type(3) { --x: 72%; --e: .6; filter: brightness(.5); }
+.tela:nth-of-type(4) { --x: 30%; --e: .6; filter: brightness(.5); }
+.tela:nth-of-type(5) { --x: 13%; --e: .85; }
+@media (max-width: 899px) and (min-height: 521px) { .tela { --y: 57.5%; } }
+.pf .igor { position: absolute; z-index: 40; bottom: calc(var(--alto) * -.09); left: 50%; width: auto; max-width: none; height: var(--alto); pointer-events: none; transform: translateX(-50%); }
+.chao { position: absolute; z-index: 46; inset: 62% 0 0; background: linear-gradient(transparent, rgb(var(--n) / .62) 52%, rgb(var(--n) / .94)); pointer-events: none; }
+
+.abre { position: absolute; z-index: 80; left: 0; right: 0; bottom: clamp(22px, calc(var(--svh) * 4.4), 48px); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 32px; align-items: end; padding: 0 var(--linha); opacity: calc(1 - var(--sai) * 2.6); transform: translateY(calc(var(--sai) * -40px)); }
+.abre::before { content: ""; position: absolute; z-index: -1; inset: -210px 42% -60px 0; background: radial-gradient(78% 100% at 0 100%, rgb(var(--n) / .95) 62%, transparent 96%); }
+@media (min-width: 900px) { .abre::before { inset: -90px 0 -60px; background: radial-gradient(min(480px, 36vw) 100% at calc(var(--linha) + 130px) 100%, rgb(var(--n) / .9) 58%, transparent); } }
+.abre-frase { grid-row: 1; max-width: 18.5ch; font: 700 clamp(25px, 2.5vw, 40px)/1.06 var(--titulo); font-stretch: 92%; color: var(--tinta); }
+@media (min-width: 900px) { html[lang="en"] .abre-frase { max-width: 16ch; } }
+.abre-quem { grid-row: 2; max-width: 40ch; font-size: var(--f3); }
+.junto { white-space: nowrap; }
+.abre-quem a { color: var(--tinta); text-decoration: underline; text-decoration-color: var(--neon); text-underline-offset: 4px; }
+.abre-acoes { grid-area: 1 / 2 / 3 / 3; display: flex; gap: 10px; }
+.is-ficha .abre { visibility: hidden; }
+
+.ficha { position: absolute; z-index: 80; left: var(--linha); top: 50%; width: min(34vw, 460px); visibility: hidden; opacity: 0; transform: translateY(calc(-50% + 24px)); transition: opacity .3s, transform .5s var(--ease), visibility .3s; cursor: auto; }
+.is-ficha .ficha { visibility: visible; opacity: 1; transform: translateY(-50%); }
+.ficha-texto { animation: troca .5s var(--ease) both; }
+@keyframes troca { from { opacity: 0; transform: translateY(16px); } }
+.ficha-tipo { font-size: var(--f3); color: var(--neon-bright); }
+.pf .ficha h2 { margin: 8px 0 16px; font-size: var(--d4); font-stretch: 78%; line-height: .9; }
+.ficha-desc { font-size: var(--f3); line-height: 1.5; }
+.ficha-acoes { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 22px; }
+.ficha-passa { display: flex; align-items: center; gap: 16px; }
+.ficha-passa button { display: grid; place-items: center; width: 54px; height: 48px; color: var(--tinta); background: var(--noite-3); border-radius: var(--r4) var(--r2) var(--r2) var(--r4); transition: opacity .2s, background .2s, transform .35s var(--ease); }
+.ficha-passa button:last-child { border-radius: var(--r2) var(--r4) var(--r4) var(--r2); }
+.ficha-passa button:active { transform: scale(.94); }
+.ficha-passa button:disabled { opacity: .3; cursor: default; }
+.ficha-passa svg { width: 20px; fill: currentColor; }
+.ficha-pontos { display: flex; gap: 3px; }
+.ficha-pontos i { width: 13px; height: 7px; background: var(--veu-2); border-radius: var(--r1); transition: width .3s var(--ease), background .3s; }
+.ficha-pontos .is-aqui { width: 28px; background: var(--neon); }
+@media (hover: hover) { .ficha-passa button:not(:disabled):hover { background: var(--noite-4); } }
+
+@media (max-width: 899px) and (min-height: 521px) {
+  .cena { --alto: min(calc(var(--svh) * 72), 168vw); }
+  .pf .nome { inset: calc(max(12px, env(safe-area-inset-top)) + 74px) 0 auto; display: block; padding: 0 16px; font-size: min(37vw, calc(var(--svh) * 18.5)); text-align: center; line-height: .79; }
+  .nome span { display: block; text-align: center; }
+  .pf .igor { bottom: calc(var(--svh) * -5); }
+  .tela { border-radius: var(--r3); }
+  .chao { inset: 56% 0 0; background: linear-gradient(transparent, rgb(var(--n) / .8) 44%, var(--noite) 78%); }
+  .abre { display: block; }
+  .abre::before { inset: -70px 0 -60px; background: linear-gradient(transparent, rgb(var(--n) / .82) 74px, var(--noite) 60%); }
+  .abre-frase { max-width: 22ch; font-size: clamp(25px, 7.2vw, 34px); }
+  .pf .abre-quem { margin-top: 8px; font-size: var(--f2); line-height: 1.4; }
+  .abre-acoes { margin-top: 18px; }
+  .abre-acoes .pedra { flex: 1 1 auto; }
+  .pf .abre-acoes .pedra { font-size: var(--f2); }
+  .abre-acoes { gap: 8px; }
+  .abre-acoes .pedra-texto { padding: 0 9px 0 11px; }
+  .abre-acoes .pedra-ponta { width: 34px; }
+  .abre-acoes .pedra-leve .pedra-ponta { display: none; }
+  .abre-acoes .pedra-leve .pedra-texto { border-radius: var(--r4); }
+  .ficha { left: 20px; right: 20px; top: auto; bottom: 18px; width: auto; transform: translateY(24px); }
+  .is-ficha .ficha { transform: none; }
+  .ficha-tipo { font-size: var(--f2); }
+  .pf .ficha h2 { margin: 2px 0 8px; font-size: clamp(34px, 10.5vw, 48px); }
+  .ficha-desc { display: -webkit-box; min-height: 4.2em; font-size: var(--f2); line-height: 1.4; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
+  .ficha-acoes { margin: 14px 0 12px; }
+  .pf .ficha-acoes .pedra { flex: 1; min-height: 48px; font-size: var(--f2); }
+  .ficha-acoes .pedra-texto { padding: 0 8px; }
+  .ficha-acoes .pedra-ponta { width: 42px; }
+  .ficha-passa { justify-content: space-between; }
+  .ficha-passa button { height: 44px; }
+}
+@media (max-width: 899px) and (max-height: 620px) and (orientation: portrait) {
+  .abre-quem { display: none; }
+  .ficha-desc { min-height: 0; -webkit-line-clamp: 2; }
+}
+/* Celular deitado: a cena do computador, em miniatura. */
+@media (max-height: 520px) {
+  .cena { --alto: calc(var(--svh) * 96); min-height: 0; }
+  .pf .nome { inset: 78px 0 auto; gap: calc(var(--alto) * .32); font-size: min(15vw, calc(var(--svh) * 36)); }
+  .abre { bottom: 14px; }
+  .abre-frase { font-size: var(--d1); }
+  .abre-quem { display: none; }
+  .pf :is(.abre-acoes, .ficha-acoes) .pedra { min-height: 44px; font-size: var(--f2); }
+  :is(.abre-acoes, .ficha-acoes) .pedra-texto { padding: 0 13px; }
+  :is(.abre-acoes, .ficha-acoes) .pedra-ponta { width: 38px; }
+  .ficha { top: calc(50% + 34px); width: 37vw; }
+  .ficha-tipo, .ficha-desc { font-size: var(--f1); line-height: 1.4; }
+  .pf .ficha h2 { margin: 2px 0 6px; font-size: var(--d2); }
+  .ficha-desc { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+  .ficha-acoes { margin: 12px 0 8px; }
+  .ficha-passa button { height: 44px; }
+}
+@media (max-width: 389px) {
+  .topo { gap: 1px; padding: 6px; }
+  .topo .badge.badge-logo { padding-left: 6px; padding-right: 2px; }
+  .topo .badge-logo .lg { width: 102px; }
+  .topo .idioma { min-width: 35px; }
+  .topo-pedir { gap: 4px; padding: 0 8px 0 6px; font-size: var(--f1); }
+  .topo-pedir svg { width: 17px; height: 17px; }
+  .topo-menu { width: 40px; }
+  .topo-menu i { left: 10px; }
+  .abre-acoes { gap: 8px; }
+  .pf :is(.abre-acoes, .ficha-acoes) .pedra { font-size: var(--f1); }
+  .abre-acoes .pedra-texto { padding: 0 8px; }
+  .abre-acoes .pedra-ponta { width: 30px; }
+  .ficha-acoes .pedra-ponta { width: 34px; }
+}
+/* 320 px: tudo encolhe um pouco para o ícone caber sem empurrar o menu para fora. */
+@media (max-width: 345px) {
+  .topo .badge-logo .lg { width: 90px; }
+  .topo .idioma { min-width: 31px; }
+  .topo .topo-pedir { gap: 3px; padding: 0 6px 0 4px; }
+  .topo .topo-pedir svg { width: 15px; height: 15px; }
+  .topo .topo-menu { width: 36px; }
+  .topo .topo-menu i { left: 8px; }
+}

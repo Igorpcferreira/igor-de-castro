@@ -8,7 +8,7 @@ export const profile = {
   role: "Mid-Level Full Stack Developer",
   location: "Goiânia, Brazil · hybrid or remote",
   summary:
-    "Over four years in technology, building software since 2022. Today at Minsait, an Indra Group company, I work on large enterprise systems for the public sector with Java, Spring Boot, Quarkus, Angular and Vue. Outside of it, I co-founded Kyber, a website and AI studio, and I maintain my own products with a focus on privacy, performance and testing.",
+    "I co-founded Kyber: custom websites and AI automations. At Minsait, an Indra Group company, I build large enterprise systems for the public sector with Java, Spring Boot, Quarkus, Angular and Vue.",
   resumes: [
     { label: "Resume (EN)", href: pt.profile.resumes[1].href },
     { label: "Resume (PT)", href: pt.profile.resumes[0].href },
@@ -129,17 +129,19 @@ const obras: Record<string, Partial<Work>> = {
 };
 export const works: Work[] = pt.works.map((w) => traduz(w, obras[w.slug], w.slug));
 export const orbit = pt.orbit.map((o) => works.find((w) => w.slug === o.slug)!);
+export const TONS = pt.TONS;
+export const vitrine = pt.vitrine.map((o) => works.find((w) => w.slug === o.slug)!);
 
-export const workGroups = pt.workGroups.map((g) => ({ ...g, label: { reais: "Real businesses", releituras: "Reimagined brands", autorais: "Fictional brands" }[g.id] ?? g.label }));
+export const workGroups = pt.workGroups.map((g) => ({ ...g, label: { reais: "Real businesses", conceitos: "Concepts" }[g.id] ?? g.label }));
 
 export const tests = pt.tests;
-export const facts = ["years in technology", "live projects", "public sector systems", "automated tests in the open projects"].map((label, k) => ({ ...pt.facts[k], label }));
+export const numeros = { ...pt.numeros, sistemas: systems.map((s) => s.name) };
 
 const servicos: Record<string, Omit<Service, "id" | "example"> & { note: string }> = {
   landing: {
     name: "Landing page",
     line: "One page, one goal",
-    text: "For an ad, a launch or a campaign. People understand the offer, trust it and get in touch, without getting lost in a menu.",
+    text: "For an ad, a launch or a campaign. The offer, the proof and the contact button on a single page, with no menu to get lost in.",
     items: ["Copy and order designed for action", "Fast on mobile", "Straight to WhatsApp or a form", "Ready to measure your ads"],
     ask: "a landing page",
     note: "unofficial concept, in layers",

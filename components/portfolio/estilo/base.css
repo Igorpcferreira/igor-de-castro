@@ -1,0 +1,15 @@
+html.tem-trilho { scrollbar-width: none; }
+html.tem-trilho::-webkit-scrollbar { display: none; }
+
+.pf { position: relative; z-index: 1; }
+:where(.pf) :is(h1, h2, h3, h4, p, ul, ol, dl, dd, dt, fieldset) { margin: 0; padding: 0; }
+:where(.pf) :is(ul, ol) { list-style: none; }
+:where(.pf) a { color: inherit; text-decoration: none; }
+:where(.pf) button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:where(.pf) :is(img, video, canvas, svg) { display: block; max-width: 100%; }
+:where(.pf) h2 { font: 800 var(--d4)/.94 var(--titulo); font-stretch: 88%; letter-spacing: -.02em; color: var(--frente); text-wrap: balance; }
+:where(.pf) p { text-wrap: pretty; }
+.bloco { position: relative; width: min(1360px, 100%); margin: 0 auto; padding: var(--e5) var(--lado); }
+.cabeca { display: grid; gap: var(--e2) var(--e4); align-items: end; margin-bottom: var(--e4); }
+.cabeca p { max-width: 46ch; font-size: var(--f3); }
+@media (min-width: 900px) { .cabeca { grid-template-columns: 1.5fr 1fr; } }

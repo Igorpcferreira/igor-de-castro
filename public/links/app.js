@@ -6,27 +6,10 @@
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const cards = Array.from(document.querySelectorAll('.card'));
 
-  // Com a tela de carregamento na frente, a malha é montada numa folga do processador, sem disputar com ela.
+  // Os links vêm primeiro: a malha do fundo é montada numa folga do processador.
   const field = () => window.mountField && window.mountField(document.querySelector('.field'));
-  if (!document.documentElement.classList.contains('ab-espera')) field();
-  else if (window.requestIdleCallback) requestIdleCallback(field, { timeout: 1200 });
-  else setTimeout(field, 600);
-
-  // Abertura: só começa quando as imagens da primeira tela já estão decodificadas (foto, cérebro e as
-  // primeiras capas), para nada carregar no meio do movimento. Espera no máximo 1,2 s.
-  const html = document.documentElement;
-  const go = () => requestAnimationFrame(() => requestAnimationFrame(() => html.classList.remove('is-wait')));
-  if (html.classList.contains('is-wait')) {
-    const imgs = Array.from(document.querySelectorAll('.ia-person img, .ia-brain img, .mosaic-col .tile:nth-child(-n+3) img'));
-    const ready = Promise.all(imgs.map(img => (img.decode ? img.decode() : Promise.resolve()).catch(() => {})));
-    Promise.race([ready, new Promise(r => setTimeout(r, 1200))]).then(go);
-  }
-
-  // Depois da entrada, o cartão passa a obedecer à inclinação.
-  cards.forEach(card => {
-    card.addEventListener('animationend', e => { if (e.target === card) card.classList.add('is-in'); });
-  });
-  if (reduced) cards.forEach(card => card.classList.add('is-in'));
+  if (window.requestIdleCallback) requestIdleCallback(field, { timeout: 1200 });
+  else setTimeout(field, 200);
 
   // Mosaico: duplica cada coluna para o loop não ter emenda.
   const mosaic = document.querySelector('.mosaic');
@@ -42,10 +25,6 @@
     const card = mosaic.closest('.card');
     const cols = Array.from(mosaic.querySelectorAll('.mosaic-col'));
     const place = () => {
-      // A abertura mexe no cartão e no mosaico (giro, escala, deslize): mede como se já tivesse acabado.
-      const intro = card.getAnimations().concat(mosaic.getAnimations());
-      const saved = intro.map(a => a.currentTime);
-      intro.forEach(a => { a.currentTime = a.effect.getComputedTiming().endTime; });
       cols.forEach(col => { col.style.animation = 'none'; col.style.animationDelay = ''; });
       const top = card.getBoundingClientRect().top + card.offsetHeight * .07;
       cols.forEach(col => {
@@ -62,7 +41,6 @@
         col.dataset.delay = (-p * dur).toFixed(2) + 's';
       });
       cols.forEach(col => { col.style.animation = ''; col.style.animationDelay = col.dataset.delay; });
-      intro.forEach((a, k) => { a.currentTime = saved[k]; });
     };
     place();
     // No toque, só refaz quando a largura muda: a barra do navegador muda a altura e reiniciaria o mosaico.

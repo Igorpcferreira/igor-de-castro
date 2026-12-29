@@ -9,7 +9,9 @@ const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
 });
 
+// Só aparece em linhas pequenas lá embaixo: não disputa a primeira tela com a foto e os títulos.
 const jetBrainsMono = JetBrains_Mono({
+  preload: false,
   variable: "--font-jetbrains-mono",
   subsets: ["latin"],
 });

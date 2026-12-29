@@ -5,6 +5,7 @@ import Carreira, { type Etapa } from "@/components/portfolio/Carreira";
 import Field from "@/components/portfolio/Field";
 import Galeria from "@/components/portfolio/Galeria";
 import Palco from "@/components/portfolio/Palco";
+import { Abre, Cabeca, Conta, Degrau, Fiada, Pontos } from "@/components/portfolio/pecas";
 import Pedido from "@/components/portfolio/Pedido";
 import Pedra from "@/components/portfolio/Pedra";
 import Testes from "@/components/portfolio/Testes";
@@ -12,6 +13,7 @@ import Topbar from "@/components/portfolio/Topbar";
 import Trilho from "@/components/portfolio/Trilho";
 import VideoPlayer from "@/components/portfolio/VideoPlayer";
 import { conteudo } from "@/data/conteudo";
+import { PUBLICO } from "@/data/publico";
 import { links, SITE_URL, waLink, type Job } from "@/data/portfolio";
 import { textos, type Idioma } from "@/data/textos";
 import "./portfolio.css";
@@ -19,7 +21,7 @@ import "./portfolio.css";
 // Arte opcional (reference/portfolio/CODEX.md): entra sozinha quando o arquivo existe na hora do build.
 const arte = (arquivo: string) => {
   const caminho = `/portfolio/arte/${arquivo}`;
-  return existsSync(join(process.cwd(), "public", caminho)) ? caminho : null;
+  return existsSync(join(PUBLICO, caminho)) ? caminho : null;
 };
 const og = arte("og-portfolio.jpg") ?? "/og-image.jpg";
 
@@ -34,15 +36,16 @@ export const metadados = (idioma: Idioma): Metadata => {
   };
 };
 
-// A tela de carregamento e a logo são as da página inicial, lidas de lá na hora do build: mudou lá, muda aqui.
-const inicial = readFileSync(join(process.cwd(), "public/index.html"), "utf8");
+// A logo e as bandeiras são as da página inicial, lidas de lá na hora do build: mudou lá, muda aqui.
+// A tela de carregamento é só do portfólio (abertura.html): a página inicial abre direto (Igor, 29/12/2026).
+const inicial = readFileSync(join(PUBLICO, "index.html"), "utf8");
 const recorta = (de: string, ate: string) => {
   const a = inicial.indexOf(de);
   const b = inicial.indexOf(ate, a);
   if (a < 0 || b < 0) throw new Error(`public/index.html mudou: não achei ${de}`);
   return inicial.slice(a + de.length, b);
 };
-const abertura = recorta('<div class="ab" aria-hidden="true">', '<div class="page">').replace(/<\/div>\s*$/, "");
+const abertura = readFileSync(join(process.cwd(), "components/portfolio/abertura.html"), "utf8");
 const logo = `${recorta('<span class="lg">', "</svg>")}</svg>`;
 const bandeiras = recorta('<span class="bandeiras" aria-hidden="true">', "</span>");
 // Quem só trocou de idioma não vê a tela de carregamento de novo.
@@ -51,7 +54,7 @@ const espera =
 
 const fora = { target: "_blank", rel: "noopener" };
 
-function Emprego({ job, children }: { job: Job; children?: React.ReactNode }) {
+function Emprego({ job, fiz, children }: { job: Job; fiz?: string; children?: React.ReactNode }) {
   return (
     <>
       <h3>{job.company}</h3>
@@ -64,11 +67,13 @@ function Emprego({ job, children }: { job: Job; children?: React.ReactNode }) {
           </li>
         ))}
       </ul>
-      <ul className="pontos">
-        {job.points.map((point) => (
-          <li key={point}>{point}</li>
-        ))}
-      </ul>
+      {fiz ? (
+        <Abre titulo={fiz}>
+          <Pontos itens={job.points} />
+        </Abre>
+      ) : (
+        <Pontos itens={job.points} />
+      )}
       {children}
       {job.stack.length > 0 && <p className="pilha">{job.stack.join(" · ")}</p>}
     </>
@@ -77,7 +82,7 @@ function Emprego({ job, children }: { job: Job; children?: React.ReactNode }) {
 
 export default function Pagina({ idioma }: { idioma: Idioma }) {
   const t = textos[idioma];
-  const { courses, education, experience, facts, faq, languages, orbit, products, profile, services, skills, steps, systems, tests, workGroups, works } = conteudo(idioma);
+  const { courses, education, experience, faq, languages, numeros, orbit, products, profile, services, skills, steps, systems, tests, vitrine, workGroups, works } = conteudo(idioma);
   const personJsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -94,14 +99,14 @@ export default function Pagina({ idioma }: { idioma: Idioma }) {
 
   const emprego = (nome: string) => experience.find((job) => job.company.startsWith(nome))!;
   const etapas: Etapa[] = [
-    { id: "kyber", ano: "2026", nome: "Kyber", conteudo: <Emprego job={emprego("Kyber")} /> },
+    { id: "kyber", curto: "Kyber", nome: "Kyber", conteudo: <Emprego job={emprego("Kyber")} /> },
     {
       id: "minsait",
-      ano: "2025",
+      curto: "Minsait",
       nome: t.abre.empresa,
       conteudo: (
         <Emprego job={emprego("Minsait")}>
-          <h4>{t.exp.sistemas}</h4>
+          <Abre titulo={t.exp.sistemas}>
           <ul className="sistemas">
             {systems.map((s) => (
               <li key={s.name}>
@@ -116,14 +121,15 @@ export default function Pagina({ idioma }: { idioma: Idioma }) {
               </li>
             ))}
           </ul>
+          </Abre>
         </Emprego>
       ),
     },
-    { id: "docnix", ano: "2022", nome: "DocNix", conteudo: <Emprego job={emprego("DocNix")} /> },
-    { id: "jaime-camara", ano: "2022", nome: "Fundação Jaime Câmara", conteudo: <Emprego job={emprego("Fundação")} /> },
+    { id: "docnix", curto: "DocNix", nome: "DocNix", conteudo: <Emprego job={emprego("DocNix")} fiz={t.exp.fiz} /> },
+    { id: "jaime-camara", curto: "Jaime Câmara", nome: "Fundação Jaime Câmara", conteudo: <Emprego job={emprego("Fundação")} fiz={t.exp.fiz} /> },
     {
       id: "formacao",
-      ano: "2021",
+      curto: "PUC Goiás",
       nome: t.exp.curso,
       conteudo: (
         <>
@@ -131,11 +137,7 @@ export default function Pagina({ idioma }: { idioma: Idioma }) {
           <p className="etapa-onde">
             {education.school} · {education.period}
           </p>
-          <ul className="pontos">
-            {education.points.map((point) => (
-              <li key={point}>{point}</li>
-            ))}
-          </ul>
+          <Pontos itens={education.points} />
         </>
       ),
     },
@@ -143,6 +145,7 @@ export default function Pagina({ idioma }: { idioma: Idioma }) {
 
   return (
     <>
+      <link rel="stylesheet" href="/links/topo.css" precedence="default" />
       <link rel="stylesheet" href="/links/abertura.css" precedence="default" />
       <script dangerouslySetInnerHTML={{ __html: espera }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
@@ -165,10 +168,10 @@ export default function Pagina({ idioma }: { idioma: Idioma }) {
               {t.abre.fim}
             </p>
             <div className="abre-acoes">
-              <Pedra cor="verde" href="#contato">
+              <Pedra peso="forte" ponta="zap" href="#contato">
                 {t.pedirOrcamento}
               </Pedra>
-              <Pedra cor="musgo" ponta="baixa" href="#experiencia">
+              <Pedra peso="leve" ponta="baixa" href="#experiencia">
                 {t.abre.experiencia}
               </Pedra>
             </div>
@@ -177,11 +180,21 @@ export default function Pagina({ idioma }: { idioma: Idioma }) {
           <div className="noite">
             <Field />
 
-            <section id="servicos" className="bloco" data-capitulo={t.secoes.servicos} aria-labelledby="t-servicos">
-              <div className="cabeca">
-                <h2 id="t-servicos">{t.servicos.titulo}</h2>
-                <p>{t.servicos.texto}</p>
+            <section id="numeros" className="bloco" data-capitulo={t.numeros.secao} aria-labelledby="t-numeros">
+              <Cabeca id="t-numeros" titulo={t.numeros.titulo} />
+              <div className="muro">
+                <Conta grande valor={`+${numeros.projetos}`} rotulo={t.numeros.projetos(vitrine.length)} pedras={numeros.projetos} acesas={vitrine.length} />
+                <div className="muro-lado">
+                  <Conta valor={`+${numeros.anos.length}`} rotulo={t.numeros.anos} pedras={numeros.anos.length} nomes={numeros.anos} />
+                  <Conta valor={String(numeros.sistemas.length)} rotulo={t.numeros.sistemas} pedras={numeros.sistemas.length} nomes={numeros.sistemas} />
+                </div>
               </div>
+            </section>
+
+            <section id="servicos" className="bloco" data-capitulo={t.secoes.servicos} aria-labelledby="t-servicos">
+              <Cabeca id="t-servicos" titulo={t.servicos.titulo}>
+                {t.servicos.texto}
+              </Cabeca>
               <div className="servicos">
                 {services.map((service, k) => {
                   const obra = works.find((w) => w.slug === service.example.slug);
@@ -192,21 +205,13 @@ export default function Pagina({ idioma }: { idioma: Idioma }) {
                       <summary>
                         <span className="servico-nome">{service.name}</span>
                         <span className="servico-linha">{service.line}</span>
-                        <span className="degrau" aria-hidden="true">
-                          <i />
-                          <i />
-                          <i />
-                        </span>
+                        <Degrau />
                       </summary>
                       <div className="servico-corpo">
                         <div>
                           <p className="servico-texto">{service.text}</p>
-                          <ul>
-                            {service.items.map((item) => (
-                              <li key={item}>{item}</li>
-                            ))}
-                          </ul>
-                          <Pedra cor="verde" ponta="fora" href={waLink(t.servicos.zap(service.ask))} {...fora}>
+                          <Pontos itens={service.items} />
+                          <Pedra peso="forte" ponta="zap" href={waLink(t.servicos.zap(service.ask))} {...fora}>
                             {t.pedirOrcamento}
                           </Pedra>
                         </div>
@@ -232,36 +237,40 @@ export default function Pagina({ idioma }: { idioma: Idioma }) {
             </section>
 
             <section id="projetos" className="bloco" data-capitulo={t.secoes.projetos} aria-labelledby="t-projetos">
-              <div className="cabeca">
-                <h2 id="t-projetos">{t.projetos.titulo(works.length)}</h2>
-                <p>{t.projetos.texto}</p>
-              </div>
-              <Galeria idioma={idioma} works={works} groups={workGroups} />
+              <Cabeca id="t-projetos" titulo={t.projetos.titulo}>
+                {t.projetos.texto}
+              </Cabeca>
+              <Galeria idioma={idioma} works={vitrine} groups={workGroups} />
             </section>
           </div>
 
-          <section id="experiencia" className="marmore" data-capitulo={t.secoes.experiencia} aria-labelledby="t-experiencia">
+          <section id="experiencia" className="marmore tema-marmore" data-capitulo={t.secoes.experiencia} aria-labelledby="t-experiencia">
             <div className="bloco">
               <div className="exp-topo">
                 <div>
-                  <h2 id="t-experiencia">{t.exp.titulo}</h2>
+                  <h2 id="t-experiencia" className="virada">
+                    {t.exp.titulo.map((frase) => (
+                      <span key={frase}>{frase} </span>
+                    ))}
+                  </h2>
                   <p className="exp-lead">{profile.summary}</p>
                   <div className="exp-acoes">
                     {profile.resumes.map((resume, k) => (
-                      <Pedra key={resume.href} cor={k ? "marmore" : "noite"} ponta="baixa" href={resume.href} download>
+                      <Pedra key={resume.href} peso={k ? "leve" : "forte"} ponta="baixa" href={resume.href} download>
                         {resume.label}
                       </Pedra>
                     ))}
                     {links
                       .filter((link) => link.id !== "email")
                       .map((link) => (
-                        <Pedra key={link.id} cor="marmore" ponta="fora" href={link.href} {...fora}>
+                        <Pedra key={link.id} peso="leve" ponta="fora" href={link.href} {...fora}>
                           {link.label}
                         </Pedra>
                       ))}
                   </div>
                 </div>
-                <img
+                <div className="exp-retrato">
+                  <img
                   className="exp-foto"
                   src="/portfolio/igor/pensando-1200.webp?v=20261221"
                   srcSet="/portfolio/igor/pensando-760.webp?v=20261221 555w, /portfolio/igor/pensando-1200.webp?v=20261221 877w"
@@ -271,17 +280,11 @@ export default function Pagina({ idioma }: { idioma: Idioma }) {
                   height={1200}
                   loading="lazy"
                   decoding="async"
-                />
+                  />
+                  <Fiada pedras={[3, 5, 4]} />
+                </div>
+                <Fiada pedras={[4, 3, 5, 3, 4, 6, 3]} acesa={4} />
               </div>
-              <dl className="numeros">
-                {facts.map((fact) => (
-                  <div key={fact.label}>
-                    <dt>{fact.label}</dt>
-                    <dd>{fact.value}</dd>
-                  </div>
-                ))}
-              </dl>
-
               <Carreira etapas={etapas} legenda={t.exp.castro} />
 
               <div id="competencias" className="sabe">
@@ -308,10 +311,9 @@ export default function Pagina({ idioma }: { idioma: Idioma }) {
           </section>
 
           <section id="codigo" className="bloco codigo" data-capitulo={t.secoes.codigo} aria-labelledby="t-codigo">
-            <div className="cabeca">
-              <h2 id="t-codigo">{t.codigo.titulo(tests)}</h2>
-              <p>{t.codigo.texto}</p>
-            </div>
+            <Cabeca id="t-codigo" titulo={t.codigo.titulo(tests)}>
+              {t.codigo.texto}
+            </Cabeca>
             <Testes total={tests} rotulo={t.codigo.pontos(tests)} />
             <div className="produtos">
               {products.map((product) => (
@@ -348,9 +350,7 @@ export default function Pagina({ idioma }: { idioma: Idioma }) {
           </section>
 
           <section id="como-funciona" className="bloco" data-capitulo={t.secoes.como} aria-labelledby="t-como">
-            <div className="cabeca">
-              <h2 id="t-como">{t.como}</h2>
-            </div>
+            <Cabeca id="t-como" titulo={t.como} />
             <ol className="degraus">
               {steps.map((step) => (
                 <li key={step.title}>
@@ -361,22 +361,14 @@ export default function Pagina({ idioma }: { idioma: Idioma }) {
             </ol>
             <div className="duvidas">
               {faq.map((item) => (
-                <details key={item.q}>
-                  <summary>
-                    {item.q}
-                    <span className="degrau" aria-hidden="true">
-                          <i />
-                          <i />
-                          <i />
-                        </span>
-                  </summary>
+                <Abre key={item.q} titulo={item.q}>
                   <p>{item.a}</p>
-                </details>
+                </Abre>
               ))}
             </div>
           </section>
 
-          <section id="contato" className="contato" data-capitulo={t.secoes.contato} aria-labelledby="t-contato">
+          <section id="contato" className="contato tema-neon" data-capitulo={t.secoes.contato} aria-labelledby="t-contato">
             <div className="bloco">
               <Pedido idioma={idioma} services={services}>
                 <h2 id="t-contato">{t.pedido.titulo}</h2>

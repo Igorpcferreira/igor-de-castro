@@ -4,7 +4,8 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 
 export interface Etapa {
   id: string;
-  ano: string;
+  /** Nome curto, escrito na muralha. */
+  curto: string;
   nome: string;
   conteudo: ReactNode;
 }
@@ -55,14 +56,14 @@ export default function Carreira({ etapas, legenda }: { etapas: Etapa[]; legenda
       }
     }
     return (
-      <a key={etapas[k].id} href={`#${etapas[k].id}`} tabIndex={-1} className={k === ativa ? "muralha is-ativa" : "muralha"}>
+      <g key={etapas[k].id} onClick={() => document.getElementById(etapas[k].id)?.scrollIntoView({ behavior: "smooth" })} className={k === ativa ? "muralha is-ativa" : "muralha"}>
         <path className="muralha-lado" d={`M${220 - rx} ${topo}v${ALTO}a${rx} ${ry} 0 0 0 ${rx * 2} 0v${-ALTO}`} />
         <path className="muralha-junta" d={juntas} />
         <ellipse className="muralha-topo" cx="220" cy={topo} rx={rx} ry={ry} />
         <text x="220" y={topo + ry + ALTO / 2 + 6}>
-          {etapas[k].ano}
+          {etapas[k].curto}
         </text>
-      </a>
+      </g>
     );
   };
 
