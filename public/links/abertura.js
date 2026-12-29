@@ -47,7 +47,7 @@
   let prontos = 0;
   const total = promessas.length;
   promessas.forEach((p) => p.then(() => { prontos++; }));
-  setTimeout(() => { prontos = total; }, 5000);
+  setTimeout(() => { prontos = total; }, 3500); // internet lenta: abre com o que já chegou, o resto entra depois
 
   const pula = () => { min = 1; };
   ['pointerdown', 'keydown'].forEach((e) => addEventListener(e, pula, { passive: true }));

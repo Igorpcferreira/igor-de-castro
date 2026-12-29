@@ -28,7 +28,8 @@ function Seta({ volta = false }: { volta?: boolean }) {
 }
 
 // O navegador escolhe o tamanho pela tela e pela densidade dela.
-const fundo = (nome: string, larguras: number[]) => larguras.map((l) => `/portfolio/arte/${nome}-${l}.webp ${l}w`).join(", ");
+const fundo = (nome: string, larguras: number[], tipo = "avif") => larguras.map((l) => `/portfolio/arte/${nome}-${l}.${tipo} ${l}w`).join(", ");
+const EM_PE = "(max-width: 899px) and (min-height: 521px)";
 
 export default function Palco({ idioma, telas, children }: { idioma: Idioma; telas: Work[]; children: ReactNode }) {
   const secao = useRef<HTMLElement>(null);
@@ -383,8 +384,10 @@ export default function Palco({ idioma, telas, children }: { idioma: Idioma; tel
     <section ref={secao} id="inicio" className="palco" data-capitulo={t.secoes.inicio} style={{ "--telas": n } as CSSProperties}>
       <div ref={cena} className="cena">
         <picture className="fundo">
-          <source media="(max-width: 899px) and (min-height: 521px)" srcSet={fundo("fundo-hero-cel", [1080, 1440, 2160])} sizes="max(100vw, 56.3vh)" width={2160} height={3840} />
-          <img data-ab="" src="/portfolio/arte/fundo-hero-1920.webp" srcSet={fundo("fundo-hero", [1920, 2560, 3840])} sizes="max(100vw, 177.8vh)" alt="" width={3840} height={2160} decoding="async" draggable={false} />
+          <source type="image/avif" media={EM_PE} srcSet={fundo("fundo-hero-cel", [1080, 1440, 2160])} sizes="max(100vw, 56.3vh)" width={2160} height={3840} />
+          <source media={EM_PE} srcSet={fundo("fundo-hero-cel", [1080, 1440, 2160], "webp")} sizes="max(100vw, 56.3vh)" width={2160} height={3840} />
+          <source type="image/avif" srcSet={fundo("fundo-hero", [1920, 2560, 3840])} sizes="max(100vw, 177.8vh)" />
+          <img data-ab="" src="/portfolio/arte/fundo-hero-1920.webp" srcSet={fundo("fundo-hero", [1920, 2560, 3840], "webp")} sizes="max(100vw, 177.8vh)" alt="" width={3840} height={2160} decoding="async" draggable={false} />
         </picture>
         <h1 className="nome">
           <span className="nome-a">Igor de</span> <span className="nome-b">Castro</span>
@@ -400,7 +403,8 @@ export default function Palco({ idioma, telas, children }: { idioma: Idioma; tel
             data-text={tela.text}
             aria-label={t.abre.ver(tela.name, t.tipos[tela.kind])}
           >
-            <img data-ab="" src={`/portfolio/projects/${tela.slug}.webp`} alt="" width={960} height={600} decoding="async" fetchPriority="low" draggable={false} />
+            {/* Sem data-ab: a tela de carregamento espera só o Igor e o fundo; as telas chegam girando. */}
+            <img src={`/portfolio/projects/${tela.slug}.webp`} alt="" width={960} height={600} decoding="async" fetchPriority="low" draggable={false} />
             {tela.clip && <video data-src={tela.clip} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} />}
           </button>
         ))}
