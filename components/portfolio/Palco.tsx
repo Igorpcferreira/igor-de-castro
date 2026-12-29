@@ -242,7 +242,13 @@ export default function Palco({ idioma, telas, children }: { idioma: Idioma; tel
     igor
       .decode()
       .catch(() => {})
-      .then(() => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(prepara, 60))));
+      .then(() => {
+        botoes.forEach((c) => {
+          const img = c.querySelector("img")!;
+          img.src = img.dataset.src!;
+        });
+        requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(prepara, 60)));
+      });
     const perdeu = (ev: Event) => {
       ev.preventDefault();
       motor = null;
@@ -403,8 +409,8 @@ export default function Palco({ idioma, telas, children }: { idioma: Idioma; tel
             data-text={tela.text}
             aria-label={t.abre.ver(tela.name, t.tipos[tela.kind])}
           >
-            {/* Sem data-ab: a tela de carregamento espera só o Igor e o fundo; as telas chegam girando. */}
-            <img src={`/portfolio/projects/${tela.slug}.webp`} alt="" width={960} height={600} decoding="async" fetchPriority="low" draggable={false} />
+            {/* O endereço vai em data-src: a tela só começa a baixar quando a foto do Igor já chegou (efeito acima). */}
+            <img data-src={`/portfolio/projects/${tela.slug}.webp`} alt="" width={960} height={600} decoding="async" draggable={false} />
             {tela.clip && <video data-src={tela.clip} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} />}
           </button>
         ))}
