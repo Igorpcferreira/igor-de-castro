@@ -9,7 +9,7 @@ const SECTIONS = ["servicos", "projetos", "experiencia", "codigo", "contato"] as
 
 // Topo do /portfolio, sempre à vista. A logo é o destino do voo da tela de carregamento (abertura.js procura
 // .badge-logo .lg), por isso as classes são as mesmas da página inicial.
-export default function Topbar({ idioma, logo, bandeiras }: { idioma: Idioma; logo: string; bandeiras: string }) {
+export default function Topbar({ idioma, zap, logo, bandeiras }: { idioma: Idioma; zap: string; logo: string; bandeiras: string }) {
   const t = textos[idioma];
   const [active, setActive] = useState("");
   const [open, setOpen] = useState(false);
@@ -64,7 +64,7 @@ export default function Topbar({ idioma, logo, bandeiras }: { idioma: Idioma; lo
         ))}
       </nav>
       <SeletorIdioma idioma={idioma} secao={active} bandeiras={bandeiras} />
-      <a className="topo-pedir" href="#contato" onClick={close}>
+      <a className="topo-pedir" href={zap} target="_blank" rel="noopener" onClick={close}>
         <Icone ponta="zap" />
         {t.topo.pedir}
       </a>

@@ -82,6 +82,8 @@ function Emprego({ job, fiz, children }: { job: Job; fiz?: string; children?: Re
 
 export default function Pagina({ idioma }: { idioma: Idioma }) {
   const t = textos[idioma];
+  // Topo e abertura abrem a conversa direto (Igor, 29/12/2026); quem quer detalhar o pedido usa a seção de contato.
+  const zap = waLink(`${t.pedido.oi}${t.pedido.geral}.`);
   const { courses, education, experience, faq, languages, numeros, orbit, products, profile, services, skills, steps, systems, tests, vitrine, workGroups, works } = conteudo(idioma);
   const personJsonLd = {
     "@context": "https://schema.org",
@@ -152,7 +154,7 @@ export default function Pagina({ idioma }: { idioma: Idioma }) {
       <div className="ab" aria-hidden="true" data-fica="" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: abertura }} />
 
       <div className="page pf">
-        <Topbar idioma={idioma} logo={logo} bandeiras={bandeiras} />
+        <Topbar idioma={idioma} zap={zap} logo={logo} bandeiras={bandeiras} />
 
         <main>
           <Palco idioma={idioma} telas={orbit}>
@@ -168,7 +170,7 @@ export default function Pagina({ idioma }: { idioma: Idioma }) {
               {t.abre.fim}
             </p>
             <div className="abre-acoes">
-              <Pedra peso="forte" ponta="zap" href="#contato">
+              <Pedra peso="forte" ponta="zap" href={zap} {...fora}>
                 {t.pedirOrcamento}
               </Pedra>
               <Pedra peso="leve" ponta="baixa" href="#experiencia">
