@@ -52,7 +52,7 @@ const pt = {
     zap: (pedido: string) => `Oi, Igor! Vi seu portfólio e quero um orçamento de ${pedido}.`,
   },
   projetos: {
-    titulo: "Os que eu abro primeiro",
+    titulo: (n: number) => `${n} projetos para abrir agora`,
     texto: "Negócios de verdade e conceitos meus, todos no ar. Toque para ver a gravação ou entrar no site. Conceito é estudo, sem vínculo com a marca.",
     filtrar: "Filtrar projetos",
     todos: "Todos",
@@ -159,7 +159,7 @@ const en: typeof pt = {
     zap: (pedido) => `Hi, Igor! I saw your portfolio and I'd like a quote for ${pedido}.`,
   },
   projetos: {
-    titulo: "The ones I open first",
+    titulo: (n) => `${n} projects to open right now`,
     texto: "Real businesses and my own concepts, all live. Tap to watch the recording or visit the site. A concept is a study, with no ties to the brand.",
     filtrar: "Filter projects",
     todos: "All",

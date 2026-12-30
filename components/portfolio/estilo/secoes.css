@@ -1,6 +1,9 @@
 /* ---------- Seções de noite ---------- */
 .noite { position: relative; background: var(--noite); }
 .campo { position: absolute; inset: 0; opacity: .5; pointer-events: none; }
+/* A pedra que viaja (Viagem.tsx): um canvas do tamanho da tela, atrás do conteúdo de todas as seções. */
+.viagem { display: none; position: fixed; top: 0; left: 0; width: 100vw; max-width: none; height: 100vh; height: 100lvh; pointer-events: none; }
+.com-viagem .viagem { display: block; }
 .field { position: sticky; top: 0; width: 100%; height: 100vh; }
 
 .servicos { border-top: 1px solid var(--fio); }
@@ -59,8 +62,30 @@
   .galeria-mais { display: grid; margin-top: 24px; }
 }
 
+/* ---------- Muralhas em cima do mármore e do contato ---------- */
+:is(.marmore, .contato) { --fiada: clamp(38px, 4.4vw, 66px); margin-top: calc(var(--fiada) * 2); }
+.muralha-topo-secao { position: absolute; left: 0; right: 0; bottom: 100%; display: grid; gap: var(--junta); padding-bottom: var(--junta); pointer-events: none; }
+.marmore .muralha-topo-secao { z-index: -1; } /* atrás da foto do Igor, que passa do topo da seção */
+.muralha-topo-secao > div { display: flex; gap: var(--junta); height: var(--fiada); }
+.muralha-topo-secao i { flex: var(--l) 1 0; min-width: 0; background: var(--fundo-pedra); border-radius: var(--r3); }
+.muralha-topo-secao .vazio { visibility: hidden; }
+.marmore .tom-0 { --fundo-pedra: var(--marmore-1); }
+.marmore .tom-1 { --fundo-pedra: var(--marmore-3); }
+.marmore .tom-2 { --fundo-pedra: var(--marmore-4); }
+.contato .tom-0 { --fundo-pedra: var(--neon); }
+.contato .tom-1 { --fundo-pedra: var(--neon-2); }
+.contato .tom-2 { --fundo-pedra: var(--neon-3); }
+@media (min-width: 900px) { .muralha-topo-secao .falta-pc { --fundo-pedra: var(--neon); } }
+@media (max-width: 899px) {
+  .muralha-topo-secao .falta-cel { --fundo-pedra: var(--neon); }
+  .muralha-topo-secao > div:first-child i:nth-child(n + 7), .muralha-topo-secao > div:last-child i:nth-child(n + 6) { display: none; }
+}
+/* O buraco, enquanto a pedra não chega. */
+.com-viagem .pf .is-falta { animation: none; }
+.com-viagem .pf .is-falta:not(.is-cheia) { background: transparent; box-shadow: inset 0 0 0 1.5px rgb(var(--a) / .28); }
+
 /* ---------- Mármore: experiência ---------- */
-.marmore { position: relative; z-index: 2; background: linear-gradient(176deg, var(--marmore-1), var(--marmore) 30%, var(--marmore-3)); border-radius: var(--r-secao); }
+.marmore { position: relative; z-index: 2; background: linear-gradient(176deg, var(--marmore-1), var(--marmore) 30%, var(--marmore-3)); border-radius: 0 0 var(--r-secao) var(--r-secao); }
 .marmore :is(h3, strong) { color: var(--frente); }
 .exp-topo { position: relative; margin-bottom: var(--e4); display: grid; gap: 0 clamp(24px, 5vw, 80px); }
 .pf .virada { font-size: calc(var(--d4) * .86); }
@@ -171,7 +196,7 @@
 .duvidas { margin-top: clamp(64px, 8vw, 120px); border-top: 1px solid var(--fio); }
 
 /* ---------- Contato ---------- */
-.contato { position: relative; overflow: clip; background: var(--fundo); border-radius: var(--r-secao); }
+.contato { position: relative; overflow-x: clip; background: var(--fundo); border-radius: 0 0 var(--r-secao) var(--r-secao); }
 .contato .bloco { padding-bottom: 0; }
 .pedido { display: grid; gap: 40px clamp(32px, 5vw, 80px); }
 .pedido-escolhas { display: grid; gap: 26px; align-content: start; }

@@ -5,12 +5,13 @@ import Carreira, { type Etapa } from "@/components/portfolio/Carreira";
 import Field from "@/components/portfolio/Field";
 import Galeria from "@/components/portfolio/Galeria";
 import Palco from "@/components/portfolio/Palco";
-import { Abre, Cabeca, Conta, Degrau, Fiada, Pontos } from "@/components/portfolio/pecas";
+import { Abre, Cabeca, Conta, Degrau, Fiada, Muralha, Pontos } from "@/components/portfolio/pecas";
 import Pedido from "@/components/portfolio/Pedido";
 import Pedra from "@/components/portfolio/Pedra";
 import Testes from "@/components/portfolio/Testes";
 import Topbar from "@/components/portfolio/Topbar";
 import Trilho from "@/components/portfolio/Trilho";
+import Viagem from "@/components/portfolio/Viagem";
 import VideoPlayer from "@/components/portfolio/VideoPlayer";
 import { conteudo } from "@/data/conteudo";
 import { PUBLICO } from "@/data/publico";
@@ -85,6 +86,8 @@ export default function Pagina({ idioma }: { idioma: Idioma }) {
   // Topo e abertura abrem a conversa direto (Igor, 29/12/2026); quem quer detalhar o pedido usa a seção de contato.
   const zap = waLink(`${t.pedido.oi}${t.pedido.geral}.`);
   const { courses, education, experience, faq, languages, numeros, orbit, products, profile, services, skills, steps, systems, tests, vitrine, workGroups, works } = conteudo(idioma);
+  // Quantos projetos diferentes a página mostra, somando a órbita e a galeria: é o número de pedras acesas no muro.
+  const naPagina = new Set([...orbit, ...vitrine].map((w) => w.slug)).size;
   const personJsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -181,11 +184,12 @@ export default function Pagina({ idioma }: { idioma: Idioma }) {
 
           <div className="noite">
             <Field />
+            <Viagem />
 
             <section id="numeros" className="bloco" data-capitulo={t.numeros.secao} aria-labelledby="t-numeros">
               <Cabeca id="t-numeros" titulo={t.numeros.titulo} />
               <div className="muro">
-                <Conta grande valor={`+${numeros.projetos}`} rotulo={t.numeros.projetos(vitrine.length)} pedras={numeros.projetos} acesas={vitrine.length} />
+                <Conta grande valor={`+${numeros.projetos}`} rotulo={t.numeros.projetos(naPagina)} pedras={numeros.projetos} acesas={naPagina} />
                 <div className="muro-lado">
                   <Conta valor={`+${numeros.anos.length}`} rotulo={t.numeros.anos} pedras={numeros.anos.length} nomes={numeros.anos} />
                   <Conta valor={String(numeros.sistemas.length)} rotulo={t.numeros.sistemas} pedras={numeros.sistemas.length} nomes={numeros.sistemas} />
@@ -239,7 +243,7 @@ export default function Pagina({ idioma }: { idioma: Idioma }) {
             </section>
 
             <section id="projetos" className="bloco" data-capitulo={t.secoes.projetos} aria-labelledby="t-projetos">
-              <Cabeca id="t-projetos" titulo={t.projetos.titulo}>
+              <Cabeca id="t-projetos" titulo={t.projetos.titulo(vitrine.length)}>
                 {t.projetos.texto}
               </Cabeca>
               <Galeria idioma={idioma} works={vitrine} groups={workGroups} />
@@ -247,6 +251,7 @@ export default function Pagina({ idioma }: { idioma: Idioma }) {
           </div>
 
           <section id="experiencia" className="marmore tema-marmore" data-capitulo={t.secoes.experiencia} aria-labelledby="t-experiencia">
+            <Muralha falta={{ pc: 9, cel: 4 }} />
             <div className="bloco">
               <div className="exp-topo">
                 <div>
@@ -371,6 +376,7 @@ export default function Pagina({ idioma }: { idioma: Idioma }) {
           </section>
 
           <section id="contato" className="contato tema-neon" data-capitulo={t.secoes.contato} aria-labelledby="t-contato">
+            <Muralha falta={{ pc: 8, cel: 4 }} />
             <div className="bloco">
               <Pedido idioma={idioma} services={services}>
                 <h2 id="t-contato">{t.pedido.titulo}</h2>

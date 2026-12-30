@@ -219,14 +219,15 @@ export const works: Work[] = [
   work("rico", { clip: "/portfolio/clipes/rico.mp4", name: "Rico", kind: "Conceito não oficial", area: "Finanças", href: "https://rico-conceito.pages.dev", text: "Um único cartão em 3D atravessa a página: corre na linha do logo, que se dobra e escreve o 6 e o 0, vira celular e termina como o botão de abrir a conta." }, "https://rico-conceito.pages.dev/midia/rolagem.mp4?v=20261216"),
   work("cinemark", { film: VIDEO + "cinemark/cinemark-filme-v1.mp4", clip: "/portfolio/clipes/cinemark.mp4", name: "Cinemark", kind: "Conceito não oficial", area: "Cinema", href: "https://cinemark-conceito.pages.dev", text: "A sala de cinema em 3D é o mapa de lugares: você escolhe a poltrona, reclina, senta e vê o trailer passando na tela dali, compara com outro lugar e sai com o ingresso." }, "https://cinemark-conceito.pages.dev/midia/rolagem.mp4?v=20261218"),
   work("fresta", { clip: "/portfolio/clipes/fresta.mp4", name: "Fresta", kind: "Conceito", area: "Estética", href: "https://fresta-conceito.pages.dev", text: "Clínica fictícia em 3D: você entra na sala, ajusta a luz, a manta e a porta, e sai com a mensagem do WhatsApp escrita. Plantas e objetos feitos com IA." }, "https://fresta-conceito.pages.dev/midia/rolagem.mp4?v=20261221"),
+  work("monster", { clip: "/portfolio/clipes/monster.mp4", name: "Monster Energy", kind: "Conceito não oficial", area: "Bebida", href: "https://monster-conceito.pages.dev", text: "Três garras rasgam a tela e a lata assume: mergulha numa onda verde, troca de sabor no toque e termina no gelo. Cenários feitos com IA." }, "v1"),
   work("casa-vesper", { clip: "/portfolio/clipes/casa-vesper-v2.mp4", name: "Casa Vésper", kind: "Conceito", area: "Imobiliário", href: "https://casa-vesper-conceito.pages.dev", text: "Uma casa fictícia para visitar andando: cada gesto leva ao próximo ambiente, você para e olha em volta, abre a maquete, vê a planta e entra pelo cômodo que escolher." }, "v2"),
   work("aura", { name: "Aura", kind: "Conceito", area: "Joalheria", href: "https://aura-joalheria-portfolio.vercel.app/", text: "Configurador 3D de anel com pedras e metais, em React e Three.js." }),
   work("lume", { name: "Lume", kind: "Conceito", area: "Beleza", href: "https://lume-portfolio.vercel.app", text: "Narrativa editorial em seis capítulos com seletor interativo de tons." }),
 ];
 
 // Telas da órbita na abertura: só os 5 mais fortes (pedido do Igor, 21/12/2026; com 6 ou mais elas se sobrepõem). Site novo
-// só entra no lugar de outro. A última da lista é a primeira a passar na frente; a rolagem começa pela primeira.
-const ORBIT = ["cinemark", "casa-vesper", "vila-nova", "rico", "fresta"];
+// só entra no lugar de outro: em 30/12/2026 a Monster tomou o da Fresta, que segue na galeria. A última da lista é a primeira a passar na frente; a rolagem começa pela primeira.
+const ORBIT = ["cinemark", "casa-vesper", "vila-nova", "rico", "monster"];
 export const orbit = ORBIT.map((slug) => works.find((item) => item.slug === slug)!);
 
 // A vitrine: só os melhores e todos os negócios de verdade. O resto da lista continua em `works`, para as provas dos serviços.
