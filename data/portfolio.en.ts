@@ -124,6 +124,7 @@ const obras: Record<string, Partial<Work>> = {
   rico: { area: "Finance", text: "A single 3D card crosses the page: it runs along the logo's line, which folds to write the 6 and the 0, turns into a phone and ends as the button to open an account." },
   fresta: { area: "Aesthetics", text: "A fictional clinic in 3D: enter a room, set the light, blanket and door, and leave with your WhatsApp message written. Plants and objects made with AI." },
   monster: { area: "Beverage", text: "Three claws rip the screen and the can takes over: it dives into a green wave, switches flavors with a tap and ends on ice. Scenery made with AI." },
+  nvidia: { area: "Technology", text: "The RTX 5090 in 3D travels down the whole page: it dives into a green liquid, turns into six, opens into parts and slots into the motherboard, and the site powers on. Scenery made with AI." },
   "casa-vesper": { area: "Real estate", text: "A fictional house you visit on foot: each gesture leads to the next room, you stop and look around, open the scale model, see the floor plan and enter through the room you choose." },
   aura: { area: "Jewelry", text: "A 3D ring configurator with stones and metals, in React and Three.js." },
   lume: { area: "Beauty", text: "An editorial story in six chapters with an interactive shade picker." },
