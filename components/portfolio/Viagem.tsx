@@ -58,6 +58,7 @@ function comeca(tela: HTMLCanvasElement, { monta, tracado }: typeof import("@/co
   const html = document.documentElement;
   const q = (s: string) => document.querySelector<HTMLElement>(s)!;
   const parado = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const toque = matchMedia("(hover: none)");
   const motor = monta(tela, innerWidth < 900 ? 110 : 170);
   if (!motor) return () => {};
   html.classList.add("com-viagem");
@@ -84,14 +85,20 @@ function comeca(tela: HTMLCanvasElement, { monta, tracado }: typeof import("@/co
 
   const mede = () => {
     const [num, ser, pro, mar, cod, com, con] = ["#numeros", "#servicos", "#projetos", "#experiencia", "#codigo", "#como-funciona", "#contato"].map((s) => caixa(q(s)));
-    const nova = [html.clientWidth, innerHeight, ...[num, ser, pro, mar, cod, com, con].map((c) => c.base)].join();
+    // No celular, a barra do navegador some e volta com a rolagem e muda a altura da janela. A medida da tela só muda com a
+    // largura (aparelho girado): refazer o canvas a cada barra faria a pedra pular e, no iPhone, piscar.
+    const largura = html.clientWidth, alto = toque.matches && largura === W ? H : tela.clientHeight;
+    const outraTela = largura !== W || alto !== H;
+    const nova = [largura, alto, ...[num, ser, pro, mar, cod, com, con].map((c) => c.base)].join();
     if (nova === medida) return;
     medida = nova;
-    W = html.clientWidth;
-    H = innerHeight;
+    W = largura;
+    H = alto;
     cel = W < 900;
-    dpr = Math.min(devicePixelRatio || 1, cel ? 1.25 : 1.5);
-    motor.tamanho(tela.clientWidth, tela.clientHeight, dpr);
+    if (outraTela) {
+      dpr = Math.min(devicePixelRatio || 1, cel ? 1.25 : 1.5);
+      motor.tamanho(tela.clientWidth, H, dpr);
+    }
 
     const falta = cel ? ".falta-cel" : ".falta-pc";
     const cheias = docas.map((d) => d.cheia);
@@ -209,7 +216,7 @@ function comeca(tela: HTMLCanvasElement, { monta, tracado }: typeof import("@/co
       if (++lentos > 24 && dpr > 0.7) {
         dpr *= 0.75;
         lentos = 0;
-        motor.tamanho(tela.clientWidth, tela.clientHeight, dpr);
+        motor.tamanho(tela.clientWidth, H, dpr);
       }
     } else lentos = Math.max(0, lentos - 0.5);
     antes = agora;
