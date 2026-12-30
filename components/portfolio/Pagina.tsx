@@ -15,7 +15,7 @@ import Viagem from "@/components/portfolio/Viagem";
 import VideoPlayer from "@/components/portfolio/VideoPlayer";
 import { conteudo } from "@/data/conteudo";
 import { PUBLICO } from "@/data/publico";
-import { links, SITE_URL, waLink, type Job } from "@/data/portfolio";
+import { capaDe, links, SITE_URL, waLink, type Job } from "@/data/portfolio";
 import { textos, type Idioma } from "@/data/textos";
 import "./portfolio.css";
 
@@ -230,7 +230,7 @@ export default function Pagina({ idioma }: { idioma: Idioma }) {
                           data-text={obra?.text ?? produto!.text}
                           aria-label={t.verVideoDe(nome)}
                         >
-                          <img src={produto?.image ?? `/portfolio/projects/${service.example.image ?? service.example.slug}.webp`} alt="" width={960} height={600} loading="lazy" decoding="async" />
+                          <img src={produto?.image ?? capaDe(service.example.image ?? service.example.slug)} alt="" width={960} height={600} loading="lazy" decoding="async" />
                           <span>
                             <strong>{nome}</strong> {service.example.note}
                           </span>

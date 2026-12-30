@@ -111,7 +111,7 @@ export const products: Product[] = pt.products.map((p) => traduz(p, produtos[p.n
 const obras: Record<string, Partial<Work>> = {
   "dr-joao-pedro": { area: "Dentistry", text: "A website and a tool that builds the post for each clinical case on the phone, and the X-ray never leaves the device." },
   "abea-go": { area: "Association", text: "WordPress with a custom theme and plugin, a news dashboard for the team and an AI assistant that answers with the site's information." },
-  "manus-barbearia": { area: "Barbershop", text: "Services, membership plans side by side and booking straight on Booksy." },
+  "manus-barbearia": { area: "Barbershop", text: "A haircut catalog, a calculator that shows the cheapest plan and booking straight on Booksy." },
   "gabriela-camargo": { area: "Photography", text: "Portfolio with an expandable gallery, session formats and booking on WhatsApp." },
   "kounting-streetwear": { area: "Fashion", text: "Next.js storefront with a catalog, a size guide and an order built straight on WhatsApp." },
   "andre-mei": { area: "Sports", text: "WebGL water that reacts to touch, a surf gallery and YouTube videos that come in on their own." },

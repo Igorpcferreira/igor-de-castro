@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { LONGE, lugar, monta, type Tela3D } from "@/components/portfolio/orbita";
 import Pedra from "@/components/portfolio/Pedra";
-import type { Work } from "@/data/portfolio";
+import { capaDe, type Work } from "@/data/portfolio";
 import { textos, type Idioma } from "@/data/textos";
 
 // Abertura do /portfolio: o Igor no centro e as telas dos projetos em órbita inclinada, passando na frente e atrás dele.
@@ -410,7 +410,7 @@ export default function Palco({ idioma, telas, children }: { idioma: Idioma; tel
             aria-label={t.abre.ver(tela.name, t.tipos[tela.kind])}
           >
             {/* O endereço vai em data-src: a tela só começa a baixar quando a foto do Igor já chegou (efeito acima). */}
-            <img data-src={`/portfolio/projects/${tela.slug}.webp`} alt="" width={960} height={600} decoding="async" draggable={false} />
+            <img data-src={capaDe(tela.slug)} alt="" width={960} height={600} decoding="async" draggable={false} />
             {tela.clip && <video data-src={tela.clip} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} />}
           </button>
         ))}

@@ -202,12 +202,16 @@ const work = (slug: string, data: Omit<Work, "slug" | "video">, version = "v2"):
   ...data,
 });
 
+// Capa que mudou ganha nome novo: a imagem fica guardada 7 dias no navegador de quem já visitou.
+const CAPAS: Record<string, string> = { "manus-barbearia": "manus-barbearia-v3" };
+export const capaDe = (slug: string) => `/portfolio/projects/${CAPAS[slug] ?? slug}.webp`;
+
 // Sites que o Igor desenvolveu, na Kyber e por conta própria, com gravação de tela.
 // Jordanna Santos, Infinita Saúde e Construtora Premium ficam de fora: não foram feitos por ele. Casa Umbra (17/12/2026) e BRUMA (21/12/2026) saíram a pedido do Igor.
 export const works: Work[] = [
   work("dr-joao-pedro", { name: "Dr. João Pedro Netto", kind: "Cliente", area: "Odontologia", href: "https://drjoaopedronettoendo.com", text: "Site e uma ferramenta que monta no celular o post de cada caso clínico, sem a radiografia sair do aparelho." }),
   work("abea-go", { name: "ABEA-GO", kind: "Cliente", area: "Associação", href: "https://abeago.com.br", text: "WordPress com tema e plugin próprios, painel de notícias para a equipe e assistente de IA com as informações do site." }),
-  work("manus-barbearia", { name: "Manu’s Barbearia", kind: "Cliente", area: "Barbearia", href: "https://manusbarbearia.com.br", text: "Serviços, planos de assinatura lado a lado e agendamento direto no Booksy." }),
+  work("manus-barbearia", { clip: "/portfolio/clipes/manus-barbearia-v3.mp4", name: "Manu’s Barbearia", kind: "Cliente", area: "Barbearia", href: "https://manusbarbearia.com.br", text: "Catálogo de cortes, uma conta que mostra o plano mais barato e agendamento direto no Booksy." }, "v3"),
   work("gabriela-camargo", { name: "Gabriela Camargo", kind: "Cliente", area: "Fotografia", href: "https://gabrielacamargofoto.com.br", text: "Portfólio com galeria ampliável, formatos de ensaio e agendamento pelo WhatsApp." }, "v3"),
   work("kounting-streetwear", { name: "Kounting Streetwear", kind: "Marca própria", area: "Moda", href: "https://www.kountingstreetwear.com.br", text: "Vitrine em Next.js com catálogo, guia de medidas e pedido montado direto no WhatsApp." }),
   work("andre-mei", { name: "André Mei", kind: "Site de atleta", area: "Esporte", href: "https://www.andremei.com.br", text: "Água em WebGL que responde ao toque, galeria de surf e vídeos do YouTube entrando sozinhos." }),

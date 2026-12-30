@@ -2,7 +2,27 @@
 
 **Versão atual: IgorOS (25/10/2026).** Escolhida por Igor entre as três direções de `prototipos/` (A · IgorOS, B · Console, C · Stories), que continuam aqui para consulta, com o painel de comparação em `prototipos/index.html`. Substitui a versão de setembro. A página final está em `public/links/`; esta pasta guarda referências e documentação, como acontece com `/modelo`. O histórico das versões anteriores continua em `docs/`.
 
-## Versão Site e Curso (29/12/2026, atual)
+## Versão Mural e Cérebro vivo (30/12/2026, atual)
+
+Mesmos dois cartões, mesmos textos e mesmos links da versão de 29/12. Mudou o desenho:
+
+- **Cartão 1, o mural.** Três fileiras inclinadas, em sentidos opostos, com 19 sites: de 8 a 12 à vista ao mesmo tempo
+  (Igor: "que desse para ver muitos sites de uma vez", "meus melhores sites lá no começo"). O texto mora embaixo, no
+  escuro, e não passa mais por cima de site. Em cada fileira, a **terceira** capa nasce no centro do cartão; os melhores
+  ficam entre a primeira e a quarta. Só CSS, sem medir nada: a fileira é dobrada pelo `app.js` e corre um laço exato.
+- **Cartão 2, o cérebro vivo.** É a mesma cena da abertura do umprompt.com.br (`public/links/cena.js`, cópia de
+  `curso-sites-com-ia/docs/provas/p/cena.js` com uma diferença, escrita no topo do arquivo). A foto `assets/cerebro/foto.webp`
+  aparece no primeiro quadro e a cena entra por cima. Sem WebGL, com movimento reduzido ou sem JavaScript, fica a foto.
+  Mudou a cena no curso: copie de novo e gere a foto de novo.
+- **Cor.** O verde é o dono e o único vivo. Água no cartão do site e dourado no do método, só como fio de luz, clarão
+  fraco e uma palavra (Igor: "cuidado para não ficar algo muito carregado"). Régua: `ecossistema-toolkit/padroes/cor-e-transicao.md`.
+- **Janela larga (900 px ou mais):** os dois cartões lado a lado, grandes.
+- **Tentado e descartado:** um anel 3D com um site de frente por vez. Mostrava só três, e no motor do iPhone uma tela
+  vazia de trás cobria a da frente. **Vídeo dentro das capas do mural** também não: movimento dentro de movimento, pesado no
+  celular e pequeno demais para entender. O lugar do trecho animado é o portfólio.
+- Versão anterior inteira em `versoes/dois-cartoes-2026-12-29/`. A imagem de compartilhamento continua a de três cartões.
+
+## Versão Site e Curso (29/12/2026)
 
 Dois cartões: o "Faça seu site comigo" em primeiro e o Método Um Prompt em segundo (ordem pedida pelo Igor em 29/12/2026). O "Vire o próximo vídeo" saiu a pedido
 do Igor até ele ter vídeos com mais resultado. O `/midia-kit/` continua no ar para ele mandar por direct. Para o cartão

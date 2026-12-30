@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { TONS, type Work } from "@/data/portfolio";
+import { capaDe, TONS, type Work } from "@/data/portfolio";
 import Pedra, { Icone } from "@/components/portfolio/Pedra";
 import { textos, type Idioma } from "@/data/textos";
 
@@ -69,7 +69,7 @@ export default function Galeria({ idioma, works, groups }: { idioma: Idioma; wor
               onPointerLeave={(e) => e.pointerType === "mouse" && toca(e.currentTarget, false)}
             >
               <span className="obra-tela" style={{ backgroundColor: TONS[item.slug] }}>
-                <img src={`/portfolio/projects/${item.slug}.webp`} alt="" width={960} height={600} loading="lazy" decoding="async" />
+                <img src={capaDe(item.slug)} alt="" width={960} height={600} loading="lazy" decoding="async" />
                 {item.clip && <video data-src={item.clip} muted loop playsInline preload="none" tabIndex={-1} aria-hidden="true" />}
               </span>
               <span className="obra-pe">
