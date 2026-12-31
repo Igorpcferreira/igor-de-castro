@@ -28,7 +28,8 @@ const rolagem = (() => {
   }
   let lenis = null, acordado = false;
   const laco = (t) => { lenis.raf(t); if (lenis.isScrolling === 'smooth') requestAnimationFrame(laco); else acordado = false; };
-  const acorda = () => { if (!acordado) { acordado = true; requestAnimationFrame((t) => { lenis.raf(t); requestAnimationFrame(laco); }); } };
+  // ao acordar, o relógio do Lenis volta para agora: sem isto ele conta o tempo dormido e pula o caminho inteiro num quadro
+  const acorda = () => { if (!acordado) { acordado = true; requestAnimationFrame((t) => { lenis.time = t - 8; laco(t); }); } };
   if (!calmo && matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const s = document.createElement('script'); s.src = '/midia-kit/lenis.min.js';
     s.onload = () => { lenis = new window.Lenis({ lerp: .11, autoRaf: false, allowNestedScroll: true }); lenis.on('virtual-scroll', acorda); };
