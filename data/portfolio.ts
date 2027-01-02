@@ -207,7 +207,7 @@ const CAPAS: Record<string, string> = { "manus-barbearia": "manus-barbearia-v3" 
 export const capaDe = (slug: string) => `/portfolio/projects/${CAPAS[slug] ?? slug}.webp`;
 
 // Sites que o Igor desenvolveu, na Kyber e por conta própria, com gravação de tela.
-// Jordanna Santos, Infinita Saúde e Construtora Premium ficam de fora: não foram feitos por ele. Casa Umbra (17/12/2026) e BRUMA (21/12/2026) saíram a pedido do Igor.
+// Jordanna Santos, Infinita Saúde e Construtora Premium ficam de fora: não foram feitos por ele. Casa Umbra (17/12/2026), BRUMA (21/12/2026), Aura e Lume (02/01/2027) saíram a pedido do Igor.
 export const works: Work[] = [
   work("dr-joao-pedro", { name: "Dr. João Pedro Netto", kind: "Cliente", area: "Odontologia", href: "https://drjoaopedronettoendo.com", text: "Site e uma ferramenta que monta no celular o post de cada caso clínico, sem a radiografia sair do aparelho." }),
   work("abea-go", { name: "ABEA-GO", kind: "Cliente", area: "Associação", href: "https://abeago.com.br", text: "WordPress com tema e plugin próprios, painel de notícias para a equipe e assistente de IA com as informações do site." }),
@@ -225,9 +225,9 @@ export const works: Work[] = [
   work("fresta", { clip: "/portfolio/clipes/fresta.mp4", name: "Fresta", kind: "Conceito", area: "Estética", href: "https://fresta-conceito.pages.dev", text: "Clínica fictícia em 3D: você entra na sala, ajusta a luz, a manta e a porta, e sai com a mensagem do WhatsApp escrita. Plantas e objetos feitos com IA." }, "https://fresta-conceito.pages.dev/midia/rolagem.mp4?v=20261221"),
   work("monster", { clip: "/portfolio/clipes/monster.mp4", name: "Monster Energy", kind: "Conceito não oficial", area: "Bebida", href: "https://monster-conceito.pages.dev", text: "Três garras rasgam a tela e a lata assume: mergulha numa onda verde, troca de sabor no toque e termina no gelo. Cenários feitos com IA." }, "v1"),
   work("nvidia", { clip: "/portfolio/clipes/nvidia.mp4", name: "NVIDIA", kind: "Conceito não oficial", area: "Tecnologia", href: "https://nvidia-conceitos.pages.dev", text: "A RTX 5090 em 3D desce a página inteira: mergulha num líquido verde, vira seis, se abre em peças e encaixa na placa-mãe, quando o site liga. Cenários feitos com IA." }, "https://nvidia-conceitos.pages.dev/midia/rolagem.mp4?v=20261230"),
+  work("mentos", { clip: "/portfolio/clipes/mentos.mp4", name: "Mentos", kind: "Conceito não oficial", area: "Doces", href: "https://mentos-conceito.pages.dev", text: "O botão de atualizar é uma bala: você aperta, a espuma sobe e a página volta em outro sabor. O rolo abre em 3D, a bala parte ao meio e um trem conta a história. Cenários feitos com IA." }, "https://mentos-conceito.pages.dev/midia/rolagem.mp4?v=20270101"),
+  work("red-bull", { clip: "/portfolio/clipes/red-bull.mp4", name: "Red Bull", kind: "Conceito não oficial", area: "Bebida", href: "https://red-bull-conceito.pages.dev", text: "Rolar é cair do espaço: a lata despenca 100 km, e quando você para, as asas abrem. No chão, a câmera mergulha dentro da lata e sai numa loja com 16 sabores. Cenários feitos com IA." }, "https://red-bull-conceito.pages.dev/midia/rolagem.mp4?v=20270102"),
   work("casa-vesper", { clip: "/portfolio/clipes/casa-vesper-v2.mp4", name: "Casa Vésper", kind: "Conceito", area: "Imobiliário", href: "https://casa-vesper-conceito.pages.dev", text: "Uma casa fictícia para visitar andando: cada gesto leva ao próximo ambiente, você para e olha em volta, abre a maquete, vê a planta e entra pelo cômodo que escolher." }, "v2"),
-  work("aura", { name: "Aura", kind: "Conceito", area: "Joalheria", href: "https://aura-joalheria-portfolio.vercel.app/", text: "Configurador 3D de anel com pedras e metais, em React e Three.js." }),
-  work("lume", { name: "Lume", kind: "Conceito", area: "Beleza", href: "https://lume-portfolio.vercel.app", text: "Narrativa editorial em seis capítulos com seletor interativo de tons." }),
 ];
 
 // Telas da órbita na abertura: só os 5 mais fortes (pedido do Igor, 21/12/2026; com 6 ou mais elas se sobrepõem). Site novo
@@ -242,6 +242,8 @@ export const TONS: Record<string, string> = {
   "cinemark": "#0f0e09",
   "casa-vesper": "#3b3630",
   "nvidia": "#4c5c33",
+  "mentos": "#78c1e0",
+  "red-bull": "#526273",
   "abea-go": "#727279",
   "kounting-streetwear": "#120f10",
   "vila-nova": "#272714",

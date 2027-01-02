@@ -125,9 +125,9 @@ const obras: Record<string, Partial<Work>> = {
   fresta: { area: "Aesthetics", text: "A fictional clinic in 3D: enter a room, set the light, blanket and door, and leave with your WhatsApp message written. Plants and objects made with AI." },
   monster: { area: "Beverage", text: "Three claws rip the screen and the can takes over: it dives into a green wave, switches flavors with a tap and ends on ice. Scenery made with AI." },
   nvidia: { area: "Technology", text: "The RTX 5090 in 3D travels down the whole page: it dives into a green liquid, turns into six, opens into parts and slots into the motherboard, and the site powers on. Scenery made with AI." },
+  mentos: { area: "Candy", text: "The refresh button is a mint: you press it, the foam rises and the page comes back in another flavor. The roll opens in 3D, the mint breaks in half and a train tells the story. Scenery made with AI." },
+  "red-bull": { area: "Beverage", text: "Scrolling is falling from space: the can drops 100 km, and when you stop, the wings open. On the ground, the camera dives into the can and comes out in a shop with 16 flavors. Scenery made with AI." },
   "casa-vesper": { area: "Real estate", text: "A fictional house you visit on foot: each gesture leads to the next room, you stop and look around, open the scale model, see the floor plan and enter through the room you choose." },
-  aura: { area: "Jewelry", text: "A 3D ring configurator with stones and metals, in React and Three.js." },
-  lume: { area: "Beauty", text: "An editorial story in six chapters with an interactive shade picker." },
 };
 export const works: Work[] = pt.works.map((w) => traduz(w, obras[w.slug], w.slug));
 export const orbit = pt.orbit.map((o) => works.find((w) => w.slug === o.slug)!);
